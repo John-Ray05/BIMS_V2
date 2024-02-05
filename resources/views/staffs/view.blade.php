@@ -1,0 +1,46 @@
+<x-app-layout>
+    {{-- Header or Page Title --}}
+    <x-slot name="header">
+        <h1 class="font-bold text-4xl text-gray-800 leading-tight pb-6">
+            {{ __('Staff Information') }}
+        </h1>
+    </x-slot>
+
+    <div class="m-5 text-right">
+        <x-primary-button id="edit-staff">Edit Staff</x-primary-button>
+    </div>
+
+    <form method="POST" action="{{ route('staffs.update', $staff->id) }}">
+        @csrf
+        @method('PUT')
+
+        <div class="grid grid-cols-2 bg-white p-5 border rounded-md">
+            <div class="m-5">
+                <label for="full_name">Name:</label>
+                <x-input type="text" id="full_name" name="full_name" value="{{ old('full_name', $staff->full_name) }}" disabled></x-input>
+            </div>
+
+            <div class="form-group m-5">
+                <label for="position">Position:</label>
+                <x-input type="text" class="form-control {{ $errors->has('position') ? 'is-invalid' : '' }}" id="position" name="position" value="{{ old('position', $staff->position) }}" container="w-80" disabled></x-input>
+            </div>
+
+            <div class="form-group m-5">
+                <label for="job_description">Job Description:</label>
+                <x-input type="text" class="form-control {{ $errors->has('job_description') ? 'is-invalid' : '' }}" id="job_description" name="job_description" value="{{ old('job_description', $staff->job_description) }}" container="w-80" disabled></x-input>
+            </div>
+
+            <div class="form-group m-5">
+                <label for="date_hired">Date Hired:</label>
+                <x-input type="date" class="form-control {{ $errors->has('date_hired') ? 'is-invalid' : '' }}" id="date_hired" name="date_hired" value="{{ old('date_hired', $staff->date_hired) }}" container="w-80" disabled></x-input>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        document.getElementById('edit-staff').addEventListener('click', function() {
+            window.location.href = "{{ route('staffs.edit', $staff->id) }}";
+        });
+    </script>
+
+</x-app-layout>

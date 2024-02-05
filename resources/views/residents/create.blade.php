@@ -1,0 +1,174 @@
+<x-app-layout>
+    {{-- Header or Page Title --}}
+    <x-slot name="header">
+        <h2 class="font-bold text-xl text-gray-800 leading-tight pb-6">
+            {{ __('Create Resident\'s Profile') }}
+        </h2>
+    </x-slot>
+
+    {{-- Form --}}
+    <form action="{{ route('residents.store') }}" method="POST">
+        @csrf
+        <div class="grid grid-flow-row gap-4 bg-white p-5 border rounded-md">
+            <div class="grid grid-cols-3 gap-4">
+                <div>
+                    <label for="first_name" class="text-sm text-slate-700">First Name</label>
+                    <input type="text" name="first_name" id="first_name" value="{{ old('first_name') }}" required autocomplete="first_name" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                </div>
+                <div>
+                    <label for="middle_name" class="text-sm text-slate-700">Middle Name</label>
+                    <input type="text" name="middle_name" id="middle_name" value="{{ old('middle_name') }}" autocomplete="middle_name" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                </div>
+                <div>
+                    <label for="last_name" class="text-sm text-slate-700">Last Name</label>
+                    <input type="text" name="last_name" id="last_name" value="{{ old('last_name') }}" required autocomplete="last_name" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                </div>
+                <div>
+                    <label for="extension_name" class="text-sm text-slate-700">Extension Name</label>
+                    <input type="text" name="extension_name" id="extension_name" value="{{ old('extension_name') }}" autocomplete="extension_name" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full" placeholder="Jr., Sr., II, III">
+                </div>
+                <div>
+                    <label for="nickname" class="text-sm text-slate-700">Nickname</label>
+                    <input type="text" name="nickname" id="nickname" value="{{ old('nickname') }}" autocomplete="nickname" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+                <div>
+                    <label for="sex" class="text-sm text-slate-700">Gender</label>
+                    <select name="sex" id="sex" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                        <option disabled selected>Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="birthdate" class="text-sm text-slate-700">Birthdate</label>
+                    <input type="date" name="birthdate" id="birthdate" value="{{ old('birthdate') }}" required autocomplete="birthdate" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                </div>
+                <div>
+                    <label for="birthplace" class="text-sm text-slate-700">Birthplace</label>
+                    <input type="text" name="birthplace" id="birthplace" value="{{ old('birthplace') }}" required autocomplete="birthplace" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                </div>
+                <div>
+                    <label for="religion" class="text-sm text-slate-700">Religion</label>
+                    <input type="text" name="religion" id="religion" value="{{ old('religion') }}" required autocomplete="religion" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                </div>
+                <div>
+                    <label for="civil_status" class="text-sm text-slate-700">Civil Status</label>
+                    <select name="civil_status" id="civil_status" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                        <option disabled selected>Select civil status</option>
+                        <option value="single">Single</option>
+                        <option value="married">Married</option>
+                        <option value="widowed">Widowed</option>
+                        <option value="separated">Separated</option>
+                        <option value="divorced">Divorced</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="contact_num" class="text-sm text-slate-700">Contact Number</label>
+                    <input type="text" name="contact_num" id="contact_num" value="{{ old('contact_num') }}" required autocomplete="contact_num" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                </div>
+                <div>
+                    <label for="is_voter" class="text-sm text-slate-700">Voter</label>
+                    <select name="is_voter" id="is_voter" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                        <option disabled selected>Select type</option>
+                        <option value="1">Voter</option>
+                        <option value="0">Not Voter</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="occupation_id" class="text-sm text-slate-700">Occupation</label>
+                    <input type="text" name="occupation_id" id="occupation_id" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full" value="{{ old('name') }}">
+                </div>
+                <div>
+                    <label for="residency_type" class="text-sm text-slate-700">Residency Type</label>
+                    <select name="residency_type" id="residency_type" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                        <option disabled selected>Select residency type</option>
+                        <option value="permanent">Permanent Resident</option>
+                        <option value="temporary">Temporary Resident</option>
+                        <option value="student">Student Resident</option>
+                        <option value="work">Work Resident</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+                <div class="col-span-2">
+                    <label for="address" class="text-sm text-slate-700">Address</label>
+                    <textarea type="text" name="address" id="address" value="{{ old('address') }}" required rows="4" autocomplete="address" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                </textarea>
+                </div>
+                <div>
+                    <label for="sector_id" class="text-sm text-slate-700">Sector Number</label>
+                    <select name="sector_id" id="sector_id" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                        <option disabled selected>Select sector number</option>
+                        @foreach ($sectors as $sector)
+                        <option value="{{ $sector->id }}">{{ $sector->number }}</option>
+                        @endforeach
+                    </select>
+
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+                <div>
+                    <label for="avatar" class="text-sm text-slate-700">Avatar</label>
+                    <input type="file" name="avatar" id="avatar" value="{{ old('address') }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                </div>
+
+            </div>
+            <h1 class="pt-3 pb-1 font-bold">Sector</h1>
+            <div class="grid">
+                <div class="grid grid-cols-2">
+                    <div>
+                        <input type="hidden" name="is_labor_force" value="0">
+                        <input type="checkbox" name="is_labor_force" id="is_labor_force" value="1">
+                        <label for="is_labor_force" class="text-sm text-slate-700">Labor Force</label>
+                    </div>
+                    <div>
+                        <input type="hidden" name="is_unemployed" value="0">
+                        <input type="checkbox" name="is_unemployed" id="is_unemployed" value="1">
+                        <label for="is_unemployed" class="text-sm text-slate-700">Unemployed</label>
+                    </div>
+                    <div>
+                        <input type="hidden" name="is_out_of_school_youth" value="0">
+                        <input type="checkbox" name="is_out_of_school_youth" id="is_out_of_school_youth" value="1">
+                        <label for="is_out_of_school_youth" class="text-sm text-slate-700">Out-of-School Youth
+                            (OSY)</label>
+                    </div>
+                    <div>
+                        <input type="hidden" name="is_out_of_school_children" value="0">
+                        <input type="checkbox" name="is_out_of_school_children" id="is_out_of_school_children" value="1">
+                        <label for="is_out_of_school_children" class="text-sm text-slate-700">Out-of-School Children
+                            (OSC)</label>
+                    </div>
+                    <div>
+                        <input type="hidden" name="is_person_with_disability" value="0">
+                        <input type="checkbox" name="is_person_with_disability" id="is_person_with_disability" value="1">
+                        <label for="is_person_with_disability" class="text-sm text-slate-700">Person with Disability
+                            (PWD)</label>
+                    </div>
+                    <div>
+                        <input type="hidden" name="is_overseas_filipino_worker" value="0">
+                        <input type="checkbox" name="is_overseas_filipino_worker" id="is_overseas_filipino_worker" value="1">
+                        <label for="is_overseas_filipino_worker" class="text-sm text-slate-700">Overseas Filipino Owrker
+                            (OFW)</label>
+                    </div>
+                    <div>
+                        <input type="hidden" name="is_solo_parent" value="0">
+                        <input type="checkbox" name="is_solo_parent" id="is_solo_parent" value="1">
+                        <label for="is_solo_parent" class="text-sm text-slate-700">Solo Parent</label>
+                    </div>
+                    <div>
+                        <input type="hidden" name="is_indigenous_people" value="0">
+                        <input type="checkbox" name="is_indigenous_people" id="is_indigenous_people" value="1">
+                        <label for="is_indigenous_people" class="text-sm text-slate-700">Indigenous People (IP)</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="w-full grid justify-items-end">
+            <button type="submit" class="items-center my-5 justify-self-end justify-center text-center px-4 py-2 w-40 h-10 bg-emerald-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-emerald-700 focus:bg-emerald-700 active:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition ease-in-out duration-150">Save</button>
+        </div>
+
+
+    </form>
+</x-app-layout>

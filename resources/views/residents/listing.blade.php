@@ -1,0 +1,106 @@
+<x-app-layout>
+    {{-- Header or Page Title --}}
+    <x-slot name="header">
+        <h2 class="font-bold text-xl text-gray-800 leading-tight pb-12">
+            {{ __('Resident\'s Profile') }}
+        </h2>
+        <div class="text-right">
+            <x-primary-button onclick="window.location='{{route('residents.create')}}'">Add a Resident</x-primary-button>
+        </div>
+    </x-slot>
+
+    {{-- Table & Spacings --}}
+    <div class="py-3">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="grid grid-cols-2">
+                    <div>
+                        <h1 class="font-bold p-6">List of Residents</h1>
+                    </div>
+                    <div class="text-right p-4">
+                        <x-primary-button onclick="window.location='{{route('export.residents')}}'">Export Residents</x-primary-button>
+                    </div>
+                </div>
+                @auth
+                <table class="w-full py-3 table-fixed" id="myTable">
+                    <div class="pb-6 text-right m-5">
+                        <form action="{{ route('export.sector') }}" method="GET">
+                            @csrf
+                            <select id="sector_number" name="sector_number" class="pr-10 py-1 border rounded-md">
+                                <option value="">All Sectors</option>
+                                @foreach ($sectors as $sector)
+                                <option value="{{ $sector->id }}">{{ $sector->number }}</option>
+                                @endforeach
+                            </select>
+                            <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-4 rounded mt-4">Export Residents Per Sector</button>
+                        </form>
+                    </div>
+                    <thead class="bg-slate-100 m-5">
+                        <tr>
+                            <th class="columns-auto py-4 px-4 text-left">Name</th>
+                            <th class="columns-auto py-1 text-left">Gender</th>
+                            <th class="columns-auto py-1 text-left">Age</th>
+                            <th class="columns-auto py-1 text-left">Sector</th>
+                            <th class="columns-auto py-1 text-left">Contact Information</th>
+                            <!-- <th class="py-2 text-left">Address</th> -->
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($residents as $resident)
+                        <tr class="odd:bg-white even:bg-slate-50 hover:bg-emerald-100 resident-row" data-resident-id="{{ $resident->id }}">
+                            <td class="columns-auto py-4 px-4">{{ $resident->getFullName() }}</td>
+                            <td class="columns-auto p-1">{{ $resident->getGender() }}</td>
+                            <td class="columns-auto p-1">{{ $resident->getAge() }}</td>
+                            <td class="columns-auto p-1">{{ $resident->sector->number }}</td>
+                            <td class="columns-auto p-1">{{ $resident->getContactNumber() }}</td>
+                            <!-- <td class="p-2">{{ $resident->address }}</td> -->
+                            <td class="p-2">
+                                <a href="{{ route('residents.edit', ['id' => $resident->id]) }}" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                    Edit
+                                </a>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+                @endauth
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
+    <script src="//cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            let table = $('#myTable').DataTable({
+                "lengthMenu": [10, 25, 50, 75, 100],
+                "pageLength": 25,
+                "columnDefs": [{
+                    "orderable": false,
+                    "targets": -1
+                }]
+            });
+
+            // Filter table based on selected sector
+            $('#sector_number').on('change', function() {
+                const sectorId = $(this).val();
+
+                if (sectorId) {
+                    table.column(3).search(sectorId).draw();
+                } else {
+                    table.column(3).search('').draw();
+                }
+            });
+
+            const userRows = document.querySelectorAll('.resident-row');
+
+            userRows.forEach((row) => {
+                const residentId = row.getAttribute('data-resident-id');
+
+                row.addEventListener('click', () => {
+                    window.location.href = `/residents/${residentId}`;
+                });
+            });
+        });
+    </script>
+</x-app-layout>
