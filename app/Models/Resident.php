@@ -41,7 +41,8 @@ class Resident extends Model
         'is_overseas_filipino_worker',
         'is_solo_parent',
         'is_indigenous_people',
-        'sector_id'
+        'sector_id',
+        'residency_type'
     ];
 
     public function getId()
@@ -129,6 +130,11 @@ class Resident extends Model
     public function getGender()
     {
         return $this->sex;
+    }
+
+    public function getResidencyType()
+    {
+        return $this->residency_type;
     }
 
     public function isVoter(): bool

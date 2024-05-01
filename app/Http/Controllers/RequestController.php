@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
 use App\Models\Clearance;
 use App\Models\Certificate;
 use App\Models\Permit;

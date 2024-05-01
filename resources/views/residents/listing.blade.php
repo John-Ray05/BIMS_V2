@@ -41,6 +41,7 @@
                             <th class="columns-auto py-1 text-left">Gender</th>
                             <th class="columns-auto py-1 text-left">Age</th>
                             <th class="columns-auto py-1 text-left">Sector</th>
+                            <th class="columns-auto py-1 text-left">Residency Type</th>
                             <th class="columns-auto py-1 text-left">Contact Information</th>
                             <!-- <th class="py-2 text-left">Address</th> -->
                             <th></th>
@@ -53,6 +54,7 @@
                             <td class="columns-auto p-1">{{ $resident->getGender() }}</td>
                             <td class="columns-auto p-1">{{ $resident->getAge() }}</td>
                             <td class="columns-auto p-1">{{ $resident->sector->number }}</td>
+                            <td class="columns-auto p-1">{{ $resident->getResidencyType() }}</td>
                             <td class="columns-auto p-1">{{ $resident->getContactNumber() }}</td>
                             <!-- <td class="p-2">{{ $resident->address }}</td> -->
                             <td class="p-2">
