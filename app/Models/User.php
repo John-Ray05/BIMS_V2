@@ -54,4 +54,9 @@ class User extends Authenticatable
     {
         return self::where('is_active', true)->get();
     }
+
+    public function hasRole(...$roles)
+    {
+        return in_array($this->role, $roles);
+    }
 }

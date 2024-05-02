@@ -21,6 +21,7 @@
                         <tr>
                             <th class="py-2 px-6">Name</th>
                             <th class="py-2">Email</th>
+                            <th class="py-2">Role:</th>
                             <!-- <th class="py-2">Created At</th> -->
                             <th></th>
                         </tr>
@@ -30,6 +31,13 @@
                         <tr class="user-row odd:bg-white even:bg-slate-50 hover:bg-emerald-100 text-center" data-user-id="{{ $user->id }}">
                             <td class="px-6">{{ $user->name }}</td>
                             <td class="p-2">{{ $user->email }}</td>
+                            <td class="py-2">
+                                <select name="role" class="role-select" data-user-id="{{ $user->id }}">
+                                    <option value="admin" @if($user->role == 'admin') selected @endif>Admin</option>
+                                    <option value="viewer" @if($user->role == 'viewer') selected @endif>Viewer</option>
+                                    <option value="bhw" @if($user->role == 'bhw') selected @endif>BHW</option>
+                                </select>
+                            </td>
                             <!-- <td class="p-2">{{ $user->created_at }}</td> -->
                             <td>
                                 <a href="{{ route('users.edit', $user->id) }}" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
@@ -61,18 +69,65 @@
             });
         });
 
-        const userRows = document.querySelectorAll('.user-row');
+        // const userRows = document.querySelectorAll('.user-row');
 
-        userRows.forEach((row) => {
-            const userId = row.getAttribute('data-user-id');
+        // userRows.forEach((row) => {
+        //     const userId = row.getAttribute('data-user-id');
 
-            row.addEventListener('click', () => {
-                window.location.href = `/users/${userId}/view`;
-            });
-        });
+        //     row.addEventListener('click', () => {
+        //         window.location.href = `/users/${userId}/view`;
+        //     });
+        // });
 
         document.getElementById('create-user-btn').addEventListener('click', function() {
             window.location.href = "{{ route('users.create') }}";
+        });
+
+        //Update the user Role
+        document.querySelectorAll('.role-select').forEach(select => {
+            var initialRole = select.value;
+
+            select.addEventListener('change', function() {
+                var userId = this.dataset.userId;
+                var newRole = this.value;
+
+                // Check if the user being edited is the same as the currently authenticated user
+                var currentUser = '{{ Auth::id() }}'; // Get the ID of the currently authenticated user
+                if (userId === currentUser) {
+                    alert("You cannot change your own role.");
+                    
+                    // Reset the select element to its initial value
+                    this.value = initialRole;
+                } else {
+                    // Ask for confirmation
+                    if (confirm("Are you sure you want to change the role of this user?")) {
+                        // Send AJAX request
+                        fetch('/update-role/' + userId, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            },
+                            body: JSON.stringify({ role: newRole })
+                        })
+                        .then(response => {
+                            if (response.ok) {
+                                // Role updated successfully
+                                console.log('Role updated successfully');
+                            } else {
+                                // Error handling
+                                console.error('Failed to update role');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        });
+                    } else {
+                        // Reset the select element to its initial value
+                        this.value = initialRole;
+                    }
+                }
+            });
         });
     </script>
 </x-app-layout>

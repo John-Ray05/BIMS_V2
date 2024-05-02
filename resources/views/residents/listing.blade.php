@@ -4,9 +4,11 @@
         <h2 class="font-bold text-xl text-gray-800 leading-tight pb-12">
             {{ __('Resident\'s Profile') }}
         </h2>
-        <div class="text-right">
-            <x-primary-button onclick="window.location='{{route('residents.create')}}'">Add a Resident</x-primary-button>
-        </div>
+        @if(auth()->user()->hasRole('admin', 'bhw'))
+            <div class="text-right">
+                <x-primary-button onclick="window.location='{{route('residents.create')}}'">Add a Resident</x-primary-button>
+            </div>
+        @endif
     </x-slot>
 
     {{-- Table & Spacings --}}
@@ -44,7 +46,9 @@
                             <th class="columns-auto py-1 text-left">Residency Type</th>
                             <th class="columns-auto py-1 text-left">Contact Information</th>
                             <!-- <th class="py-2 text-left">Address</th> -->
-                            <th></th>
+                            @if(auth()->user()->hasRole('admin', 'bhw'))
+                                <th></th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody>
@@ -57,11 +61,13 @@
                             <td class="columns-auto p-1">{{ $resident->getResidencyType() }}</td>
                             <td class="columns-auto p-1">{{ $resident->getContactNumber() }}</td>
                             <!-- <td class="p-2">{{ $resident->address }}</td> -->
-                            <td class="p-2">
-                                <a href="{{ route('residents.edit', ['id' => $resident->id]) }}" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
-                                    Edit
-                                </a>
-                            </td>
+                            @if(auth()->user()->hasRole('admin', 'bhw'))
+                                <td class="p-2">
+                                    <a href="{{ route('residents.edit', ['id' => $resident->id]) }}" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                        Edit
+                                    </a>
+                                </td>
+                            @endif
                         </tr>
                         @endforeach
                     </tbody>

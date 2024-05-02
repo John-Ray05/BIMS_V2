@@ -60,6 +60,16 @@ class UserController extends Controller
             ->with('success', 'User updated successfully');
     }
 
+    //Update user role
+    public function updateRole(Request $request, $id)
+    {
+        $user = User::findOrFail($id);
+        $user->role = $request->input('role');
+        $user->save();
+
+        return response()->json(['message' => 'Role updated successfully'], 200);
+    }
+
     public function view(User $user)
     {
         return view('users.view', compact('user'));

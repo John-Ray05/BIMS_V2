@@ -26,6 +26,7 @@
                 <hr />
             </div>
 
+            @if(auth()->user()->hasRole('admin', 'viewer'))
             <div>
                 <x-nav-link class="w-64" :href="route('requests.list')" :active="request()->routeIs('requests') || strpos(url()->current(), 'requests') !== false">
                     {{ __('Requests') }}
@@ -65,7 +66,7 @@
             <div style="padding: 5px;">
                 <hr />
             </div>
-
+            @endif
             <div>
                 <x-nav-link class="w-64" :href="route('residents.list')" :active="request()->routeIs('residents') || strpos(url()->current(), 'residents') !== false">
                     {{ __('Resident\'s Profile') }}
@@ -81,24 +82,25 @@
             <div style="padding: 5px;">
                 <hr />
             </div>
-
-            <div>
-                <x-nav-link class="w-64" :href="route('users.list')" :active="request()->routeIs('users') || strpos(url()->current(), 'users') !== false">
-                    {{ __('Users') }}
-                </x-nav-link>
-            </div>
-
+            @if(auth()->user()->hasRole('admin'))
+                <div>
+                    <x-nav-link class="w-64" :href="route('users.list')" :active="request()->routeIs('users') || strpos(url()->current(), 'users') !== false">
+                        {{ __('Users') }}
+                    </x-nav-link>
+                </div>
+            @endif
             <div>
                 <x-nav-link class="w-64" :href="route('staffs.list')" :active="request()->routeIs('staffs') || strpos(url()->current(), 'staffs') !== false">
                     {{ __('Barangay Staff') }}
                 </x-nav-link>
             </div>
-
+            @if(auth()->user()->hasRole('admin', 'viewer'))
             <div>
                 <x-nav-link class="w-64" :href="route('occupations.list')" :active="request()->routeIs('occupations') || strpos(url()->current(), 'occupations') !== false">
                     {{ __('Occupations') }}
                 </x-nav-link>
             </div>
+            @endif
         </div>
     </div>
 </nav>

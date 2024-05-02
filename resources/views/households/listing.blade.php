@@ -6,9 +6,11 @@
         </h1>
     </x-slot>
     {{-- Table & Spacings --}}
+    @if(auth()->user()->hasRole('admin', 'bhw'))
     <div class="text-right mr-10">
         <x-primary-button id="create-household-btn">Create Household</x-primary-button>
     </div>
+    @endif
     <div class="py-12">
         <div class="max-w-7xl mx-auto">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
@@ -28,7 +30,9 @@
                         <tr>
                             <th class="py-2 px-6">Household Name</th>
                             <th class="py-2">Address</th>
-                            <th></th>
+                            @if(auth()->user()->hasRole('admin', 'bhw'))
+                                <th></th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody>
@@ -36,11 +40,13 @@
                         <tr class="household-row odd:bg-white even:bg-slate-50 hover:bg-emerald-100 text-center" data-household-id="{{ $household->id }}">
                             <td class="px-6">{{ $household->household_surname }}</td>
                             <td class="p-2">{{ $household->household_address }}</td>
-                            <td>
-                                <a href="{{ route('households.edit', $household->id) }}" class="hover:text-gray-500" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
-                                    Edit
-                                </a>
-                            </td>
+                            @if(auth()->user()->hasRole('admin', 'bhw'))
+                                <td>
+                                    <a href="{{ route('households.edit', $household->id) }}" class="hover:text-gray-500" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                        Edit
+                                    </a>
+                                </td>
+                            @endif
                         </tr>
                         @endforeach
                     </tbody>

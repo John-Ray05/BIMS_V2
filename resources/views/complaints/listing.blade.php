@@ -6,9 +6,11 @@
         </h1>
     </x-slot>
     {{-- Table & Spacings --}}
+    @if(auth()->user()->hasRole('admin'))
     <div class="text-right">
         <x-primary-button class="mx-14" id="create-complaint-button">Add New Complaint</x-primary-button>
     </div>
+    @endif
     <div class="py-12">
         <div class="max-w-7xl mx-auto">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
@@ -28,7 +30,9 @@
                             <th class="py-2">Complainant</th>
                             <th class="py-2">Assailant</th>
                             <th class="py-2">Location</th>
-                            <th></th>
+                            @if(auth()->user()->hasRole('admin'))
+                                <th></th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody>
@@ -38,11 +42,13 @@
                             <td class="p-2">{{ $complaint->complainant }}</td>
                             <td class="p-2">{{ $complaint->assailant }}</td>
                             <td class="p-2">{{ $complaint->incident_location }}</td>
-                            <td>
-                                <a href="{{ route('complaints.edit', $complaint->id) }}" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
-                                    Edit
-                                </a>
-                            </td>
+                            @if(auth()->user()->hasRole('admin'))
+                                <td>
+                                    <a href="{{ route('complaints.edit', $complaint->id) }}" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                        Edit
+                                    </a>
+                                </td>
+                            @endif
                         </tr>
                         @endforeach
                     </tbody>
