@@ -18,6 +18,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->boolean('is_active')->default(1);
             $table->string('password');
+            $table->enum('role', ['admin', 'viewer', 'bhw'])->default('viewer');
             $table->rememberToken();
             $table->timestamps();
         });

@@ -4,10 +4,12 @@
         <h2 class="font-bold text-xl text-gray-800 leading-tight pb-12">
             {{ __('Requests') }}
         </h2>
+        @if(auth()->user()->hasRole('admin'))
         <div class="text-right">
             <x-primary-button onclick="window.location='{{ route('requests.create') }}'">Create a Request
             </x-primary-button>
         </div>
+        @endif
     </x-slot>
 
     @include('components.alerts')

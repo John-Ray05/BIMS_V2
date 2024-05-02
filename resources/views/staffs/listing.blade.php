@@ -6,10 +6,11 @@
         </h1>
     </x-slot>
     {{-- Table & Spacings --}}
-    <div class="text-right">
-        <x-primary-button class="mx-14" id="create-barangay-staff-btn">Add Barangay Staff</x-primary-button>
-    </div>
-
+    @if(auth()->user()->hasRole('admin'))
+        <div class="text-right">
+            <x-primary-button class="mx-14" id="create-barangay-staff-btn">Add Barangay Staff</x-primary-button>
+        </div>
+    @endif
     <div class="py-12">
         <div class="max-w-7xl mx-auto">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
@@ -29,7 +30,9 @@
                             <th class="py-2">Position</th>
                             <!-- <th class="py-2">Job Description</th> -->
                             <!-- <th class="py-2">Date Hired</th> -->
-                            <th></th>
+                            @if(auth()->user()->hasRole('admin'))
+                                <th></th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody>
@@ -39,11 +42,13 @@
                             <td class="p-2">{{ $staff->position }}</td>
                             <!-- <td class="p-2">{{ $staff->job_description }}</td> -->
                             <!-- <td class="p-2">{{ $staff->date_hired }}</td> -->
-                            <td>
-                                <a href="{{ route('staffs.edit', $staff->id) }}" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
-                                    Edit
-                                </a>
-                            </td>
+                            @if(auth()->user()->hasRole('admin'))
+                                <td>
+                                    <a href="{{ route('staffs.edit', $staff->id) }}" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                        Edit
+                                    </a>
+                                </td>
+                            @endif
                         </tr>
                         @endforeach
                     </tbody>
