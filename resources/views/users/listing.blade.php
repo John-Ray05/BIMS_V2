@@ -36,6 +36,7 @@
                                     <option value="admin" @if($user->role == 'admin') selected @endif>Admin</option>
                                     <option value="viewer" @if($user->role == 'viewer') selected @endif>Viewer</option>
                                     <option value="bhw" @if($user->role == 'bhw') selected @endif>BHW</option>
+                                    <option value="new" @if($user->role == 'new') selected @endif>New</option>
                                 </select>
                             </td>
                             <!-- <td class="p-2">{{ $user->created_at }}</td> -->
@@ -113,7 +114,8 @@
                         .then(response => {
                             if (response.ok) {
                                 // Role updated successfully
-                                console.log('Role updated successfully');
+                                alert('Role updated successfully');
+                                location.reload();
                             } else {
                                 // Error handling
                                 console.error('Failed to update role');

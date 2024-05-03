@@ -34,4 +34,8 @@ class DashboardController extends Controller
             'projects'
         ));
     }
+
+    public function newUser() {
+        return view('newUser');
+    }
 }
