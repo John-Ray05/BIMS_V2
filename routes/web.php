@@ -38,44 +38,53 @@ Route::get('/', function () {
 // })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::middleware('role:new')->get('/newUser', [DashboardController::class, 'newUser'])->name('newUser');
+    Route::middleware('role:admin,viewer,bhw')->get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // RESIDENTS
     Route::prefix('residents')->group(function () {
         Route::get('list', [ResidentController::class, 'index'])->name('residents.list');
-        Route::get('create', [ResidentController::class, 'create'])->name('residents.create');
-        Route::post('/', [ResidentController::class, 'store'])->name('residents.store');
+        Route::middleware('role:admin,bhw')->get('create', [ResidentController::class, 'create'])->name('residents.create');
+        Route::middleware('role:admin,bhw')->post('/', [ResidentController::class, 'store'])->name('residents.store');
         Route::get('{id}', [ResidentController::class, 'show'])->name('residents.profile');
-        Route::get('{id}/edit', [ResidentController::class, 'edit'])->name('residents.edit');
-        Route::put('{id}/update', [ResidentController::class, 'update'])->name('residents.update');
+        Route::middleware('role:admin,bhw')->get('{id}/edit', [ResidentController::class, 'edit'])->name('residents.edit');
+        Route::middleware('role:admin,bhw')->put('{id}/update', [ResidentController::class, 'update'])->name('residents.update');
 
         //EXPORTS
         Route::get('/residents/export', [ResidentController::class, 'exportResidentsBySector'])->name('export.sector');
+        
     });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/export', [ResidentController::class, 'exportResidents'])->name('export.residents');
+    
+    
 
     // User-Resource
-    Route::get('/users/list', [UserController::class, 'list'])->name('users.list');
-    Route::get('/users/{user}/view', [UserController::class, 'view'])->name('users.view');
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/users/list', [UserController::class, 'list'])->name('users.list');
+        Route::get('/users/{user}/view', [UserController::class, 'view'])->name('users.view');
 
-    // creating user
-    Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
-    Route::post('users', [UserController::class, 'store'])->name('users.store');
+        // creating user
+        Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+        Route::post('users', [UserController::class, 'store'])->name('users.store');
 
-    // updating user
-    Route::get('users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
-    Route::put('users/{user}', [UserController::class, 'update'])->name('users.update');
-    Route::post('/update-role/{id}', [UserController::class, 'updateRole'])->name('update.role');
+        // updating user
+        Route::get('users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
+        Route::put('users/{user}', [UserController::class, 'update'])->name('users.update');
+        Route::post('/update-role/{id}', [UserController::class, 'updateRole'])->name('update.role');
+    });
 
     // CERTIFICATES
-    Route::prefix('certificates')->group(function () {
-        Route::get('list', [CertificateController::class, 'list'])->name('certificates.list');
-        Route::get('view/{id}', [CertificateController::class, 'viewCertificate'])->name('certificates.view');
-        Route::put('update{id}', [CertificateController::class, 'update'])->name('certificates.update');
+
+    Route::middleware(['role:admin,viewer'])->group(function () {
+        Route::prefix('certificates')->group(function () {
+            Route::get('list', [CertificateController::class, 'list'])->name('certificates.list');
+            Route::get('view/{id}', [CertificateController::class, 'viewCertificate'])->name('certificates.view');
+            Route::put('update{id}', [CertificateController::class, 'update'])->name('certificates.update');
+        });
     });
 
     // BARANGAY STAFF
@@ -95,13 +104,18 @@ Route::middleware('auth')->group(function () {
     });
 
     // Requests
-    Route::prefix('requests')->group(function () {
-        Route::get('list', [RequestController::class, 'list'])->name('requests.list');
-        // Route::get('view/{id}', [RequestController::class, 'viewRequest'])->name('requests.view');
-        Route::get('edit/{id}', [RequestController::class, 'editRequest'])->name('requests.edit');
-        Route::put('update/{id}', [RequestController::class, 'updateRequest'])->name('requests.update');
-        Route::get('create', [RequestController::class, 'createRequest'])->name('requests.create');
-        Route::post('store', [RequestController::class, 'store'])->name('requests.store');
+    Route::middleware(['role:admin,viewer'])->group(function () {
+        Route::prefix('requests')->group(function () {
+            Route::get('list', [RequestController::class, 'list'])->name('requests.list');
+            // Route::get('view/{id}', [RequestController::class, 'viewRequest'])->name('requests.view');
+
+            Route::middleware('role:admin')->group(function () {
+                Route::get('edit/{id}', [RequestController::class, 'editRequest'])->name('requests.edit');
+                Route::put('update/{id}', [RequestController::class, 'updateRequest'])->name('requests.update');
+                Route::get('create', [RequestController::class, 'createRequest'])->name('requests.create');
+                Route::post('store', [RequestController::class, 'store'])->name('requests.store');
+            });
+        });
     });
 
     // HOUSEHOLD
@@ -109,28 +123,30 @@ Route::middleware('auth')->group(function () {
         Route::get('list', [HouseholdController::class, 'index'])->name('households.list');
         Route::get('{household}/view', [HouseholdController::class, 'view'])->name('households.view');
 
-        Route::get('create', [HouseholdController::class, 'create'])->name('households.create');
-        Route::post('store', [HouseholdController::class, 'store'])->name('households.store');
-
-        Route::get('/households/{id}/edit', [HouseholdController::class, 'edit'])->name('households.edit');
-        Route::put('/households/{id}', [HouseholdController::class, 'update'])->name('households.update');
-
-        Route::get('create-family', [HouseholdController::class, 'createFamily'])->name('households.create-family');
-        Route::post('store-family', [HouseholdController::class, 'storeFamily'])->name('households.store-family');
-
-        Route::get('/households/{household}/create-another-family', [HouseholdController::class, 'createAnotherFamily'])
-            ->name('households.create-another-family');
-
-        Route::get('{family}/create-family-member', [HouseholdController::class, 'createFamilyMember'])->name('households.create-family-member');
-        Route::post('{family}/store-family-member', [HouseholdController::class, 'storeFamilyMember'])->name('households.store-family-member');
-        Route::get('view-family-members/{family}', [HouseholdController::class, 'viewFamilyWithMembers'])->name('households.view-family-with-members');
-
-        // updating user
-        Route::get('{household}/edit', [HouseholdController::class, 'edit'])->name('households.edit');
-        Route::put('{household}', [HouseholdController::class, 'update'])->name('households.update');
-
         // export
         Route::get('/household/export', [HouseholdController::class, 'export'])->name('households.export');
+
+        Route::middleware(['role:admin,bhw'])->group(function () {
+            Route::get('create', [HouseholdController::class, 'create'])->name('households.create');
+            Route::post('store', [HouseholdController::class, 'store'])->name('households.store');
+
+            Route::get('/households/{id}/edit', [HouseholdController::class, 'edit'])->name('households.edit');
+            Route::put('/households/{id}', [HouseholdController::class, 'update'])->name('households.update');
+
+            Route::get('create-family', [HouseholdController::class, 'createFamily'])->name('households.create-family');
+            Route::post('store-family', [HouseholdController::class, 'storeFamily'])->name('households.store-family');
+
+            Route::get('/households/{household}/create-another-family', [HouseholdController::class, 'createAnotherFamily'])
+                ->name('households.create-another-family');
+
+            Route::get('{family}/create-family-member', [HouseholdController::class, 'createFamilyMember'])->name('households.create-family-member');
+            Route::post('{family}/store-family-member', [HouseholdController::class, 'storeFamilyMember'])->name('households.store-family-member');
+            Route::get('view-family-members/{family}', [HouseholdController::class, 'viewFamilyWithMembers'])->name('households.view-family-with-members');
+
+            // updating user
+            Route::get('{household}/edit', [HouseholdController::class, 'edit'])->name('households.edit');
+            Route::put('{household}', [HouseholdController::class, 'update'])->name('households.update');
+        });
     });
 
     // COMPLAINTS

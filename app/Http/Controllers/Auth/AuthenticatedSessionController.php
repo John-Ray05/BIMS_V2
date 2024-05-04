@@ -29,7 +29,19 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(RouteServiceProvider::HOME);
+        // Retrieve the authenticated user
+        $user = Auth::user();
+
+        // Determine the user's role
+        $role = $user->role;
+
+        // Redirect the user based on their role
+
+        if ($role != 'new') {
+            return redirect(RouteServiceProvider::HOME);
+        } else {
+            return redirect()->route('newUser');
+        }
     }
 
     /**

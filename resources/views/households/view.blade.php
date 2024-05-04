@@ -38,9 +38,11 @@
         <p class="text-gray-600 dark:text-gray-400">No families found for this household.</p>
         @endif
     </div>
+    @if(auth()->user()->hasRole('admin','bhw'))
     <div class="text-right m-10">
         <x-primary-button>
             <a href="{{ route('households.create-another-family', ['household' => $household->id]) }}" class="btn btn-primary">Add Family</a>
         </x-primary-button>
     </div>
+    @endif
 </x-app-layout>
