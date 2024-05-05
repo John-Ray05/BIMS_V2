@@ -79,7 +79,7 @@ Route::middleware('auth')->group(function () {
 
     // CERTIFICATES
 
-    Route::middleware(['role:admin,viewer'])->group(function () {
+    Route::middleware(['role:admin'])->group(function () {
         Route::prefix('certificates')->group(function () {
             Route::get('list', [CertificateController::class, 'list'])->name('certificates.list');
             Route::get('view/{id}', [CertificateController::class, 'viewCertificate'])->name('certificates.view');
@@ -181,18 +181,21 @@ Route::middleware('auth')->group(function () {
         Route::post('{occupation}/store-resident', [OccupationController::class, 'storeResident'])->name('occupations.store-resident');
     });
 
-    // Clearances
-    Route::prefix('clearance')->group(function () {
-        Route::get('list', [ClearanceController::class, 'list'])->name('clearance.list');
-        Route::get('view/{id}', [ClearanceController::class, 'view'])->name('clearance.view');
-        Route::put('update/{id}', [ClearanceController::class, 'update'])->name('clearance.update');
-    });
+    
+    Route::middleware('role:admin')->group(function () {
+        // Clearances
+        Route::prefix('clearance')->group(function () {
+            Route::get('list', [ClearanceController::class, 'list'])->name('clearance.list');
+            Route::get('view/{id}', [ClearanceController::class, 'view'])->name('clearance.view');
+            Route::put('update/{id}', [ClearanceController::class, 'update'])->name('clearance.update');
+        });
 
-    // Permits
-    Route::prefix('permit')->group(function () {
-        Route::get('list', [PermitController::class, 'list'])->name('permit.list');
-        Route::get('view/{id}', [PermitController::class, 'view'])->name('permit.view');
-        Route::put('update/{id}', [PermitController::class, 'update'])->name('permit.update');
+        // Permits
+        Route::prefix('permit')->group(function () {
+            Route::get('list', [PermitController::class, 'list'])->name('permit.list');
+            Route::get('view/{id}', [PermitController::class, 'view'])->name('permit.view');
+            Route::put('update/{id}', [PermitController::class, 'update'])->name('permit.update');
+        });
     });
 
     // Projects
