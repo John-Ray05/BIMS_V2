@@ -39,24 +39,25 @@
                         {{ __('Requests') }}
                     </x-nav-link>
                 </div>
+                    @if(auth()->user()->hasRole('admin'))
+                        <div>
+                            <x-nav-link class="w-64" :href="route('certificates.list')" :active="request()->routeIs('certificates') || strpos(url()->current(), 'certificates') !== false">
+                                {{ __('Certificates') }}
+                            </x-nav-link>
+                        </div>
 
-                <div>
-                    <x-nav-link class="w-64" :href="route('certificates.list')" :active="request()->routeIs('certificates') || strpos(url()->current(), 'certificates') !== false">
-                        {{ __('Certificates') }}
-                    </x-nav-link>
-                </div>
+                        <div>
+                            <x-nav-link class="w-64" :href="route('clearance.list')" :active="request()->routeIs('clearance') || strpos(url()->current(), 'clearance') !== false">
+                                {{ __('Clearances') }}
+                            </x-nav-link>
+                        </div>
 
-                <div>
-                    <x-nav-link class="w-64" :href="route('clearance.list')" :active="request()->routeIs('clearance') || strpos(url()->current(), 'clearance') !== false">
-                        {{ __('Clearances') }}
-                    </x-nav-link>
-                </div>
-
-                <div>
-                    <x-nav-link class="w-64" :href="route('permit.list')" :active="request()->routeIs('permit') || strpos(url()->current(), 'permit') !== false">
-                        {{ __('Permits') }}
-                    </x-nav-link>
-                </div>
+                        <div>
+                            <x-nav-link class="w-64" :href="route('permit.list')" :active="request()->routeIs('permit') || strpos(url()->current(), 'permit') !== false">
+                                {{ __('Permits') }}
+                            </x-nav-link>
+                        </div>
+                    @endif
 
                 <div>
                     <x-nav-link class="w-64" :href="route('complaints.list')" :active="request()->routeIs('complaints') || strpos(url()->current(), 'complaints') !== false">
