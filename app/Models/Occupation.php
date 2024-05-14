@@ -16,6 +16,6 @@ class Occupation extends Model
 
     public function residents()
     {
-        return $this->belongsToMany(Resident::class, 'residents_occupations');
+        return $this->hasMany(Resident::class);
     }
 }

@@ -76,9 +76,15 @@
                         <option value="0">Not Voter</option>
                     </select>
                 </div>
-                <div>
-                    <label for="occupation_id" class="text-sm text-slate-700">Occupation</label>
-                    <input type="text" name="occupation_id" id="occupation_id" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full" value="{{ old('name') }}">
+                <div style="margin-top: 24px;">
+                    <!-- <label for="occupation_id" class="text-sm text-slate-700">Occupation</label> -->
+                    <!-- <input type="text" name="occupation_id" id="occupation_id" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full" value="{{ old('name') }}"> -->
+                    <select name="occupation_id" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                        <option value="">Select Occupation</option>
+                        @foreach($occupations as $occupation)
+                            <option value="{{ $occupation->id }}">{{ $occupation->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
                 <div>
                     <label for="residency_type" class="text-sm text-slate-700">Residency Type</label>

@@ -22,6 +22,7 @@ class UserSeeder extends Seeder
             'is_active' => fake()->boolean(),
             'password' => Hash::make('password'), // password
             'remember_token' => Str::random(10),
+            'role' => 'admin',
         ]);
         User::factory()->times(50)->create();
     }
