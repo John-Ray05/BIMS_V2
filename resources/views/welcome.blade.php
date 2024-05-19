@@ -1056,7 +1056,7 @@
 
 <body class="antialiased bg-slate-50">
     {{-- Navigation --}}
-    <div class="bg-emerald-300 w-full top-0 fixed grid grid-flow-col p-5 z-50">
+    <div class="bg-red-900 w-full top-0 fixed grid grid-flow-col p-5 z-50">
         @if (Route::has('login'))
         <div class="flex">
             <!-- Logo -->
@@ -1068,21 +1068,17 @@
         </div>
 
         <div class="my-auto space-x-5 text-right">
-            <a href="#home" class="hover:bg-teal-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-teal-100 active:p-2 active:border-0 active:rounded-sm">HOME</a>
-            <a href="#officials" class="hover:bg-teal-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-teal-100 active:p-2 active:border-0 active:rounded-sm">OFFICIALS</a>
-            <a href="#org-chart" class="hover:bg-teal-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-teal-100 active:p-2 active:border-0 active:rounded-sm">ORGANIZATIONAL
+            <a href="#home" class="font-semibold  text-white hover:text-gray-900 hover:bg-teal-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-teal-100 active:p-2 active:border-0 active:rounded-sm">HOME</a>
+            <a href="#officials" class="font-semibold  text-white hover:text-gray-900 hover:bg-teal-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-teal-100 active:p-2 active:border-0 active:rounded-sm">OFFICIALS</a>
+            <a href="#org-chart" class="font-semibold  text-white hover:text-gray-900  hover:bg-teal-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-teal-100 active:p-2 active:border-0 active:rounded-sm">ORGANIZATIONAL
                 CHART</a>
-            <a href="#request" class="hover:bg-teal-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-teal-100 active:p-2 active:border-0 active:rounded-sm">REQUEST
-                A DOCUMENT</a>
-            <a href="#request" class="hover:bg-teal-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-teal-100 active:p-2 active:border-0 active:rounded-sm">FILE
-                A COMPLAINT</a>
         </div>
 
-        <div class="my-auto justify-self-end">
+        <div class="my-auto justify-self-center">
             @auth
-            <a href="{{ url('/dashboard') }}" class="font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Dashboard</a>
+            <a href="{{ url('/dashboard') }}" class="font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Dashboard</a>
             @else
-            <a href="{{ route('login') }}" class="font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log
+            <a href="{{ route('login') }}" class="font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log
                 in</a>
             @endauth
         </div>
@@ -1101,36 +1097,6 @@
     </div>
 
     {{-- CTA --}}
-    <div class="h-screen p-10 text-center flex justify-center" id="request">
-        <div class="w-3/5 grid grid-flow-row gap-4">
-            <div class="font-bold text-2xl">FEATURES YOU COULD UTILIZE</div>
-            <div class="grid grid-cols-3 gap-4 bg-white border rounded-md p-7">
-                <div class="bg-amber-500 w-3/4 justify-self-center flex justify-center items-center">
-                    <span class="material-symbols-outlined text-9xl p-2">description</span>
-                </div>
-                <div class="flex col-span-2 flex-col text-left">
-                    <h1 class="font-bold">REQUEST DOCUMENTS FROM OUR BARANGAY EASIER!</h1>
-                    <p class="my-3">For faster and much convenient way of requesting documents, try our Barangay
-                        Information System’s Document Request Feature! Just request and you’ll get it in no time!</p>
-                    <a href="{{ route('requests.create') }}" class="inline-flex items-center justify-center my-2 text-center px-4 py-2 w-fit h-10 bg-emerald-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-emerald-700 focus:bg-emerald-700 active:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition ease-in-out duration-150">REQUEST
-                        A DOCUMENT</a>
-                </div>
-            </div>
-            <div class="grid grid-cols-3 gap-4 bg-white border rounded-md p-7">
-                <div class="bg-red-500 w-3/4 justify-self-center flex justify-center items-center">
-                    <span class="material-symbols-outlined text-9xl p-2">e911_emergency</span>
-                </div>
-                <div class="flex col-span-2 flex-col text-left">
-                    <h1 class="font-bold">HAVING PROBLEMS WITH SOMETHING? REPORT IT NOW!</h1>
-                    <p class="my-3">Are you experiencing inconveniences, encountered an incident, or any disturbances
-                        within our barangay? You can now file a complaint to address these issues using our Barangay
-                        Information System! Just click the button below.</p>
-                    <a href="{{ route('complaints.create') }}" class="inline-flex items-center justify-center my-2 text-center px-4 py-2 w-fit h-10 bg-emerald-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-emerald-700 focus:bg-emerald-700 active:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition ease-in-out duration-150">REPORT
-                        A COMPLAINT</a>
-                </div>
-            </div>
-        </div>
-    </div>
     <div class="h-fit p-10 text-center flex justify-center" id="officials">
         <div class="w-3/5 flex flex-col">
             <div class="font-bold text-2xl my-10">BARANGAY OFFICIALS</div>
@@ -1193,7 +1159,7 @@
     </div>
 
     {{-- footer --}}
-    <div class="w-full bg-emerald-300 p-10 grid grid-cols-4 gap-10">
+    <div class="w-full bg-red-900 p-10 grid grid-cols-4 gap-10 text-white">
         <div class="flex flex-col">
             <!-- Logo -->
             <div class="shrink-0 flex items-center">
