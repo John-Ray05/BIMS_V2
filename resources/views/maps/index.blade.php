@@ -1,0 +1,151 @@
+<x-app-layout>
+    <style>
+        div#tbl-main {
+            overflow: auto;
+            height: 339px;
+            overflow-x: hidden;
+        }
+
+        .bg-white.rounded-lg.shadow-lg.w-full.mx-4.md\:mx-6.lg\:mx-8.max-w-3xl {
+            max-width: 100% !important;
+        }
+    </style>
+    <div class="flex items-center">
+        <div class="w-1/2">
+            <h1 class="text-xl">Geographics Maps</h1>
+        </div>
+        <div class="w-1/2 text-right">
+            <button class="bg-blue-500 text-white px-4 py-2 rounded" onclick="openModal('myModal')">Search
+                Location</button>
+        </div>
+    </div>
+    <br>
+    <div class="p-6 bg-white border-b border-gray-200">
+        <div id="map-container" style="width: 100%; height: 100vh;"></div>
+    </div>
+
+    <!-- Modal -->
+    <div id="myModal" class="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 hidden">
+        <div class="bg-white rounded-lg shadow-lg w-full mx-4 md:mx-6 lg:mx-8 max-w-3xl">
+            <div class="p-4 border-b flex justify-between items-center">
+                <h2 class="text-lg font-bold">Search Location</h2>
+                <button class="text-gray-500 hover:text-gray-700" onclick="closeModal('myModal')">&times;</button>
+            </div>
+            <div class="p-4" id="tbl-main">
+                <table class="w-full py-3 table-fixed" id="myTable">
+                    <thead class="bg-slate-100 m-5">
+                        <tr>
+                            <th class="columns-auto py-4 px-4 text-left">Name</th>
+                            <th class="columns-auto py-1 text-left">Gender</th>
+                            <th class="columns-auto py-1 text-left">Age</th>
+                            <th class="columns-auto py-1 text-left">Sector</th>
+                            <th class="columns-auto py-1 text-left">Residency Type</th>
+                            <th class="columns-auto py-1 text-left">Contact Information</th>
+                            <th class="columns-auto py-1 text-left">Address</th>
+                            <th class="columns-auto py-1 text-left">Search Location</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($residents as $resident)
+                            <tr class="odd:bg-white even:bg-slate-50 hover:bg-emerald-100 resident-row"
+                                data-resident-id="{{ $resident->id }}">
+                                <td class="columns-auto py-4 px-4">{{ $resident->getFullName() }}</td>
+                                <td class="columns-auto p-1">{{ $resident->getGender() }}</td>
+                                <td class="columns-auto p-1">{{ $resident->getAge() }}</td>
+                                <td class="columns-auto p-1">{{ $resident->sector->number }}</td>
+                                <td class="columns-auto p-1">{{ $resident->getResidencyType() }}</td>
+                                <td class="columns-auto p-1">{{ $resident->getContactNumber() }}</td>
+                                <td class="p-2">{{ $resident->address }}</td>
+                                <td class="p-2">
+                                    <a href="{{ route('searchmap', ['lat' => str_replace("#", "", $resident->address), 'lng' => 121.0437003]) }}">View Map</a>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-4 border-t flex justify-end">
+                <button class="bg-gray-500 text-white px-4 py-2 rounded mr-2"
+                    onclick="closeModal('myModal')">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="//cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script>
+        function initMap() {
+            // const myLatLng = {
+            //     lat: 14.5776984,
+            //     lng: 121.0405488
+            // };
+
+            const myLatLng = {
+                lat: {{ isset($_GET['lat']) ? $_GET['lat'] : 14.5776984 }},
+                lng: {{ isset($_GET['lng']) ? $_GET['lng'] : 121.0405488 }}
+            };
+            const zoomLevel = 17;
+
+            const map = new google.maps.Map(document.getElementById('map-container'), {
+                zoom: zoomLevel,
+                center: myLatLng
+            });
+
+            const completeAddress = 'Sample Complete Address';
+
+            const marker = new google.maps.Marker({
+                position: myLatLng,
+                map: map,
+                title: 'My Location'
+            });
+
+            const infoWindow = new google.maps.InfoWindow({
+                content: completeAddress
+            });
+
+            marker.addListener('click', () => {
+                infoWindow.open(map, marker);
+            });
+        }
+
+        // document.getElementById('address-form').addEventListener('submit', function(event) {
+        //     event.preventDefault();
+        //     var address = document.getElementById('address').value;
+        //     getCoordinates(address);
+        // });
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        let table = $('#myTable').DataTable({
+            "lengthMenu": [10, 25, 50, 75, 100],
+            "pageLength": 25,
+            "columnDefs": [{
+                "orderable": false,
+                "targets": -1
+            }]
+        });
+
+        function getCoordinates(address) {
+            var geocoder = new google.maps.Geocoder();
+            geocoder.geocode({
+                'address': address
+            }, function(results, status) {
+                if (status == 'OK') {
+                    var latitude = results[0].geometry.location.lat();
+                    var longitude = results[0].geometry.location.lng();
+                    document.getElementById('result').innerHTML = 'Latitude: ' + latitude + '<br>Longitude: ' +
+                        longitude + "<br>Complete Address: " + address;
+                } else {
+                    alert('Geocode was not successful for the following reason: ' + status);
+                }
+            });
+        }
+    </script>
+
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCGALtYQRHGUahRs6HmVfNTaqTKicXrxzg&callback=initMap"></script>
+</x-app-layout>

@@ -65,10 +65,42 @@
             </dl>
         </div>
     </div>
+    
+    {{-- <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCGALtYQRHGUahRs6HmVfNTaqTKicXrxzg&callback=initMap">
+  </script> --}}
+</head>
+<body>
+  {{-- <div id="map-container" style="width: 100%px; height: 400px;"></div>
+  <br>
+  <input type="text" id="address-input" placeholder="Enter Address">
+  <button onclick="geocodeAddress()">Geocode</button>
+
+  <script>
+    function initMap() {
+      const myLatLng = { lat: 14.9214911, lng: 120.4800597 }; // Sydney, Australia coordinates ([latitude || 14.9214911, longitude || 120.4800597], 13);
+      const zoomLevel = 17;
+      const map = new google.maps.Map(document.getElementById('map-container'), {
+        zoom: zoomLevel,
+        center: myLatLng
+      });
+    }
+  </script>
 
 <script>
 function redirectTo(path) {
     window.location = path;
+
+    function initMap() {
+  // Set the desired location (replace with your coordinates)
+  const myLatLng = { lat: 37.7749, lng: -122.4194 }; // Example coordinates for San Francisco
+
+  // Create a new map object
+  const map = new google.maps.Map(document.getElementById("map"), {
+    zoom: 10,
+    center: myLatLng,
+  });
 }
-</script>
+}
+</script> --}}
 </x-app-layout>

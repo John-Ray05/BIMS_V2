@@ -29,6 +29,12 @@
                     </x-nav-link>
                 </div>
 
+                <div>
+                    <x-nav-link class="w-64" :href="route('maps')" :active="request()->routeIs('maps.index') || strpos(url()->current(), 'maps.index') !== false">
+                        {{ __('Geographic Maps') }}
+                    </x-nav-link>
+                </div>
+
                 <div style="padding: 5px;">
                     <hr />
                 </div>

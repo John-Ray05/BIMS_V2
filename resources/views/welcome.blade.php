@@ -1103,48 +1103,48 @@
             <div class="space-y-7">
                 <div class="grid justify-items-center">
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Abraham.png') }}" alt="punong barangay" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
-                        <h1 class="font-bold mt-3">PUNONG BARANGAY</h1>
-                        <p class="text-sm">HON. ABRAHAM PANELO</p>
+                        <img src="{{ asset('assets/brgy-officials/Antonio.png') }}" alt="punong barangay" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <h1 class="font-bold mt-3">PUNONG BARANGAY <br> (LOCALE CHIEF EXECUTIVE)</h1>
+                        <p class="text-sm">HON. ANTONIO BAU</p>
                     </div>
                 </div>
                 <div class="grid grid-cols-3 gap-4">
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Benjamin.png') }}" alt="kagawad sector 1" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
-                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (SECTOR 1)</h1>
-                        <p class="text-sm">HON. BENJAMIN REFUERZO</p>
+                        <img src="{{ asset('assets/brgy-officials/Relly.png') }}" alt="kagawad sector 1" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON EDUCATION)</h1>
+                        <p class="text-sm">HON. RELLY LAGMAN</p>
                     </div>
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Dante.png') }}" alt="kagawad sector 2" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
-                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (SECTOR 2)</h1>
-                        <p class="text-sm">HON. DANTE REFUERZO</p>
+                        <img src="{{ asset('assets/brgy-officials/Nino.png') }}" alt="kagawad sector 2" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON HEALTH)</h1>
+                        <p class="text-sm">HON. NINO DANAN</p>
                     </div>
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Ramon.png') }}" alt="kagawad sector 3" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
-                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (SECTOR 3)</h1>
-                        <p class="text-sm">HON. RAMON MABALOT JR.</p>
+                        <img src="{{ asset('assets/brgy-officials/Teddy.png') }}" alt="kagawad sector 3" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON APPROPRIATION)</h1>
+                        <p class="text-sm">HON. TEDDY MACABULOS</p>
                     </div>
                 </div>
                 <div class="grid grid-cols-4  gap-4">
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="https://placehold.co/400" alt="kagawad sector 4" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
-                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (SECTOR 4)</h1>
-                        <p class="text-sm">HON. CONSOLACION ROSAL</p>
+                        <img src="{{ asset('assets/brgy-officials/Wilfredo.png') }}" alt="kagawad sector 4" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br>  (COMMITTEE ON APPROPRIATION)</h1>
+                        <p class="text-sm">HON. WILFREDO ADRIANO</p>
                     </div>
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Regina.png') }}" alt="kagawad sector 5" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
-                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (SECTOR 5)</h1>
-                        <p class="text-sm">HON. REGINA ELENA OLLERO</p>
+                        <img src="{{ asset('assets/brgy-officials/Elmer.png') }}" alt="kagawad sector 5" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON CLEAN AND GREEN AND DENR)</h1>
+                        <p class="text-sm">HON. ELMER PARAYO</p>
                     </div>
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Joseph.png') }}" alt="kagawad sector 6" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
-                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (SECTOR 6)</h1>
-                        <p class="text-sm">HON. JOSEPH PANELO</p>
+                        <img src="{{ asset('assets/brgy-officials/Noel.png') }}" alt="kagawad sector 6" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON PEACE AND ORDER)</h1>
+                        <p class="text-sm">HON. NOEL MONTEMAYOR</p>
                     </div>
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Romjoy.png') }}" alt="kagawad sector 7" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
-                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (SECTOR 7)</h1>
-                        <p class="text-sm">HON. ROMJOY PANELO</p>
+                        <img src="{{ asset('assets/brgy-officials/Edwin.png') }}" alt="kagawad sector 7" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON PUBLIC WORKS AND HIGHWAY)</h1>
+                        <p class="text-sm">HON. EDWIN SABINO</p>
                     </div>
                 </div>
             </div>
