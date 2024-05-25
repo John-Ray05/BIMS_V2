@@ -52,7 +52,7 @@
                                 <td class="columns-auto py-4 px-4">{{ $resident->getFullName() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getGender() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getAge() }}</td>
-                                <td class="columns-auto p-1">{{ $resident->sector->number }}</td>
+                                <td class="columns-auto p-1">{{ $resident->sector ? $resident->sector->number : 'N/A' }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getResidencyType() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getContactNumber() }}</td>
                                 <td class="p-2">{{ $resident->address }}</td>
@@ -79,17 +79,17 @@
             // };
 
             const myLatLng = {
-                lat: {{ isset($_GET['lat']) ? $_GET['lat'] : 14.5776984 }},
-                lng: {{ isset($_GET['lng']) ? $_GET['lng'] : 121.0405488 }}
+                lat: {{ isset($_GET['lat']) ? $_GET['lat'] : 14.92222 }},
+                lng: {{ isset($_GET['lng']) ? $_GET['lng'] : 120.479909 }}
             };
-            const zoomLevel = 17;
+            const zoomLevel = 15;
 
             const map = new google.maps.Map(document.getElementById('map-container'), {
                 zoom: zoomLevel,
                 center: myLatLng
             });
 
-            const completeAddress = 'Sample Complete Address';
+            const completeAddress = 'Barangay Bodega';
 
             const marker = new google.maps.Marker({
                 position: myLatLng,

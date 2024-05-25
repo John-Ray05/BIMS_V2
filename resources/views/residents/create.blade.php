@@ -66,7 +66,8 @@
                 </div>
                 <div>
                     <label for="contact_num" class="text-sm text-slate-700">Contact Number</label>
-                    <input type="text" name="contact_num" id="contact_num" value="{{ old('contact_num') }}" required autocomplete="contact_num" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <input type="tel" name="contact_num" id="contact_num" oninput="validatePhoneNumber(this)" value="{{ old('contact_num') }}" required autocomplete="contact_num" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <div id="alertPhoneNumber" style="color: red;"></div>
                 </div>
                 <div>
                     <label for="is_voter" class="text-sm text-slate-700">Voter</label>
@@ -76,15 +77,10 @@
                         <option value="0">Not Voter</option>
                     </select>
                 </div>
-                <div style="margin-top: 24px;">
-                    <!-- <label for="occupation_id" class="text-sm text-slate-700">Occupation</label> -->
-                    <!-- <input type="text" name="occupation_id" id="occupation_id" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full" value="{{ old('name') }}"> -->
-                    <select name="occupation_id" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
-                        <option value="">Select Occupation</option>
-                        @foreach($occupations as $occupation)
-                            <option value="{{ $occupation->id }}">{{ $occupation->name }}</option>
-                        @endforeach
-                    </select>
+
+                <div>
+                    <label for="occupation_id" class="text-sm text-slate-700">Occupation</label>
+                    <input type="text" name="occupation_id" id="occupation_id" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full" value="{{ old('occupation_id') }}">
                 </div>
                 <div>
                     <label for="residency_type" class="text-sm text-slate-700">Residency Type</label>
@@ -98,10 +94,24 @@
                 </div>
             </div>
             <div class="grid grid-cols-3 gap-4">
-                <div class="col-span-2">
-                    <label for="address" class="text-sm text-slate-700">Address</label>
-                    <textarea type="text" name="address" id="address" value="{{ old('address') }}" required rows="4" autocomplete="address" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
-                </textarea>
+                <div>
+                    <label for="educational_attainment" class="text-sm text-slate-700">Educational Attainment</label>
+                    <select name="educational_attainment" id="educational_attainment" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                        <option value="" disabled selected>Select educational attainment</option>
+                        <option value="no_schooling">No Schooling</option>
+                        <option value="primary">Primary Education</option>
+                        <option value="secondary">Secondary Education</option>
+                        <option value="high_school">High School Diploma/GED</option>
+                        <option value="vocational">Vocational Training</option>
+                        <option value="associate">Associate's Degree</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="doctorate">Doctorate/PhD</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="health_status" class="text-sm text-slate-700">Health Condition</label>
+                    <input type="text" name="health_status" id="health_status" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full" value="{{ old('health_status') }}">
                 </div>
                 <div>
                     <label for="sector_id" class="text-sm text-slate-700">Sector Number</label>
@@ -117,9 +127,12 @@
             <div class="grid grid-cols-3 gap-4">
                 <div>
                     <label for="avatar" class="text-sm text-slate-700">Avatar</label>
-                    <input type="file" name="avatar" id="avatar" value="{{ old('address') }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <input type="file" name="avatar" id="avatar" value="{{ old('avatar') }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
                 </div>
-
+                <div class="col-span-2">
+                    <label for="address" class="text-sm text-slate-700">Address</label>
+                    <textarea type="text" name="address" id="address" value="{{ old('address') }}" required rows="1" autocomplete="address" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full"></textarea>
+                </div>
             </div>
             <h1 class="pt-3 pb-1 font-bold">Sector</h1>
             <div class="grid">
@@ -177,4 +190,36 @@
 
 
     </form>
+
+    <script>
+        function validatePhoneNumber(input) {
+            // Remove any non-numeric characters
+            
+            
+            // Check if the input value contains non-numeric characters
+            if (/\D/.test(input.value)) {
+                // Show alert
+                document.getElementById('alertPhoneNumber').innerHTML = "Please enter only numbers for the contact number.";
+            } 
+
+            else if (input.value.length < 9 || input.value.length > 10) {
+                // Show alert for invalid length
+            document.getElementById('alertPhoneNumber').innerHTML = "Phone number must be between 9 and 10 digits.";
+            }
+            else {
+                // Hide alert if input is valid
+                document.getElementById('alertPhoneNumber').innerHTML = "";
+            }
+
+            if (input.value.length < 9 || input.value.length > 10) {
+            // Show alert for invalid length
+            document.getElementById('alertPhoneNumber').innerHTML = "Phone number must be between 9 and 10 digits.";
+            } else {
+            // Hide alert if input is valid
+            document.getElementById('alertPhoneNumber').innerHTML = "";
+            }
+
+            input.value = input.value.replace(/\D/g, '');
+        }
+    </script>
 </x-app-layout>

@@ -112,9 +112,26 @@
                         @endif
                     </select>
                 </div>
+
                 <div>
+                    <label for="religion" class="text-sm text-slate-700">Occupation</label>
+                    <input type="text" name="occupation_id" id="occupation_id" value="{{ $resident->occupation_id }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                </div>
+                
+                {{-- <div>
+                    <label for="occupation_id" class="text-sm text-slate-700">Occupation</label>
+                    <span class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                        @foreach($resident->occupations as $occupation)
+                        {{ $occupation->name }}
+                        @if(!$loop->last)
+                        ,
+                        @endif
+                        @endforeach
+                    </span>
+                </div> --}}
+                {{-- <div>
                     <label for="household" class="text-sm text-slate-700">Household</label>
-                    <div class="inline-flex items-center  p-3 text-sm leading-5 text-gray-500 border-2 rounded-md border-slate-400 bg-white w-full" @disabled(true)>
+                    <div class="inline-flex items-center  p-3 text-sm leading-5 text-gray-500 border-2 rounded-md border-slate-400 bg-white w-full" @disabled(false)>
                         @if ($resident->household_id)
                         @php
                         $household = App\Models\Household::find($resident->household_id);
@@ -124,18 +141,8 @@
                         @endif
                         @endif
                     </div>
-                </div>
-                <div>
-                    <label for="occupation_id" class="text-sm text-slate-700">Occupation</label>
-                    <span class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
-                        @foreach($resident->occupations as $occupation)
-                        {{ $occupation->name }}
-                        @if(!$loop->last)
-                        ,
-                        @endif
-                        @endforeach
-                    </span>
-                </div>
+                </div> --}}
+                
                 <div>
                     <label for="residency_type" class="text-sm text-slate-700">Residency Type</label>
                     <select name="residency_type" id="residency_type" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
@@ -164,10 +171,108 @@
                 </div>
             </div>
             <div class="grid grid-cols-3 gap-4">
-                <div class="col-span-2">
-                    <label for="address" class="text-sm text-slate-700">Address</label>
-                    <textarea type="text" name="address" id="address" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">{{ $resident->address }}</textarea>
+                <div>
+                    <label for="educational_attainment" class="text-sm text-slate-700">Educational Attainment</label>
+                    <select name="educational_attainment" id="educational_attainment" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                        @if ($resident->educational_attainment == 'no_schooling')
+                        <option value="no_schooling" selected>No Schooling</option>
+                        <option value="primary">Primary Education</option>
+                        <option value="secondary">Secondary Education</option>
+                        <option value="high_school">High School Diploma/GED</option>
+                        <option value="vocational">Vocational Training</option>
+                        <option value="associate">Associate's Degree</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="doctorate">Doctorate/PhD</option>
+                        @elseif ($resident->educational_attainment == 'primary')
+                        <option value="no_schooling">No Schooling</option>
+                        <option value="primary" selected>Primary Education</option>
+                        <option value="secondary">Secondary Education</option>
+                        <option value="high_school">High School Diploma/GED</option>
+                        <option value="vocational">Vocational Training</option>
+                        <option value="associate">Associate's Degree</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="doctorate">Doctorate/PhD</option>
+                        @elseif ($resident->educational_attainment == 'secondary')
+                        <option value="no_schooling">No Schooling</option>
+                        <option value="primary">Primary Education</option>
+                        <option value="secondary" selected>Secondary Education</option>
+                        <option value="high_school">High School Diploma/GED</option>
+                        <option value="vocational">Vocational Training</option>
+                        <option value="associate">Associate's Degree</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="doctorate">Doctorate/PhD</option>
+                        @elseif ($resident->educational_attainment == 'high_school')
+                        <option value="no_schooling">No Schooling</option>
+                        <option value="primary">Primary Education</option>
+                        <option value="secondary">Secondary Education</option>
+                        <option value="high_school" selected>High School Diploma/GED</option>
+                        <option value="vocational">Vocational Training</option>
+                        <option value="associate">Associate's Degree</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="doctorate">Doctorate/PhD</option>
+                        @elseif ($resident->educational_attainment == 'vocational')
+                        <option value="no_schooling">No Schooling</option>
+                        <option value="primary">Primary Education</option>
+                        <option value="secondary">Secondary Education</option>
+                        <option value="high_school" >High School Diploma/GED</option>
+                        <option value="vocational" selected>Vocational Training</option>
+                        <option value="associate">Associate's Degree</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="doctorate">Doctorate/PhD</option>
+                        @elseif ($resident->educational_attainment == 'associate')
+                        <option value="no_schooling">No Schooling</option>
+                        <option value="primary">Primary Education</option>
+                        <option value="secondary">Secondary Education</option>
+                        <option value="high_school">High School Diploma/GED</option>
+                        <option value="vocational">Vocational Training</option>
+                        <option value="associate" selected>Associate's Degree</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="doctorate">Doctorate/PhD</option>
+                        @elseif ($resident->educational_attainment == 'bachelor')
+                        <option value="no_schooling">No Schooling</option>
+                        <option value="primary">Primary Education</option>
+                        <option value="secondary">Secondary Education</option>
+                        <option value="high_school">High School Diploma/GED</option>
+                        <option value="vocational">Vocational Training</option>
+                        <option value="associate">Associate's Degree</option>
+                        <option value="bachelor" selected>Bachelor's Degree</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="doctorate">Doctorate/PhD</option>
+                        @elseif ($resident->educational_attainment == 'master')
+                        <option value="no_schooling">No Schooling</option>
+                        <option value="primary">Primary Education</option>
+                        <option value="secondary">Secondary Education</option>
+                        <option value="high_school">High School Diploma/GED</option>
+                        <option value="vocational">Vocational Training</option>
+                        <option value="associate">Associate's Degree</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="master" selected>Master's Degree</option>
+                        <option value="doctorate">Doctorate/PhD</option>
+                        @elseif ($resident->educational_attainment == 'doctorate')
+                        <option value="no_schooling">No Schooling</option>
+                        <option value="primary">Primary Education</option>
+                        <option value="secondary">Secondary Education</option>
+                        <option value="high_school">High School Diploma/GED</option>
+                        <option value="vocational">Vocational Training</option>
+                        <option value="associate">Associate's Degree</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="doctorate" selected>Doctorate/PhD</option>
+                        @endif
+                    </select>
                 </div>
+
+                <div>
+                    <label for="health_status" class="text-sm text-slate-700">Health Status</label>
+                    <input type="text" name="health_status" id="health_status" value="{{ old($resident->health_status) }}" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                </div>
+                
                 <div>
                     <label for="sector-number" class="text-sm text-slate-700">Sector Number</label>
                     <select name="sector_number" id="sector-number" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
@@ -186,6 +291,10 @@
                 <div>
                     <label for="avatar" class="text-sm text-slate-700">Avatar</label>
                     <input type="file" name="avatar" id="avatar" value="{{ $resident->avatar }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                </div>
+                <div class="col-span-2">
+                    <label for="address" class="text-sm text-slate-700">Address</label>
+                    <textarea type="text" name="address" id="address" rows="1" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">{{ $resident->address }}</textarea>
                 </div>
 
             </div>

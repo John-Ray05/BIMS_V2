@@ -1056,43 +1056,49 @@
 
 <body class="antialiased bg-slate-50">
     {{-- Navigation --}}
-    <div class="bg-red-900 w-full top-0 fixed grid grid-flow-col p-5 z-50">
-        @if (Route::has('login'))
-        <div class="flex">
-            <!-- Logo -->
-            <div class="shrink-0 flex items-center">
-                <a href="{{ route('dashboard') }}">
-                    <x-application-logo container="flex" titlefluid="grid" logo="w-12 mx-2" title="font-bold text-base" subtitle="text-xs leading-tight" />
-                </a>
+    <div>
+            <div class="w-full top-0 fixed grid grid-flow-col p-4 z-50 drop-shadow " >
+                @if (Route::has('login'))
+                <div class="flex">
+                    <!-- Logo -->
+                    <div class="shrink-0 flex items-center text-white">
+                        <a href="{{ route('dashboard') }}">
+                            <x-application-logo container="flex" titlefluid="grid" logo="w-12 mx-2" title="font-bold text-base" subtitle="text-xs leading-tight" />
+                        </a>
+                    </div>
+                </div>
+
+                <div class="my-auto space-x-5 text-right">
+                    <a href="#home" class="font-semibold  text-white hover:text-gray-900 hover:bg-red-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-red-100 active:p-2 active:border-0 active:rounded-sm">HOME</a>
+                    <a href="#officials" class="font-semibold  text-white hover:text-gray-900 hover:bg-red-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-red-100 active:p-2 active:border-0 active:rounded-sm">OFFICIALS</a>
+                    <a href="#org-chart" class="font-semibold  text-white hover:text-gray-900  hover:bg-red-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-red-100 active:p-2 active:border-0 active:rounded-sm">ORGANIZATIONAL
+                        CHART</a>
+                </div>
+
+                
+
+                <div class="my-auto justify-self-center">
+                    @auth
+                    <a href="{{ url('/dashboard') }}" class="bg-red-700 p-2 active:border-0 active:rounded-sm rounded font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Dashboard</a>
+                    @else
+                    <a href="{{ route('login') }}" class="bg-red-700 p-2 active:border-0 active:rounded-sm rounded font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log
+                        in</a>
+                    @endauth
+                </div>
+                @endif
             </div>
-        </div>
-
-        <div class="my-auto space-x-5 text-right">
-            <a href="#home" class="font-semibold  text-white hover:text-gray-900 hover:bg-teal-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-teal-100 active:p-2 active:border-0 active:rounded-sm">HOME</a>
-            <a href="#officials" class="font-semibold  text-white hover:text-gray-900 hover:bg-teal-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-teal-100 active:p-2 active:border-0 active:rounded-sm">OFFICIALS</a>
-            <a href="#org-chart" class="font-semibold  text-white hover:text-gray-900  hover:bg-teal-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-teal-100 active:p-2 active:border-0 active:rounded-sm">ORGANIZATIONAL
-                CHART</a>
-        </div>
-
-        <div class="my-auto justify-self-center">
-            @auth
-            <a href="{{ url('/dashboard') }}" class="font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Dashboard</a>
-            @else
-            <a href="{{ route('login') }}" class="font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log
-                in</a>
-            @endauth
-        </div>
-        @endif
+        <div class="bg-black w-full top-0 fixed p-9 z-30 drop-shadow" style="opacity: 0.5;" ></div>
     </div>
+    
 
     {{-- Banner --}}
     <div class="relative h-screen" id="home">
         <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/assets/Bodega_Welcome.jfif')"></div>
         <div class="absolute inset-0 bg-black opacity-50"></div>
         <div class="absolute inset-0 flex items-center justify-center flex-col">
-            <h1 class="text-lg font-semibold text-white">INFORMATION MANAGEMENT SYSTEM OF</h1>
-            <h1 class="text-8xl font-black text-white">BARANGAY BODEGA</h1>
-            <h1 class="text-lg font-semibold text-white">FLORIDABLANCA, PAMPANGA</h1>
+            {{-- <h1 class="text-lg tracking-widest font-semibold text-white">INFORMATION MANAGEMENT SYSTEM OF</h1> --}}
+            <h1 class="text-8xl font-black text-white" style="color: rgb(255, 255, 255); -webkit-text-stroke: 2px rgb(65, 0, 0);">BARANGAY BODEGA</h1>
+            <h1 class="text-4xl font-semibold text-white" style="letter-spacing: 20px">FLORIDABLANCA, PAMPANGA</h1>
         </div>
     </div>
 
@@ -1103,46 +1109,46 @@
             <div class="space-y-7">
                 <div class="grid justify-items-center">
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Antonio.png') }}" alt="punong barangay" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <img src="{{ asset('assets/brgy-officials/Antonio.png') }}" alt="punong barangay" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
                         <h1 class="font-bold mt-3">PUNONG BARANGAY <br> (LOCALE CHIEF EXECUTIVE)</h1>
                         <p class="text-sm">HON. ANTONIO BAU</p>
                     </div>
                 </div>
                 <div class="grid grid-cols-3 gap-4">
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Relly.png') }}" alt="kagawad sector 1" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <img src="{{ asset('assets/brgy-officials/Relly.png') }}" alt="kagawad sector 1" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
                         <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON EDUCATION)</h1>
                         <p class="text-sm">HON. RELLY LAGMAN</p>
                     </div>
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Nino.png') }}" alt="kagawad sector 2" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <img src="{{ asset('assets/brgy-officials/Nino.png') }}" alt="kagawad sector 2" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
                         <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON HEALTH)</h1>
                         <p class="text-sm">HON. NINO DANAN</p>
                     </div>
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Teddy.png') }}" alt="kagawad sector 3" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <img src="{{ asset('assets/brgy-officials/Teddy.png') }}" alt="kagawad sector 3" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
                         <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON APPROPRIATION)</h1>
                         <p class="text-sm">HON. TEDDY MACABULOS</p>
                     </div>
                 </div>
                 <div class="grid grid-cols-4  gap-4">
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Wilfredo.png') }}" alt="kagawad sector 4" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <img src="{{ asset('assets/brgy-officials/Wilfredo.png') }}" alt="kagawad sector 4" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
                         <h1 class="font-bold mt-3">BRGY. KAGAWAD <br>  (COMMITTEE ON APPROPRIATION)</h1>
                         <p class="text-sm">HON. WILFREDO ADRIANO</p>
                     </div>
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Elmer.png') }}" alt="kagawad sector 5" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <img src="{{ asset('assets/brgy-officials/Elmer.png') }}" alt="kagawad sector 5" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
                         <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON CLEAN AND GREEN AND DENR)</h1>
                         <p class="text-sm">HON. ELMER PARAYO</p>
                     </div>
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Noel.png') }}" alt="kagawad sector 6" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <img src="{{ asset('assets/brgy-officials/Noel.png') }}" alt="kagawad sector 6" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
                         <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON PEACE AND ORDER)</h1>
                         <p class="text-sm">HON. NOEL MONTEMAYOR</p>
                     </div>
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Edwin.png') }}" alt="kagawad sector 7" class="rounded-full w-40 h-40 border-emerald-700 border-4 justify-self-center">
+                        <img src="{{ asset('assets/brgy-officials/Edwin.png') }}" alt="kagawad sector 7" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
                         <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON PUBLIC WORKS AND HIGHWAY)</h1>
                         <p class="text-sm">HON. EDWIN SABINO</p>
                     </div>

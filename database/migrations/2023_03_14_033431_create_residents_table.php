@@ -27,6 +27,8 @@ return new class extends Migration
             $table->string('religion', 200)->nullable();
             $table->enum('civil_status', ['married', 'single', 'divorced', 'separated', 'widowed']);
             $table->string('contact_num', 30)->nullable();
+            $table->string('educational_attainment', ['no_schooling', 'primary', 'secondary', 'high_school', 'vocational', 'associate', 'bachelor', 'master', 'doctorate']);
+            $table->string('health_status', 200)->nullable();
             $table->string('avatar', 500)->nullable();
             $table->boolean('is_labor_force')->default(false);
             $table->boolean('is_unemployed')->default(false);

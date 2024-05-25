@@ -32,6 +32,8 @@ class Resident extends Model
         'religion',
         'civil_status',
         'contact_num',
+        'educational_attainment',
+        'health_status',
         'avatar',
         'is_labor_force',
         'is_unemployed',
@@ -42,7 +44,8 @@ class Resident extends Model
         'is_solo_parent',
         'is_indigenous_people',
         'sector_id',
-        'residency_type'
+        'residency_type',
+        
     ];
 
     public function getId()
@@ -109,6 +112,16 @@ class Resident extends Model
     public function getContactNumber()
     {
         return $this->contact_num;
+    }
+
+    public function getHealthStatus()
+    {
+        return $this->health_status;
+    }
+    
+    public function getEducationalAttainment()
+    {
+        return $this->educational_attainment;
     }
 
     public function getFullName($format = '{first} {middle_initial} {last}')
@@ -186,5 +199,29 @@ class Resident extends Model
     {
         $birthdate = Carbon::parse($this->birthdate);
         return $birthdate->format($format);
+    }
+    
+    public function getEducationalAttainmentDisplayAttribute()
+    {
+        switch ($this->attributes['educational_attainment']) {
+            case 'no_schooling':
+                return "No Schooling";
+            case 'secondary':
+                return "Secondary Education";
+            case 'high_school':
+                return "High School Diploma/GED";
+            case 'vocational':
+                return "Vocational Training";
+            case 'associate':
+                return "Associate's Degree";
+            case 'bachelor':
+                return "Bachelor's degree";
+            case 'master':
+                return "Master's Degree";
+            case 'doctorate':
+                return "Doctorate/PhD";
+            default:
+                return $this->attributes['educational_attainment'];
+        }
     }
 }

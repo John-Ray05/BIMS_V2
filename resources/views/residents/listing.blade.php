@@ -45,6 +45,8 @@
                             <th class="columns-auto py-1 text-left">Sector</th>
                             <th class="columns-auto py-1 text-left">Residency Type</th>
                             <th class="columns-auto py-1 text-left">Contact Information</th>
+                            <th class="columns-auto py-1 text-left">Health Condition</th>
+                            <th class="columns-auto py-1 text-left">Educational Attainment</th>
                             <!-- <th class="py-2 text-left">Address</th> -->
                             @if(auth()->user()->hasRole('admin', 'bhw'))
                                 <th></th>
@@ -57,9 +59,11 @@
                             <td class="columns-auto py-4 px-4">{{ $resident->getFullName() }}</td>
                             <td class="columns-auto p-1">{{ $resident->getGender() }}</td>
                             <td class="columns-auto p-1">{{ $resident->getAge() }}</td>
-                            <td class="columns-auto p-1">{{ $resident->sector->number }}</td>
+                            <td class="columns-auto p-1">{{ $resident->sector ? $resident->sector->number : 'N/A' }}</td>
                             <td class="columns-auto p-1">{{ $resident->getResidencyType() }}</td>
                             <td class="columns-auto p-1">{{ $resident->getContactNumber() }}</td>
+                            <td class="columns-auto p-1">{{ $resident->getHealthStatus() }}</td>
+                            <td class="columns-auto p-1">{{ $resident->educational_attainment_display }}</td>
                             <!-- <td class="p-2">{{ $resident->address }}</td> -->
                             @if(auth()->user()->hasRole('admin', 'bhw'))
                                 <td class="p-2">
