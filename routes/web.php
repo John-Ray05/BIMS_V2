@@ -17,6 +17,8 @@ use App\Http\Controllers\ExportDemographicsController;
 use App\Http\Controllers\PermitController;
 use App\Http\Controllers\PDFController;
 use App\Http\Controllers\ProjectsController;
+use App\Http\Controllers\MapsController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -211,6 +213,14 @@ Route::middleware('auth')->group(function () {
     // DEMOGRAPHICS
     Route::get('/demographics', [DemographicsController::class, 'index'])->name('demographics.view');
     Route::get('/export-demographics', [ExportDemographicsController::class, 'exportDemographicsToSpreadsheet'])->name('export.demographics');
+
+    Route::get('/export-demographics', [ExportDemographicsController::class, 'exportDemographicsToSpreadsheet'])->name('export.demographics');
+
+
+    Route::get('/maps', [MapsController::class, 'index'])->name('maps');
+
+
+    Route::get('/searchmap/{lat}/{lng}', [MapsController::class, 'searching'])->name('searchmap');
 });
 
 

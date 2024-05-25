@@ -10,9 +10,8 @@
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <script src="{{ asset('js/app.js') }}" defer></script>
-
+    {{-- <link rel="stylesheet" href="{{ asset('css/app.css') }}"> --}}
+    {{-- <script src="{{ asset('js/app.js') }}" defer></script> --}}
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -55,6 +54,77 @@
             background-color: #e5f7f7;
         }
     </style>
+    <style>
+        #map-container {
+            height: 100%;
+            width: 100%;
+            max-height: 500px;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .tbl-addresses {
+            position: absolute;
+            top: 142px;
+            background: darkgoldenrod;
+            height: 356px;
+            width: 353px;
+            padding: 14px;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 600px;
+            margin: auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            background-color: #fff;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        #addressList {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        #addressList li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #addressList li:last-child {
+            border-bottom: none;
+        }
+
+        ul#addressList {
+            overflow: scroll;
+            overflow-x: hidden;
+            margin: 3px;
+            height: 250px;
+        }
+
+        ul#addressList a {
+            text-decoration: none !important;
+            color: #fff !important;
+        }
+    </style>
 
 </head>
 
@@ -67,11 +137,11 @@
         <div id="content" class="m-auto w-3/4 mt-28">
             <!-- Page Heading -->
             @if (isset($header))
-            <header>
-                <div class="max-w-7xl mx-auto grid grid-cols-2">
-                    {{ $header }}
-                </div>
-            </header>
+                <header>
+                    <div class="max-w-7xl mx-auto grid grid-cols-2">
+                        {{ $header }}
+                    </div>
+                </header>
             @endif
             {{ $slot }}
         </div>
