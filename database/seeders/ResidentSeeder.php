@@ -13,6 +13,6 @@ class ResidentSeeder extends Seeder
      */
     public function run(): void
     {
-        Resident::factory()->times(5000)->create();
+        Resident::factory()->times(20)->create();
     }
 }

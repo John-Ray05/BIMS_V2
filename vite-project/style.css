@@ -94,3 +94,16 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+.rounded {
+  border-radius: 15px;
+}
+
+.drop-shadow {
+  box-shadow: 20px 20px 10px 505px #000000;
+            /* Additional styling for visibility */
+}
+
+.semi-transparent {
+  opacity: 0.5;
+}

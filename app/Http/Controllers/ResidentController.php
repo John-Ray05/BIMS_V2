@@ -18,26 +18,39 @@ class ResidentController extends Controller
 {
     public function index(Request $request)
     {
-        $residents = Resident::where(function ($query) use ($request) {
+        $residents = Resident::select('residents.*', DB::raw("
+            CASE 
+                WHEN educational_attainment = 'no_schooling' THEN 'No Schooling'
+                WHEN educational_attainment = 'secondary' THEN 'Secondary Education'
+                WHEN educational_attainment = 'high_school' THEN 'High School Diploma/GED'
+                WHEN educational_attainment = 'vocational' THEN 'Vocational Training'
+                WHEN educational_attainment = 'associate' THEN 'Associate\'s Degree'
+                WHEN educational_attainment = 'bachelor' THEN 'Bachelor\'s degree'
+                WHEN educational_attainment = 'master' THEN 'Master\'s Degree'
+                WHEN educational_attainment = 'doctorate' THEN 'Doctorate/PhD'
+                ELSE educational_attainment
+            END AS educational_attainment_display
+        "))
+        ->where(function ($query) use ($request) {
             if ($request->has('s')) {
                 $s = $request->input('s');
                 $query->where('first_name', 'LIKE', '%' . $s . '%')
                     ->orWhere('middle_name', 'LIKE', '%' . $s . '%')
                     ->orWhere('last_name', 'LIKE', '%' . $s . '%');
             }
-        })->get();
+        })
+        ->orderBy('educational_attainment', 'asc')
+        ->get();
 
         $sectors = Sector::all();
 
         return view('residents.listing', compact('residents', 'sectors'));
     }
 
-
     public function show($id)
     {
         $resident = Resident::findOrFail($id);
         $medical = $resident->medicalProfile;
-        // $conditions = $medical ? $medical->medicalConditions : null;
         $conditions = null;
 
         return view('residents.profile', [
@@ -46,7 +59,6 @@ class ResidentController extends Controller
             'conditions' => $conditions,
         ]);
     }
-
 
     public function edit($id)
     {
@@ -80,7 +92,6 @@ class ResidentController extends Controller
 
     public function create()
     {
-
         $sectors = Sector::all();
         return view('residents.create', compact('sectors'));
     }
@@ -101,13 +112,10 @@ class ResidentController extends Controller
 
     public function exportResidents()
     {
-        // Get the data from the Resident model
         $residents = Resident::all();
 
-        // Create a new Spreadsheet object
         $spreadsheet = new Spreadsheet();
 
-        // Set the column headers
         $spreadsheet->getActiveSheet()->setCellValue('A1', 'Number');
         $spreadsheet->getActiveSheet()->setCellValue('B1', 'Sector Number');
         $spreadsheet->getActiveSheet()->setCellValue('C1', 'Full Name');
@@ -115,9 +123,10 @@ class ResidentController extends Controller
         $spreadsheet->getActiveSheet()->setCellValue('E1', 'Age');
         $spreadsheet->getActiveSheet()->setCellValue('F1', 'Civil Status');
         $spreadsheet->getActiveSheet()->setCellValue('G1', 'Contact Number');
-        $spreadsheet->getActiveSheet()->setCellValue('H1', 'Remarks');
+        $spreadsheet->getActiveSheet()->setCellValue('H1', 'Educational attainment');
+        $spreadsheet->getActiveSheet()->setCellValue('I1', 'Health Status');
+        $spreadsheet->getActiveSheet()->setCellValue('J1', 'Remarks');
 
-        // Loop through the residents and add them to the spreadsheet
         $row = 2;
         foreach ($residents as $resident) {
             $fullName = $resident->getFullName();
@@ -131,11 +140,12 @@ class ResidentController extends Controller
             $spreadsheet->getActiveSheet()->setCellValue('E' . $row, $age);
             $spreadsheet->getActiveSheet()->setCellValue('F' . $row, $civilStatus);
             $spreadsheet->getActiveSheet()->setCellValue('G' . $row, $resident->contact_num);
-            $spreadsheet->getActiveSheet()->setCellValue('H' . $row, '');
+            $spreadsheet->getActiveSheet()->setCellValue('H' . $row, $resident->educational_attainment);
+            $spreadsheet->getActiveSheet()->setCellValue('I' . $row, $resident->health_status);
+            $spreadsheet->getActiveSheet()->setCellValue('J' . $row, '');
             $row++;
         }
 
-        // Set the column widths
         $spreadsheet->getActiveSheet()->getColumnDimension('A')->setWidth(10);
         $spreadsheet->getActiveSheet()->getColumnDimension('B')->setWidth(15);
         $spreadsheet->getActiveSheet()->getColumnDimension('C')->setWidth(40);
@@ -144,28 +154,24 @@ class ResidentController extends Controller
         $spreadsheet->getActiveSheet()->getColumnDimension('F')->setWidth(15);
         $spreadsheet->getActiveSheet()->getColumnDimension('G')->setWidth(20);
         $spreadsheet->getActiveSheet()->getColumnDimension('H')->setWidth(30);
+        $spreadsheet->getActiveSheet()->getColumnDimension('I')->setWidth(50);
+        $spreadsheet->getActiveSheet()->getColumnDimension('J')->setWidth(30);
 
-        // Set the filename and save the file
         $filename = 'residents.xlsx';
         $writer = new Xlsx($spreadsheet);
         $writer->save($filename);
 
-        // Open the file in a new tab
         return response()->download($filename)->deleteFileAfterSend();
     }
 
     public function exportResidentsBySector(Request $request)
     {
-        // Get the selected sector ID from the request
         $sectorId = $request->input('sector_number');
 
-        // Get the data from the Resident model based on the selected sector
         $residents = ($sectorId) ? Resident::where('sector_id', $sectorId)->get() : Resident::all();
 
-        // Create a new Spreadsheet object
         $spreadsheet = new Spreadsheet();
 
-        // Set the column headers
         $spreadsheet->getActiveSheet()->setCellValue('A1', 'Number');
         $spreadsheet->getActiveSheet()->setCellValue('B1', 'Sector Number');
         $spreadsheet->getActiveSheet()->setCellValue('C1', 'Full Name');
@@ -173,9 +179,10 @@ class ResidentController extends Controller
         $spreadsheet->getActiveSheet()->setCellValue('E1', 'Age');
         $spreadsheet->getActiveSheet()->setCellValue('F1', 'Civil Status');
         $spreadsheet->getActiveSheet()->setCellValue('G1', 'Contact Number');
-        $spreadsheet->getActiveSheet()->setCellValue('H1', 'Remarks');
+        $spreadsheet->getActiveSheet()->setCellValue('H1', 'Educational attainment');
+        $spreadsheet->getActiveSheet()->setCellValue('I1', 'Health Status');
+        $spreadsheet->getActiveSheet()->setCellValue('J1', 'Remarks');
 
-        // Loop through the residents and add them to the spreadsheet
         $row = 2;
         foreach ($residents as $resident) {
             $fullName = $resident->getFullName();
@@ -189,16 +196,16 @@ class ResidentController extends Controller
             $spreadsheet->getActiveSheet()->setCellValue('E' . $row, $age);
             $spreadsheet->getActiveSheet()->setCellValue('F' . $row, $civilStatus);
             $spreadsheet->getActiveSheet()->setCellValue('G' . $row, $resident->contact_num);
-            $spreadsheet->getActiveSheet()->setCellValue('H' . $row, '');
+            $spreadsheet->getActiveSheet()->setCellValue('H' . $row, $resident->educational_attainment);
+            $spreadsheet->getActiveSheet()->setCellValue('I' . $row, $resident->health_status);
+            $spreadsheet->getActiveSheet()->setCellValue('J' . $row, '');
             $row++;
         }
 
-        // Set the filename and save the file
         $filename = 'residents-per-sector.xlsx';
         $writer = new Xlsx($spreadsheet);
         $writer->save($filename);
 
-        // Open the file in a new tab and delete it after sending
         return response()->download($filename)->deleteFileAfterSend();
     }
 }
