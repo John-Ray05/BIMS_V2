@@ -42,6 +42,7 @@ return new class extends Migration
             $table->foreignId('household_id')->nullable()->constrained()->cascadeOnDelete();
             $table->foreignId('family_member_id')->nullable()->constrained()->cascadeOnDelete();
             $table->foreignId('family_id')->nullable()->constrained()->cascadeOnDelete();
+            $table->foreignId('occupation_id')->nullable()->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }

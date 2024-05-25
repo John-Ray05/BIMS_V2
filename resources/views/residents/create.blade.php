@@ -77,6 +77,7 @@
                         <option value="0">Not Voter</option>
                     </select>
                 </div>
+
                 <div>
                     <label for="occupation_id" class="text-sm text-slate-700">Occupation</label>
                     <input type="text" name="occupation_id" id="occupation_id" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full" value="{{ old('occupation_id') }}">

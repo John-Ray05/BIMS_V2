@@ -93,13 +93,21 @@ class ResidentController extends Controller
     public function create()
     {
         $sectors = Sector::all();
-        return view('residents.create', compact('sectors'));
+        $occupations = Occupation::all();
+        return view('residents.create', compact('sectors', 'occupations'));
     }
 
     public function store(Request $request)
     {
+        // Validate data
+        $request->validate([
+            'occupation_id' => 'required|exists:occupations,id',
+        ]);
         $resident = new Resident;
         $resident->fill($request->all());
+
+        // Save the selected occupation ID along with the resident data
+        $resident->occupation_id = $request->occupation_id;
 
         if ($resident->save()) {
             session()->flash('success', 'Successfully updated record');
