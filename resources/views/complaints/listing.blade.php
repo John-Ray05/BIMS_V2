@@ -37,14 +37,14 @@
                     </thead>
                     <tbody>
                         @foreach ($complaints as $complaint)
-                        <tr class="complaint-row odd:bg-white even:bg-slate-50 hover:bg-emerald-100 text-center" data-complaint-id="{{ $complaint->id }}">
+                        <tr class="complaint-row odd:bg-white even:bg-slate-50 hover:bg-red-100 text-center" data-complaint-id="{{ $complaint->id }}">
                             <td class="px-6">{{ $complaint->title }}</td>
                             <td class="p-2">{{ $complaint->complainant }}</td>
                             <td class="p-2">{{ $complaint->assailant }}</td>
                             <td class="p-2">{{ $complaint->incident_location }}</td>
                             @if(auth()->user()->hasRole('admin'))
                                 <td>
-                                    <a href="{{ route('complaints.edit', $complaint->id) }}" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                    <a href="{{ route('complaints.edit', $complaint->id) }}" class="btn btn-primary bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full">
                                         Edit
                                     </a>
                                 </td>

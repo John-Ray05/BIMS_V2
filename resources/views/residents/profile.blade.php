@@ -69,37 +69,37 @@
                 <div>
                     <div>
                         @if ($resident->is_labor_force)
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" checked
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" checked
                                 disabled /> Labor Force
                         @else
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" disabled />
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" disabled />
                             Labor Force
                         @endif
                     </div>
                     <div>
                         @if ($resident->is_unemployed)
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" checked
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" checked
                                 disabled /> Unemployed
                         @else
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" disabled />
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" disabled />
                             Unemployed
                         @endif
                     </div>
                     <div>
                         @if ($resident->is_out_of_school_youth)
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" checked
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" checked
                                 disabled /> Out-of-School Youth (OSY)
                         @else
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" disabled />
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" disabled />
                             Out-of-School Youth (OSY)
                         @endif
                     </div>
                     <div>
                         @if ($resident->is_out_of_school_children)
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" checked
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" checked
                                 disabled /> Out-of-School Children (OSC)
                         @else
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" disabled />
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" disabled />
                             Out-of-School Youth (OSY)
                         @endif
                     </div>
@@ -107,37 +107,37 @@
                 <div>
                     <div>
                         @if ($resident->is_person_with_disability)
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" checked
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" checked
                                 disabled /> Person with Disability
                         @else
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" disabled />
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" disabled />
                             Person with Disability
                         @endif
                     </div>
                     <div>
                         @if ($resident->is_overseas_filipino_worker)
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" checked
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" checked
                                 disabled /> Overseas Filipino Workers (OFW)
                         @else
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" disabled />
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" disabled />
                             Overseas Filipino Workers (OFW)
                         @endif
                     </div>
                     <div>
                         @if ($resident->is_solo_parent)
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" checked
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" checked
                                 disabled /> Solo Parent
                         @else
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" disabled />
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" disabled />
                             Solo Parent
                         @endif
                     </div>
                     <div>
                         @if ($resident->is_indigenous_people)
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" checked
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" checked
                                 disabled /> Indigenous People (IP)
                         @else
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" disabled />
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" disabled />
                             Indigenous People (IP)
                         @endif
                     </div>
@@ -152,14 +152,14 @@
                     {{-- @if ($conditions)
                         @foreach ($conditions as $condition)
                         <div>
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" checked disabled />
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" checked disabled />
                             {{ $condition->condition_name }}
                         </div>
                         @endforeach
                     @endif --}}
                     {{-- @if ($medicalProfile) {
                         @foreach ($medicalProfile->medicalConditions as $medicalCondition) {
-                            <input type="checkbox" class="appearance-none checked:bg-emerald-500 rounded-sm" checked disabled />
+                            <input type="checkbox" class="appearance-none checked:bg-red-500 rounded-sm" checked disabled />
                             {{ $medicalCondition->condition_name }}
                         }
                         @endforeach

@@ -88,7 +88,7 @@
         }
 
         h2 {
-            text-align: center;
+            
         }
 
         #searchInput {

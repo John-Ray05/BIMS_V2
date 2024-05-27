@@ -5,7 +5,7 @@
             {{ __('List of Occupations') }}
         </h1>
     </x-slot>
-    @if(auth()->user()->hasRole('admin'))
+    @if(auth()->user()->hasRole('admin', 'bhw'))
         <div class="text-right">
             <x-primary-button class="mx-14" id="create-occupation-btn">Add Occupation</x-primary-button>
         </div>
@@ -29,11 +29,11 @@
                     </thead>
                     <tbody>
                         @foreach ($occupations as $occupation)
-                        <tr class="occupation-row odd:bg-white even:bg-slate-50 hover:bg-emerald-100 text-center" data-occupation-id="{{ $occupation->id }}">
+                        <tr class="occupation-row odd:bg-white even:bg-slate-50 hover:bg-red-100 text-center" data-occupation-id="{{ $occupation->id }}">
                             <td class="px-6">{{ $occupation->name }}</td>
                             @if(auth()->user()->hasRole('admin'))
                                 <td>
-                                    <a href="{{ route('occupations.edit', $occupation->id) }}" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-1 px-3 rounded-full">
+                                    <a href="{{ route('occupations.edit', $occupation->id) }}" class="btn btn-primary bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-1 px-3 rounded-full">
                                         Edit
                                     </a>
                                 </td>

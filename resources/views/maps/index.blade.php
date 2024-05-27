@@ -40,14 +40,14 @@
                             <th class="columns-auto py-1 text-left">Age</th>
                             <th class="columns-auto py-1 text-left">Sector</th>
                             <th class="columns-auto py-1 text-left">Residency Type</th>
-                            <th class="columns-auto py-1 text-left">Contact Information</th>
+                            <th class="columns-auto py-1 text-left">Contact #</th>
                             <th class="columns-auto py-1 text-left">Address</th>
-                            <th class="columns-auto py-1 text-left">Search Location</th>
+                            <th class="columns-auto py-1 text-left">Locate</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($residents as $resident)
-                            <tr class="odd:bg-white even:bg-slate-50 hover:bg-emerald-100 resident-row"
+                            <tr class="odd:bg-white even:bg-slate-50 hover:bg-red-100 resident-row"
                                 data-resident-id="{{ $resident->id }}">
                                 <td class="columns-auto py-4 px-4">{{ $resident->getFullName() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getGender() }}</td>

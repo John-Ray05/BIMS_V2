@@ -16,29 +16,29 @@
             <div class="grid grid-cols-3 gap-4">
                 <div>
                     <label for="first_name" class="text-sm text-slate-700">First Name</label>
-                    <input type="text" name="first_name" id="first_name" value="{{ $resident->first_name }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <input type="text" name="first_name" id="first_name" value="{{ $resident->first_name }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
                     <label for="middle_name" class="text-sm text-slate-700">Middle Name</label>
-                    <input type="text" name="middle_name" id="middle_name" value="{{ $resident->middle_name }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <input type="text" name="middle_name" id="middle_name" value="{{ $resident->middle_name }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
                     <label for="last_name" class="text-sm text-slate-700">Last Name</label>
-                    <input type="text" name="last_name" id="last_name" value="{{ $resident->last_name }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <input type="text" name="last_name" id="last_name" value="{{ $resident->last_name }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
                     <label for="extension_name" class="text-sm text-slate-700">Extension Name</label>
-                    <input type="text" name="extension_name" id="extension_name" value="{{ $resident->extension_name }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full" placeholder="Jr., Sr., II, III">
+                    <input type="text" name="extension_name" id="extension_name" value="{{ $resident->extension_name }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full" placeholder="Jr., Sr., II, III">
                 </div>
                 <div>
                     <label for="nickname" class="text-sm text-slate-700">Nickname</label>
-                    <input type="text" name="nickname" id="nickname" value="{{ $resident->nickname }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <input type="text" name="nickname" id="nickname" value="{{ $resident->nickname }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
             </div>
             <div class="grid grid-cols-3 gap-4">
                 <div>
                     <label for="sex" class="text-sm text-slate-700">Gender</label>
-                    <select name="sex" id="sex" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <select name="sex" id="sex" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         @if ($resident->sex == 'Male')
                         <option value="Male" selected>Male</option>
                         <option value="Female">Female</option>
@@ -50,19 +50,19 @@
                 </div>
                 <div>
                     <label for="birthdate" class="text-sm text-slate-700">Birthdate</label>
-                    <input type="date" name="birthdate" id="birthdate" value="{{ $resident->birthdate }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <input type="date" name="birthdate" id="birthdate" value="{{ $resident->birthdate }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
                     <label for="birthplace" class="text-sm text-slate-700">Birthplace</label>
-                    <input type="text" name="birthplace" id="birthplace" value="{{ $resident->birthplace }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <input type="text" name="birthplace" id="birthplace" value="{{ $resident->birthplace }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
                     <label for="religion" class="text-sm text-slate-700">Religion</label>
-                    <input type="text" name="religion" id="religion" value="{{ $resident->religion }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <input type="text" name="religion" id="religion" value="{{ $resident->religion }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
                     <label for="civil_status" class="text-sm text-slate-700">Civil Status</label>
-                    <select name="civil_status" id="civil_status" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <select name="civil_status" id="civil_status" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         @if ($resident->civil_status == 'single')
                         <option value="single" selected>Single</option>
                         <option value="married">Married</option>
@@ -98,11 +98,11 @@
                 </div>
                 <div>
                     <label for="contact_num" class="text-sm text-slate-700">Contact Number</label>
-                    <input type="text" name="contact_num" id="contact_num" value="{{ $resident->contact_num }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <input type="text" name="contact_num" id="contact_num" value="{{ $resident->contact_num }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
                     <label for="is_voter" class="text-sm text-slate-700">Voter</label>
-                    <select name="is_voter" id="is_voter" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <select name="is_voter" id="is_voter" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         @if ($resident->is_voter)
                         <option value="1" selected>Voter</option>
                         <option value="0">Not Voter</option>
@@ -115,12 +115,12 @@
 
                 <div>
                     <label for="religion" class="text-sm text-slate-700">Occupation</label>
-                    <input type="text" name="occupation_id" id="occupation_id" value="{{ $resident->occupation_id }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <input type="text" name="occupation_id" id="occupation_id" value="{{ $resident->occupation_id }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 
                 {{-- <div>
                     <label for="occupation_id" class="text-sm text-slate-700">Occupation</label>
-                    <span class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <span class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         @foreach($resident->occupations as $occupation)
                         {{ $occupation->name }}
                         @if(!$loop->last)
@@ -145,7 +145,7 @@
                 
                 <div>
                     <label for="residency_type" class="text-sm text-slate-700">Residency Type</label>
-                    <select name="residency_type" id="residency_type" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <select name="residency_type" id="residency_type" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         @if ($resident->residency_type == 'permanent')
                         <option value="permanent" selected>Permanent Resident</option>
                         <option value="temporary">Temporary Resident</option>
@@ -173,7 +173,7 @@
             <div class="grid grid-cols-3 gap-4">
                 <div>
                     <label for="educational_attainment" class="text-sm text-slate-700">Educational Attainment</label>
-                    <select name="educational_attainment" id="educational_attainment" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <select name="educational_attainment" id="educational_attainment" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         @if ($resident->educational_attainment == 'no_schooling')
                         <option value="no_schooling" selected>No Schooling</option>
                         <option value="primary">Primary Education</option>
@@ -270,12 +270,12 @@
 
                 <div>
                     <label for="health_status" class="text-sm text-slate-700">Health Status</label>
-                    <input type="text" name="health_status" id="health_status" value="{{ old($resident->health_status) }}" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <input type="text" name="health_status" id="health_status" value="{{ old($resident->health_status) }}" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 
                 <div>
                     <label for="sector-number" class="text-sm text-slate-700">Sector Number</label>
-                    <select name="sector_number" id="sector-number" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <select name="sector_number" id="sector-number" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         <option value="">Select sector number</option>
                         <option value="1" @if ($resident->sector_number == 1) selected @endif>Sector 1</option>
                         <option value="2" @if ($resident->sector_number == 2) selected @endif>Sector 2</option>
@@ -290,11 +290,11 @@
             <div class="grid grid-cols-3 gap-4">
                 <div>
                     <label for="avatar" class="text-sm text-slate-700">Avatar</label>
-                    <input type="file" name="avatar" id="avatar" value="{{ $resident->avatar }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    <input type="file" name="avatar" id="avatar" value="{{ $resident->avatar }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div class="col-span-2">
                     <label for="address" class="text-sm text-slate-700">Address</label>
-                    <textarea type="text" name="address" id="address" rows="1" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">{{ $resident->address }}</textarea>
+                    <textarea type="text" name="address" id="address" rows="1" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">{{ $resident->address }}</textarea>
                 </div>
 
             </div>
@@ -349,7 +349,7 @@
             </div>
         </div>
         <div class="w-full grid justify-items-end">
-            <button type="submit" class="items-center my-5 justify-self-end justify-center text-center px-4 py-2 w-40 h-10 bg-emerald-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-emerald-700 focus:bg-emerald-700 active:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition ease-in-out duration-150">Save</button>
+            <button type="submit" class="items-center my-5 justify-self-end justify-center text-center px-4 py-2 w-40 h-10 bg-red-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-700 focus:bg-red-700 active:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150">Save</button>
         </div>
     </form>
 </x-app-layout>
