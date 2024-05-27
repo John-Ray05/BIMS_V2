@@ -27,7 +27,7 @@
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
                 <input id="remember_me" type="checkbox"
-                    class="rounded border-gray-300 text-emerald-600 shadow-sm focus:ring-emerald-500"
+                    class="rounded border-gray-300 text-red-600 shadow-sm focus:ring-red-500"
                     name="remember">
                 <span class="ml-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
             </label>
@@ -35,15 +35,25 @@
 
         <div class="flex flex-col-reverse items-center justify-center mt-4">
             @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
+                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
                     href="{{ route('password.request') }}">
                     {{ __('Forgot your password?') }}
                 </a>
+                {{-- <a href="{{ route('register') }}" class=" m-3 w-full inline-flex items-center justify-center text-center px-4 py-2 w-50 h-10 bg-red-700 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-900 focus:bg-red-900 active:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150">Register</a> --}}
+                
+                <div class="flex items-center justify-center mt-4">
+                    <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
+                        href="{{ route('register') }}">
+                        {{ __('Don\'t have an Account?') }} <text class="underline text-sm text-red-600 hover:text-gray-900" href="{{ route('register') }}">Register</text>
+                    </a>
+                </div>
             @endif
 
             <x-primary-button class="m-3 w-full">
                 {{ __('Log in') }}
             </x-primary-button>
+
+            
+            
         </div>
-    </form>
 </x-guest-layout>

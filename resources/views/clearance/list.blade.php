@@ -24,14 +24,14 @@
                     </thead>
                     <tbody>
                         @foreach ($clearances as $clearance)
-                        {{-- <div class="group group-hover:bg-emerald-50"> --}}
-                        <tr class="odd:bg-white even:bg-slate-50 hover:bg-emerald-100">
+                        {{-- <div class="group group-hover:bg-red-50"> --}}
+                        <tr class="odd:bg-white even:bg-slate-50 hover:bg-red-100">
                             <td class="px-6">{{ $clearance->getRequestorName() }}</td>
                             <!-- <td class="p-2">{{ $clearance->getPurpose() }}</td> -->
                             <td class="p-2">{{ $clearance->getDateRequested() }}</td>
                             <td class="p-2">{{ $clearance->getClearanceType() }}</td>
                             <td class="p-2">
-                                <a href="{{ route('clearance.view', $clearance->getId()) }}" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                <a href="{{ route('clearance.view', $clearance->getId()) }}" class="btn btn-primary bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full">
                                     Open
                                     <i class="fa-solid fa-up-right-from-square"></i>
                                 </a>

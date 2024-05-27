@@ -39,7 +39,7 @@
                 <div class="form-group">
                     <label for="request_status" class="text-sm text-slate-700">Status:</label>
                     <select name="request_status" id="request_status"
-                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full"
+                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full"
                         disabled>
                         @if ($request->request_status == 'approved')
                             <option value="new">New</option>
@@ -77,7 +77,7 @@
                 <div class="form-group">
                     <label for="document_type" class="text-sm text-slate-700">Document Type:</label>
                     <select name="document_type" id="document_type"
-                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full"
+                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full"
                         disabled>
                         @if ($request->document_type == 'clearance')
                             <option value="clearance" selected>Clearance</option>
@@ -127,7 +127,7 @@
                 <div class="form-group">
                     <label for="request_status" class="text-sm text-slate-700">Status:</label>
                     <select name="request_status" id="request_status"
-                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         @if ($request->request_status == 'approved')
                             <option value="new">New</option>
                             <option value="approved" selected>Approved</option>
@@ -164,7 +164,7 @@
                 <div class="form-group">
                     <label for="document_type" class="text-sm text-slate-700">Document Type:</label>
                     <select name="document_type" id="document_type"
-                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         @if ($request->document_type == 'clearance')
                             <option value="clearance" selected>Clearance</option>
                             <option value="permit">Permit</option>

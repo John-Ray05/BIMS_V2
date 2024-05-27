@@ -9,7 +9,7 @@
                 <div class="form-group">
                     <div>
                         <label for="name" class="text-sm text-slate-700">Name</label>
-                        <select class="form-control w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500" id="name" name="resident_id">
+                        <select class="form-control w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500" id="name" name="resident_id">
                             @foreach ($residents as $resident)
                             <option value="{{ $resident->id }}">{{ $resident->getFullName() }}</option>
                             @endforeach
@@ -25,7 +25,7 @@
                 <div class="form-group">
                     <div>
                         <label for="position" class="text-sm text-slate-700">Position</label>
-                        <select class="form-control w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500" id="position" name="position" required>
+                        <select class="form-control w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500" id="position" name="position" required>
                             <option value="">Select position</option>
                             <option value="Grandfather">Grandfather</option>
                             <option value="Grandmother">Grandmother</option>

@@ -35,7 +35,7 @@
                     </thead>
                     <tbody>
                         @foreach ($requests as $request)
-                        <tr class="odd:bg-white even:bg-slate-50 hover:bg-emerald-100 request-row" data-request-id="{{ $request->id }}">
+                        <tr class="odd:bg-white even:bg-slate-50 hover:bg-red-100 request-row" data-request-id="{{ $request->id }}">
                             <td class="px-6">{{ $request->requested_by }}</td>
                             <td>{{ $request->purpose }}</td>
                             <td class="py-2">
@@ -82,7 +82,7 @@
                                                 <p class="mb-4">Are you sure you want to save changes?</p>
                                                 <div class="flex justify-end mt-2">
                                                     <button id="cancel-btn" class="bg-gray-400 hover:bg-gray-600 text-white font-bold py-2 px-5 rounded mr-2" type="button" onclick="discardChanges()">Cancel</button>
-                                                    <button type="submit" class="bg-emerald-500 hover:bg-emerald-700 text-white font-bold py-2 px-7 rounded" id="save-btn" onclick="saveChanges()">Save</button>
+                                                    <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-7 rounded" id="save-btn" onclick="saveChanges()">Save</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -101,7 +101,7 @@
                                     Permit
                                 </span>
                                 @elseif ($request->document_type == 'certificate')
-                                <span class="py-1 px-2 rounded-xl bg-green-100 text-green-800">
+                                <span class="py-1 px-2 rounded-xl bg-red-100 text-red-900">
                                     Certificate
                                 </span>
                                 @endif

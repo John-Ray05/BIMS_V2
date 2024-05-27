@@ -34,7 +34,7 @@
                                 <option value="{{ $sector->id }}">{{ $sector->number }}</option>
                                 @endforeach
                             </select>
-                            <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-4 rounded mt-4">Export Residents Per Sector</button>
+                            <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded mt-4">Export Residents Per Sector</button>
                         </form>
                     </div>
                     <thead class="bg-slate-100 m-5">
@@ -55,7 +55,7 @@
                     </thead>
                     <tbody>
                         @foreach ($residents as $resident)
-                        <tr class="odd:bg-white even:bg-slate-50 hover:bg-emerald-100 resident-row" data-resident-id="{{ $resident->id }}">
+                        <tr class="odd:bg-white even:bg-slate-50 hover:bg-red-100 resident-row" data-resident-id="{{ $resident->id }}">
                             <td class="columns-auto py-4 px-4">{{ $resident->getFullName() }}</td>
                             <td class="columns-auto p-1">{{ $resident->getGender() }}</td>
                             <td class="columns-auto p-1">{{ $resident->getAge() }}</td>
@@ -67,7 +67,7 @@
                             <!-- <td class="p-2">{{ $resident->address }}</td> -->
                             @if(auth()->user()->hasRole('admin', 'bhw'))
                                 <td class="p-2">
-                                    <a href="{{ route('residents.edit', ['id' => $resident->id]) }}" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                    <a href="{{ route('residents.edit', ['id' => $resident->id]) }}" class="btn btn-primary bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full">
                                         Edit
                                     </a>
                                 </td>

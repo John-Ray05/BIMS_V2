@@ -37,14 +37,14 @@
                     </thead>
                     <tbody>
                         @foreach ($staffs as $staff)
-                        <tr class="staff-row odd:bg-white even:bg-slate-50 hover:bg-emerald-100 text-center" data-staff-id="{{ $staff->id }}">
+                        <tr class="staff-row odd:bg-white even:bg-slate-50 hover:bg-red-100 text-center" data-staff-id="{{ $staff->id }}">
                             <td class="px-6">{{ $staff->full_name }}</td>
                             <td class="p-2">{{ $staff->position }}</td>
                             <!-- <td class="p-2">{{ $staff->job_description }}</td> -->
                             <!-- <td class="p-2">{{ $staff->date_hired }}</td> -->
                             @if(auth()->user()->hasRole('admin'))
                                 <td>
-                                    <a href="{{ route('staffs.edit', $staff->id) }}" class="btn btn-primary bg-emerald-500 hover:bg-emerald-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                    <a href="{{ route('staffs.edit', $staff->id) }}" class="btn btn-primary bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full">
                                         Edit
                                     </a>
                                 </td>

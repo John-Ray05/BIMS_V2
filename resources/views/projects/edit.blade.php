@@ -47,11 +47,11 @@
             <div class="grid grid-cols-1">
                 <div class="form-group">
                     <label class="text-sm text-slate-700">Project Photo:</label>
-                    <img src="{{ asset('projects/' . $project->image) }}" class="p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500" alt="Complaint Photo" width="400px" height="400px">
+                    <img src="{{ asset('projects/' . $project->image) }}" class="p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500" alt="Complaint Photo" width="400px" height="400px">
                 </div>
                 <div class="form-group mt-3">
                     <label for="image" class="text-lg font-bold">Upload New Project Photo:</label>
-                    <input type="file" name="image" id="image" class="inline-flex items-center my-1 p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500">
+                    <input type="file" name="image" id="image" class="inline-flex items-center my-1 p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500">
                     @if ($errors->has('image'))
                     <div class="invalid-feedback text-red-500">
                         {{ $errors->first('image') }}

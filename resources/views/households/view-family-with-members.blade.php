@@ -15,7 +15,7 @@
                         </thead>
                         <tbody>
                             @foreach ($familyMembers as $familyMember)
-                            <tr class="household-row odd:bg-white even:bg-slate-50 hover:bg-emerald-100 text-center">
+                            <tr class="household-row odd:bg-white even:bg-slate-50 hover:bg-red-100 text-center">
                                 <td class="px-6">{{ $familyMember->name }}</td>
                                 <td class="p-2">{{ $familyMember->position }}</td>
                             </tr>

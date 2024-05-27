@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
+    <form method="POST" action="{{ route('register') }}" class="justify-center mt-4">
         @csrf
 
         <!-- Name -->
@@ -38,15 +38,19 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
-                href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
-
-            <x-primary-button class="ml-4">
+        <div class="mt-4">
+            <x-primary-button class="w-full">
                 {{ __('Register') }}
             </x-primary-button>
+        </div>
+
+        
+
+        <div class="flex items-center justify-center mt-4">
+            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
+                href="{{ route('login') }}">
+                {{ __('Already registered?') }} <text class="underline text-sm text-red-600 hover:text-gray-900" href="{{ route('login') }}">Login</text>
+            </a>
         </div>
     </form>
 </x-guest-layout>

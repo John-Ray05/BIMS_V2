@@ -12,7 +12,7 @@
             <div>
                 <label for="requested_by" class="text-sm text-slate-700">Requestor Name:</label>
                 <input autocomplete="off" list="requested_by" name="requested_by" required id="requested_by_input"
-                       class="w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500">
+                       class="w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500">
                 <input type="hidden" name="requested_by_id" id="requested_by_id">
                 <datalist id="requested_by">
                     @foreach ($residents as $resident)
@@ -28,7 +28,7 @@
             <div class="form-group">
                 <label for="request_status" class="text-sm text-slate-700">Status:</label>
                 <select name="request_status" id="request_status"
-                    class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full"
+                    class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full"
                     required>
                     <option disabled selected>Select Status</option>
                     <option value="new">New</option>
@@ -41,7 +41,7 @@
             <div class="form-group">
                 <label for="document_type" class="text-sm text-slate-700">Document Type:</label>
                 <select name="document_type" id="document_type" required
-                    class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 w-full">
+                    class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                     <option disabled selected>Select Document Type</option>
                     <option value="clearance">Clearance</option>
                     <option value="permit">Permit</option>

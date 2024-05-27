@@ -813,6 +813,11 @@
             .sm\:text-right {
                 text-align: right
             }
+
+            .zoom-80 {
+            transform: scale(0.8); /* Scale down to 80% */
+            transform-origin: top left; /* Set the origin for the transform */
+        }
         }
 
         @media (min-width: 768px) {
@@ -851,197 +856,241 @@
             // For each orgchart box, provide the name, manager, and tooltip to show.
             data.addRows([
                 [{
-                        'v': 'Abraham Panelo',
-                        'f': 'Abraham Panelo<div class="font-bold">Punong Barangay</div>'
+                        'v': 'HON. ANTONIO BAU',
+                        'f': '<div class="font-bold" style="padding-left: 100px; padding-right: 100px;"> </div> <div class="font-bold">HON. ANTONIO BAU</div><div>LOCALE CHIEF EXECUTIVE</div><div>Punong Barangay</div></div>'
                     },
                     '', 'Punong Barangay'
                 ],
                 [{
-                        'v': 'Jo Ann Aloot',
-                        'f': 'Jo Ann Aloot<div class="font-bold">Barangay Secretary</div>'
+                        'v': 'HON. RELLY LAGMAN',
+                        'f': '<div class="font-bold" style="padding-left: 70px; padding-right: 70px;"> </div> <div class="font-bold">HON. RELLY LAGMAN</div><div>COMMITTEE ON EDUCATION</div><div>Barangay Kagawad</div>'
                     },
-                    'Abraham Panelo', 'Barangay Secretary'
+                    'HON. ANTONIO BAU', 'HON. RELLY LAGMAN'
                 ],
                 [{
-                        'v': 'Gloria Albay',
-                        'f': 'Gloria Albay<div class="font-bold">Barangay Treasurer</div>'
+                        'v': 'HON. NINO DANAN',
+                        'f': '<div class="font-bold" style="padding-left: 70px; padding-right: 70px;"> </div> <div class="font-bold">HON. NINO DANAN</div><div>COMMITTEE ON HEALTH</div><div>Barangay Kagawad</div>'
                     },
-                    'Abraham Panelo', 'Barangay Treasurer'
+                    'HON. ANTONIO BAU', 'HON. NINO DANAN'
                 ],
                 [{
-                        'v': 'Benjamin Refuerzo',
-                        'f': 'Benjamin Refuerzo<div class="font-bold">Sanguniang Barangay Member & Sector 1 Kagawad</div>'
+                        'v': 'HON. TEDDY MACABULOS',
+                        'f': '<div class="font-bold" style="padding-left: 70px; padding-right: 70px;"> </div> <div class="font-bold">HON. TEDDY MACABULOS</div><div>COMMITTEE ON APPROPRIATION</div><div>Barangay Kagawad</div>'
                     },
-                    'Abraham Panelo', 'Sanguniang Barangay Member'
+                    'HON. ANTONIO BAU', 'HON. TEDDY MACABULOS'
                 ],
                 [{
-                        'v': 'Dante Refuerzo',
-                        'f': 'Dante Refuerzo<div class="font-bold">Sanguniang Barangay Member & Sector 2 Kagawad</div>'
+                        'v': 'HON. WILFREDO ADRIANO',
+                        'f': '<div class="font-bold" style="padding-left: 70px; padding-right: 70px;"> </div> <div class="font-bold">HON. WILFREDO ADRIANO</div><div>COMMITTEE ON AGRICULTURE</div><div>Barangay Kagawad</div>'
                     },
-                    'Benjamin Refuerzo', 'Sanguniang Barangay Member'
+                    'HON. ANTONIO BAU', 'HON. WILFREDO ADRIANO'
                 ],
                 [{
-                        'v': 'Ramon Mabalot Jr.',
-                        'f': 'Ramon Mabalot Jr.<div class="font-bold">Sanguniang Barangay Member & Sector 3 Kagawad</div>'
+                        'v': 'HON. ELMER PARAYO',
+                        'f': '<div class="font-bold" style="padding-left: 70px; padding-right: 70px;"> </div> <div class="font-bold">HON. ELMER PARAYO</div><div>COMMITTEE ON CLEAN AND GREEN AND DENR</div><div>Barangay Kagawad</div>'
                     },
-                    'Dante Refuerzo', 'Sanguniang Barangay Member'
+                    'HON. ANTONIO BAU', 'HON. ELMER PARAYO'
                 ],
                 [{
-                        'v': 'Consolacion Rosal',
-                        'f': 'Consolacion Rosal<div class="font-bold">Sanguniang Barangay Member & Sector 4 Kagawad</div>'
+                        'v': 'HON. NOEL MONTEMAYOR',
+                        'f': '<div class="font-bold" style="padding-left: 70px; padding-right: 70px;"> </div> <div class="font-bold">HON. NOEL MONTEMAYOR</div><div>COMMITTEE ON PEACE AND ORDER</div><div>Barangay Kagawad</div>'
                     },
-                    'Ramon Mabalot Jr.', 'Sanguniang Barangay Member'
+                    'HON. ANTONIO BAU', 'HON. NOEL MONTEMAYOR'
                 ],
                 [{
-                        'v': 'Regina Elena Ollero',
-                        'f': 'Regina Elena Ollero<div class="font-bold">Sanguniang Barangay Member & Sector 5 Kagawad</div>'
+                        'v': 'HON. EDWIN SABINO',
+                        'f': '<div class="font-bold" style="padding-left: 70px; padding-right: 70px;"> </div> <div class="font-bold">HON. EDWIN SABINO</div><div>COMMITTEE ON PUBLIC WORKS AND HIGHWAY</div><div>Barangay Kagawad</div>'
                     },
-                    'Consolacion Rosal', 'Sanguniang Barangay Member'
+                    'HON. ANTONIO BAU', 'HON. EDWIN SABINO'
                 ],
-                [{
-                        'v': 'Joseph Panelo',
-                        'f': 'Joseph Panelo<div class="font-bold">Sanguniang Barangay Member & Sector 6 Kagawad</div>'
-                    },
-                    'Regina Elena Ollero', 'Sanguniang Barangay Member'
-                ],
-                [{
-                        'v': 'Romjoy Panelo',
-                        'f': 'Romjoy Panelo<div class="font-bold">Sanguniang Barangay Member & Sector 7 Kagawad</div>'
-                    },
-                    'Joseph Panelo', 'Sanguniang Barangay Member'
-                ],
-                [{
-                        'v': 'Ramon Mabalot Jr.',
-                        'f': 'Ramon Mabalot Jr.<div class="font-bold">Sanguniang Barangay Member</div>'
-                    },
-                    'Romjoy Panelo', 'Sanguniang Barangay Member'
-                ],
-                [{
-                        'v': 'Marirose Galdonez',
-                        'f': 'Marirose Galdonez<div class="font-bold">Chief Development Worker</div>'
-                    },
-                    'Abraham Panelo', 'Chief Development Worker'
-                ],
-                [{
-                        'v': 'Rossana Villanueva',
-                        'f': 'Rossana Villanueva<div class="font-bold">Barangay Nutrition Scholar</div>'
-                    },
-                    'Marirose Galdonez', 'Barangay Nutrition Scholar'
-                ],
-                [{
-                        'v': 'Elena Picardo',
-                        'f': 'Elena Picardo<div class="font-bold">Barangay Health Worker</div>'
-                    },
-                    'Marirose Galdonez', 'Barangay Health Worker'
-                ],
-                [{
-                        'v': 'Maribel Aloot',
-                        'f': 'Maribel Aloot<div class="font-bold">Barangay Health Worker</div>'
-                    },
-                    'Elena Picardo', 'Barangay Health Worker'
-                ],
-                [{
-                        'v': 'Purita Layos',
-                        'f': 'Purita Layos<div class="font-bold">Barangay Health Worker</div>'
-                    },
-                    'Maribel Aloot', 'Barangay Health Worker'
-                ],
-                [{
-                        'v': 'Jennifer German',
-                        'f': 'Jennifer German<div class="font-bold">Barangay Service Point Officer</div>'
-                    },
-                    'Abraham Panelo', 'Barangay Service Point Officer'
-                ],
-                [{
-                        'v': 'Revelina German',
-                        'f': 'Revelina German<div class="font-bold">Barangay Sanitary Inspector</div>'
-                    },
-                    'Abraham Panelo', 'Barangay Sanitary Inspector'
-                ],
-                [{
-                        'v': 'Angelita Doctolero',
-                        'f': 'Angelita Doctolero<div class="font-bold">Eco Aide</div>'
-                    },
-                    'Abraham Panelo', 'Eco Aide'
-                ],
-                [{
-                        'v': 'Estelita Rivales',
-                        'f': 'Estelita Rivales<div class="font-bold">Eco Aide</div>'
-                    },
-                    'Angelita Doctolero', 'Eco Aide'
-                ],
-                [{
-                        'v': 'Mario Refuerzo',
-                        'f': 'Mario Refuerzo<div class="font-bold">Chief Tanod</div>'
-                    },
-                    'Abraham Panelo', 'Chief Tanod'
-                ],
-                [{
-                        'v': 'George Carreon',
-                        'f': 'George Carreon<div class="font-bold">Barangay Tanod</div>'
-                    },
-                    'Mario Refuerzo', 'Barangay Tanod'
-                ],
-                [{
-                        'v': 'Rogelio Balanza Sr.',
-                        'f': 'Rogelio Balanza Sr.<div class="font-bold">Barangay Tanod</div>'
-                    },
-                    'George Carreon', 'Barangay Tanod'
-                ],
-                [{
-                        'v': 'Carlito Isip',
-                        'f': 'Carlito Isip<div class="font-bold">Barangay Tanod</div>'
-                    },
-                    'Rogelio Balanza Sr.', 'Barangay Tanod'
-                ],
-                [{
-                        'v': 'Jonathan De Castro',
-                        'f': 'Jonathan De Castro<div class="font-bold">Barangay Tanod</div>'
-                    },
-                    'Carlito Isip', 'Barangay Tanod'
-                ],
-                [{
-                        'v': 'Ariel Refuerzo',
-                        'f': 'Ariel Refuerzo<div class="font-bold">Barangay Tanod</div>'
-                    },
-                    'Jonathan De Castro', 'Barangay Tanod'
-                ],
-                [{
-                        'v': 'Jose Osis',
-                        'f': 'Jose Osis<div class="font-bold">Barangay Tanod</div>'
-                    },
-                    'Ariel Refuerzo', 'Barangay Tanod'
-                ],
-                [{
-                        'v': 'Glyn Kenneth Petina',
-                        'f': 'Glyn Kenneth Petina<div class="font-bold">Barangay Tanod</div>'
-                    },
-                    'Jose Osis', 'Barangay Tanod'
-                ],
-                [{
-                        'v': 'Adolfo Perez',
-                        'f': 'Adolfo Perez<div class="font-bold">Barangay Tanod</div>'
-                    },
-                    'Glyn Kenneth Petina', 'Barangay Tanod'
-                ],
-                [{
-                        'v': 'Anselmo Dela Cruz',
-                        'f': 'Anselmo Dela Cruz<div class="font-bold">Barangay Tanod</div>'
-                    },
-                    'Adolfo Perez', 'Barangay Tanod'
-                ],
-                [{
-                        'v': 'Rudy Castigo',
-                        'f': 'Rudy Castigo<div class="font-bold">Barangay Tanod</div>'
-                    },
-                    'Anselmo Dela Cruz', 'Barangay Tanod'
-                ],
-                [{
-                        'v': 'Soledad Doctolero',
-                        'f': 'Soledad Doctolero<div class="font-bold">Barangay Tanod</div>'
-                    },
-                    'Rudy Castigo', 'Barangay Tanod'
-                ],
+                
+                
+                // [{
+                //         'v': 'Jo Ann Aloot',
+                //         'f': 'Jo Ann Aloot<div class="font-bold">Barangay Secretary</div>'
+                //     },
+                //     'Abraham Panelo', 'Barangay Secretary'
+                // ],
+                // [{
+                //         'v': 'Gloria Albay',
+                //         'f': 'Gloria Albay<div class="font-bold">Barangay Treasurer</div>'
+                //     },
+                //     'Abraham Panelo', 'Barangay Treasurer'
+                // ],
+                // [{
+                //         'v': 'Benjamin Refuerzo',
+                //         'f': 'Benjamin Refuerzo<div class="font-bold">Sanguniang Barangay Member & Sector 1 Kagawad</div>'
+                //     },
+                //     'Abraham Panelo', 'Sanguniang Barangay Member'
+                // ],
+                // [{
+                //         'v': 'Dante Refuerzo',
+                //         'f': 'Dante Refuerzo<div class="font-bold">Sanguniang Barangay Member & Sector 2 Kagawad</div>'
+                //     },
+                //     'Benjamin Refuerzo', 'Sanguniang Barangay Member'
+                // ],
+                // [{
+                //         'v': 'Ramon Mabalot Jr.',
+                //         'f': 'Ramon Mabalot Jr.<div class="font-bold">Sanguniang Barangay Member & Sector 3 Kagawad</div>'
+                //     },
+                //     'Dante Refuerzo', 'Sanguniang Barangay Member'
+                // ],
+                // [{
+                //         'v': 'Consolacion Rosal',
+                //         'f': 'Consolacion Rosal<div class="font-bold">Sanguniang Barangay Member & Sector 4 Kagawad</div>'
+                //     },
+                //     'Ramon Mabalot Jr.', 'Sanguniang Barangay Member'
+                // ],
+                // [{
+                //         'v': 'Regina Elena Ollero',
+                //         'f': 'Regina Elena Ollero<div class="font-bold">Sanguniang Barangay Member & Sector 5 Kagawad</div>'
+                //     },
+                //     'Consolacion Rosal', 'Sanguniang Barangay Member'
+                // ],
+                // [{
+                //         'v': 'Joseph Panelo',
+                //         'f': 'Joseph Panelo<div class="font-bold">Sanguniang Barangay Member & Sector 6 Kagawad</div>'
+                //     },
+                //     'Regina Elena Ollero', 'Sanguniang Barangay Member'
+                // ],
+                // [{
+                //         'v': 'Romjoy Panelo',
+                //         'f': 'Romjoy Panelo<div class="font-bold">Sanguniang Barangay Member & Sector 7 Kagawad</div>'
+                //     },
+                //     'Joseph Panelo', 'Sanguniang Barangay Member'
+                // ],
+                // [{
+                //         'v': 'Ramon Mabalot Jr.',
+                //         'f': 'Ramon Mabalot Jr.<div class="font-bold">Sanguniang Barangay Member</div>'
+                //     },
+                //     'Romjoy Panelo', 'Sanguniang Barangay Member'
+                // ],
+                // [{
+                //         'v': 'Marirose Galdonez',
+                //         'f': 'Marirose Galdonez<div class="font-bold">Chief Development Worker</div>'
+                //     },
+                //     'Abraham Panelo', 'Chief Development Worker'
+                // ],
+                // [{
+                //         'v': 'Rossana Villanueva',
+                //         'f': 'Rossana Villanueva<div class="font-bold">Barangay Nutrition Scholar</div>'
+                //     },
+                //     'Marirose Galdonez', 'Barangay Nutrition Scholar'
+                // ],
+                // [{
+                //         'v': 'Elena Picardo',
+                //         'f': 'Elena Picardo<div class="font-bold">Barangay Health Worker</div>'
+                //     },
+                //     'Marirose Galdonez', 'Barangay Health Worker'
+                // ],
+                // [{
+                //         'v': 'Maribel Aloot',
+                //         'f': 'Maribel Aloot<div class="font-bold">Barangay Health Worker</div>'
+                //     },
+                //     'Elena Picardo', 'Barangay Health Worker'
+                // ],
+                // [{
+                //         'v': 'Purita Layos',
+                //         'f': 'Purita Layos<div class="font-bold">Barangay Health Worker</div>'
+                //     },
+                //     'Maribel Aloot', 'Barangay Health Worker'
+                // ],
+                // [{
+                //         'v': 'Jennifer German',
+                //         'f': 'Jennifer German<div class="font-bold">Barangay Service Point Officer</div>'
+                //     },
+                //     'Abraham Panelo', 'Barangay Service Point Officer'
+                // ],
+                // [{
+                //         'v': 'Revelina German',
+                //         'f': 'Revelina German<div class="font-bold">Barangay Sanitary Inspector</div>'
+                //     },
+                //     'Abraham Panelo', 'Barangay Sanitary Inspector'
+                // ],
+                // [{
+                //         'v': 'Angelita Doctolero',
+                //         'f': 'Angelita Doctolero<div class="font-bold">Eco Aide</div>'
+                //     },
+                //     'Abraham Panelo', 'Eco Aide'
+                // ],
+                // [{
+                //         'v': 'Estelita Rivales',
+                //         'f': 'Estelita Rivales<div class="font-bold">Eco Aide</div>'
+                //     },
+                //     'Angelita Doctolero', 'Eco Aide'
+                // ],
+                // [{
+                //         'v': 'Mario Refuerzo',
+                //         'f': 'Mario Refuerzo<div class="font-bold">Chief Tanod</div>'
+                //     },
+                //     'Abraham Panelo', 'Chief Tanod'
+                // ],
+                // [{
+                //         'v': 'George Carreon',
+                //         'f': 'George Carreon<div class="font-bold">Barangay Tanod</div>'
+                //     },
+                //     'Mario Refuerzo', 'Barangay Tanod'
+                // ],
+                // [{
+                //         'v': 'Rogelio Balanza Sr.',
+                //         'f': 'Rogelio Balanza Sr.<div class="font-bold">Barangay Tanod</div>'
+                //     },
+                //     'George Carreon', 'Barangay Tanod'
+                // ],
+                // [{
+                //         'v': 'Carlito Isip',
+                //         'f': 'Carlito Isip<div class="font-bold">Barangay Tanod</div>'
+                //     },
+                //     'Rogelio Balanza Sr.', 'Barangay Tanod'
+                // ],
+                // [{
+                //         'v': 'Jonathan De Castro',
+                //         'f': 'Jonathan De Castro<div class="font-bold">Barangay Tanod</div>'
+                //     },
+                //     'Carlito Isip', 'Barangay Tanod'
+                // ],
+                // [{
+                //         'v': 'Ariel Refuerzo',
+                //         'f': 'Ariel Refuerzo<div class="font-bold">Barangay Tanod</div>'
+                //     },
+                //     'Jonathan De Castro', 'Barangay Tanod'
+                // ],
+                // [{
+                //         'v': 'Jose Osis',
+                //         'f': 'Jose Osis<div class="font-bold">Barangay Tanod</div>'
+                //     },
+                //     'Ariel Refuerzo', 'Barangay Tanod'
+                // ],
+                // [{
+                //         'v': 'Glyn Kenneth Petina',
+                //         'f': 'Glyn Kenneth Petina<div class="font-bold">Barangay Tanod</div>'
+                //     },
+                //     'Jose Osis', 'Barangay Tanod'
+                // ],
+                // [{
+                //         'v': 'Adolfo Perez',
+                //         'f': 'Adolfo Perez<div class="font-bold">Barangay Tanod</div>'
+                //     },
+                //     'Glyn Kenneth Petina', 'Barangay Tanod'
+                // ],
+                // [{
+                //         'v': 'Anselmo Dela Cruz',
+                //         'f': 'Anselmo Dela Cruz<div class="font-bold">Barangay Tanod</div>'
+                //     },
+                //     'Adolfo Perez', 'Barangay Tanod'
+                // ],
+                // [{
+                //         'v': 'Rudy Castigo',
+                //         'f': 'Rudy Castigo<div class="font-bold">Barangay Tanod</div>'
+                //     },
+                //     'Anselmo Dela Cruz', 'Barangay Tanod'
+                // ],
+                // [{
+                //         'v': 'Soledad Doctolero',
+                //         'f': 'Soledad Doctolero<div class="font-bold">Barangay Tanod</div>'
+                //     },
+                //     'Rudy Castigo', 'Barangay Tanod'
+                // ],
             ]);
 
             // Create the chart.
@@ -1051,7 +1100,7 @@
                 'allowHtml': true
             });
         }
-    </script>
+     </script>
 </head>
 
 <body class="antialiased bg-slate-50">
@@ -1079,9 +1128,9 @@
 
                 <div class="my-auto justify-self-center">
                     @auth
-                    <a href="{{ url('/dashboard') }}" class="bg-red-700 p-2 active:border-0 active:rounded-sm rounded font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Dashboard</a>
+                    <a href="{{ url('/dashboard') }}" class="bg-red-800 pr-5 pl-5 pt-2 pb-2 active:border-0 active:rounded-sm rounded font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Dashboard</a>
                     @else
-                    <a href="{{ route('login') }}" class="bg-red-700 p-2 active:border-0 active:rounded-sm rounded font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log
+                    <a href="{{ route('login') }}" class="bg-red-800 pr-5 pl-5 pt-2 pb-2 active:border-0 active:rounded-sm rounded font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log
                         in</a>
                     @endauth
                 </div>
@@ -1094,12 +1143,21 @@
     {{-- Banner --}}
     <div class="relative h-screen" id="home">
         <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/assets/Bodega_Welcome.jfif')"></div>
-        <div class="absolute inset-0 bg-black opacity-50"></div>
+        <div class="absolute inset-0 bg-black opacity-70"></div>
         <div class="absolute inset-0 flex items-center justify-center flex-col">
             {{-- <h1 class="text-lg tracking-widest font-semibold text-white">INFORMATION MANAGEMENT SYSTEM OF</h1> --}}
             <h1 class="text-8xl font-black text-white" style="color: rgb(255, 255, 255); -webkit-text-stroke: 2px rgb(65, 0, 0);">BARANGAY BODEGA</h1>
             <h1 class="text-4xl font-semibold text-white" style="letter-spacing: 20px">FLORIDABLANCA, PAMPANGA</h1>
+
+        <div style="padding-top: 50px;">
+                    @auth
+                    <a href="{{ url('/dashboard') }}" class="bg-red-800 pr-5 pl-5 pt-2 pb-2 active:border-0 active:rounded-sm rounded font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Go back to Dashboard</a>
+                    @else
+                    <a href="{{ route('register') }}" class="bg-red-800 pr-5 pl-5 pt-2 pb-2 active:border-0 active:rounded-sm rounded font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Get Started</a>
+                    @endauth
+                </div>
         </div>
+        
     </div>
 
     {{-- CTA --}}
@@ -1134,7 +1192,7 @@
                 <div class="grid grid-cols-4  gap-4">
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
                         <img src="{{ asset('assets/brgy-officials/Wilfredo.png') }}" alt="kagawad sector 4" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
-                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br>  (COMMITTEE ON APPROPRIATION)</h1>
+                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br>  (COMMITTEE ON AGRICULTURE)</h1>
                         <p class="text-sm">HON. WILFREDO ADRIANO</p>
                     </div>
                     <div class="text-center justify-self-center flex justify-center items-center flex-col">
@@ -1160,15 +1218,15 @@
     <div class="h-fit p-10 text-center flex justify-center" id="org-chart">
         <div class="w-3/5 flex flex-col">
             <div class="font-bold text-2xl my-10">BARANGAY ORGANIZATIONAL CHART</div>
-            <div id="chart_div"></div>
+            <div class="h-fit p-10 text-center flex justify-center" id="chart_div"></div>
         </div>
     </div>
 
     {{-- footer --}}
-    <div class="w-full bg-red-900 p-10 grid grid-cols-4 gap-10 text-white">
-        <div class="flex flex-col">
+    <div class="w-full bg-red-900 p-10 grid grid-cols-4 gap-1 text-white">
+        <div>
             <!-- Logo -->
-            <div class="shrink-0 flex items-center">
+            <div class="shrink-1 flex items-center">
                 <a href="{{ route('dashboard') }}">
                     <x-application-logo container="flex" titlefluid="grid" logo="w-12 mx-2" title="font-bold text-base" subtitle="text-xs leading-tight" />
                 </a>
@@ -1177,27 +1235,26 @@
                 <p>+639-900-000-000</p>
                 <p>info@staritacentral.agoo.launion.gov.ph</p>
             </div>
-
         </div>
-        <div>
+        <div class="ml-20">
             <h1 class="font-bold">Emergency Numbers</h1>
             <p>MDRRMO:<br />+639-000-000-000</p>
             <p>Emergency Hotline:<br />+639-000-000-000</p>
         </div>
         <div>
             <h1 class="font-bold">Social Accounts</h1>
-            <a class="flex space-x-2" href="www.facebook.com/">
+            <a class="flex space-x-2" href="https://www.facebook.com/barangaybodegaofficial">
                 <i class="fa-brands fa-square-facebook text-2xl"></i>
-                <p>www.facebook.com/brgy-sta-rita-agoo</p>
+                <p>www.facebook.com/barangaybodegaofficial</p>
             </a>
-            <a class="flex space-x-2" href="www.instagram.com/">
+            {{-- <a class="flex space-x-2" href="www.instagram.com/">
                 <i class="fa-brands fa-instagram text-2xl"></i>
                 <p>@brgy_sta_rita_agoo</p>
-            </a>
-            <a class="flex space-x-2" href="www.youtube.com/">
+            </a> --}}
+            {{-- <a class="flex space-x-2" href="www.youtube.com/">
                 <i class="fa-brands fa-youtube text-2xl"></i>
                 <p>BrgyStaRitaTV</p>
-            </a>
+            </a> --}}
 
         </div>
         <div class="my-auto space-x-5 text-right flex flex-col">
@@ -1205,10 +1262,6 @@
             <a href="#officials" class="hover:font-semibold active:font-semibold">OFFICIALS</a>
             <a href="#org-chart" class="hover:font-semibold active:font-semibold">ORGANIZATIONAL
                 CHART</a>
-            <a href="#request" class="hover:font-semibold active:font-semibold">REQUEST
-                A DOCUMENT</a>
-            <a href="#file" class="hover:font-semibold active:font-semibold">FILE
-                A COMPLAINT</a>
         </div>
     </div>
 

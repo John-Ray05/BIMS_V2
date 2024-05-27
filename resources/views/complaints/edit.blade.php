@@ -20,7 +20,7 @@
             </div>
             <div class="form-group m-5">
                 <label for="type_of_complaint">Type of Complaint:</label>
-                <select name="type_of_complaint" id="type_of_complaint" class="form-control w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500" required>
+                <select name="type_of_complaint" id="type_of_complaint" class="form-control w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500" required>
                     @foreach($type_of_complaints as $type)
                     <option value="{{ $type }}" {{ old('type_of_complaint', $complaint->type_of_complaint) == $type ? 'selected' : '' }}>{{ $type }}</option>
                     @endforeach
@@ -36,7 +36,7 @@
                 <div>
                     <div class="form-group m-5">
                         <label for="complainant">Complainant Name:</label>
-                        <input list="residents" value="{{ $complaint->complainant }}" name="complainant" id="complainant" class="form-control w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500" required>
+                        <input list="residents" value="{{ $complaint->complainant }}" name="complainant" id="complainant" class="form-control w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500" required>
                         <datalist id="residents">
                             <option value="" disabled>Select a Resident</option>
                             @foreach ($residents as $resident)
@@ -58,7 +58,7 @@
                 <div>
                     <div class="form-group m-5">
                         <label for="assailant_id">Assailant Name:</label>
-                        <input list="residents" value="{{ $complaint->assailant }}" name="assailant" id="assailant" class="form-control w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500" required>
+                        <input list="residents" value="{{ $complaint->assailant }}" name="assailant" id="assailant" class="form-control w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500" required>
                         <datalist id="residents">
                             <option value="" disabled>Select a Resident</option>
                             @foreach ($residents as $resident)
@@ -95,7 +95,7 @@
         <div class="grid grid-cols-2">
             <div class="form-group m-5">
                 <label for="report_description">Report Description:</label>
-                <textarea class="w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 form-control {{ $errors->has('report_description') ? 'is-invalid' : '' }}" id="report_description" name="report_description" required>{{ old('report_description', $complaint->report_description) }}</textarea>
+                <textarea class="w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 form-control {{ $errors->has('report_description') ? 'is-invalid' : '' }}" id="report_description" name="report_description" required>{{ old('report_description', $complaint->report_description) }}</textarea>
                 @if ($errors->has('report_description'))
                 <div class="invalid-feedback text-red-500">
                     {{ $errors->first('report_description') }}
@@ -105,7 +105,7 @@
 
             <div class="form-group m-5">
                 <label for="action_taken">Action Taken:</label>
-                <textarea class="w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500 form-control {{ $errors->has('action_taken') ? 'is-invalid' : '' }}" id="action_taken" name="action_taken" required>{{ old('action_taken', $complaint->action_taken) }}</textarea>
+                <textarea class="w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 form-control {{ $errors->has('action_taken') ? 'is-invalid' : '' }}" id="action_taken" name="action_taken" required>{{ old('action_taken', $complaint->action_taken) }}</textarea>
                 @if ($errors->has('action_taken'))
                 <div class="invalid-feedback text-red-500">
                     {{ $errors->first('action_taken') }}
@@ -115,11 +115,11 @@
         </div>
         <div class="grid grid-cols-1">
             <div class="form-group m-5">
-                <img src="{{ asset('complaints/' . $complaint->complaint_photo) }}" class="p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500" alt="Complaint Photo" width="400px" height="400px">
+                <img src="{{ asset('complaints/' . $complaint->complaint_photo) }}" class="p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500" alt="Complaint Photo" width="400px" height="400px">
             </div>
             <div class="form-group m-5">
                 <label for="complaint_photo" class="text-lg font-bold">Upload complaint photo:</label>
-                <input type="file" name="complaint_photo" id="complaint_photo" class="inline-flex items-center my-1 p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500">
+                <input type="file" name="complaint_photo" id="complaint_photo" class="inline-flex items-center my-1 p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500">
                 @if ($errors->has('complaint_photo'))
                 <div class="invalid-feedback text-red-500">
                     {{ $errors->first('complaint_photo') }}

@@ -55,11 +55,11 @@
                  <div class="my-3 flex flex-col">
                      <label for="purpose">Purpose of Request:</label>
                      <textarea id="purpose" name="purpose"
-                         class="w-full h-36 p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-emerald-500 focus:border-emerald-500">{{ old('purpose', $certificate->getPurpose()) }}</textarea>
+                         class="w-full h-36 p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500">{{ old('purpose', $certificate->getPurpose()) }}</textarea>
                  </div>
 
                  <button type="submit"
-                     class="items-center my-5 justify-self-end justify-center text-center px-4 py-2 w-full h-10 bg-emerald-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-emerald-700 focus:bg-emerald-700 active:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition ease-in-out duration-150">Update
+                     class="items-center my-5 justify-self-end justify-center text-center px-4 py-2 w-full h-10 bg-red-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-700 focus:bg-red-700 active:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150">Update
                      PDF</button>
              </div>
 
