@@ -13,6 +13,6 @@ class DocumentSeeder extends Seeder
      */
     public function run(): void
     {
-        Document::factory()->times(500)->create();
+        Document::factory()->times(5)->create();
     }
 }

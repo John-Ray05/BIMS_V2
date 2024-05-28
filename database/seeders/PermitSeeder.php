@@ -13,6 +13,6 @@ class PermitSeeder extends Seeder
      */
     public function run(): void
     {
-        Permit::factory()->times(500)->create();
+        Permit::factory()->times(5)->create();
     }
 }

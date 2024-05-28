@@ -1,7 +1,7 @@
 <x-app-layout>
     {{-- Header or Page Title --}}
     <x-slot name="header">
-        <h2 class="font-bold text-xl text-gray-800 leading-tight pb-12">
+        <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
             {{ __('Resident\'s Profile') }}
         </h2>
         @if(auth()->user()->hasRole('admin', 'bhw'))
@@ -12,8 +12,8 @@
     </x-slot>
 
     {{-- Table & Spacings --}}
-    <div class="py-3">
-        <div class="max-w-7xl mx-auto">
+    <div>
+        <div class="max-w-10xl mx-auto">
             <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="grid grid-cols-2">
                     <div>

@@ -6,16 +6,15 @@
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     </head>
     <x-slot name="header">
-        <h1 class="font-bold text-4xl text-gray-800 leading-tight pb-6">
+        <h1 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
             {{ __('Create New Complaint') }}
         </h1>
     </x-slot>
     @auth
+    
     <form method="POST" action="{{ route('complaints.store') }}" enctype="multipart/form-data">
         @csrf
-        <div class="m-5 text-right">
-            <x-primary-button type="submit">Create Complaint</x-primary-button>
-        </div>
+        
         <div class="grid grid-cols-1 bg-white p-5 border rounded-md">
             <div class="m-5">
                 <label for="title">Title:</label>
@@ -137,6 +136,10 @@
                     {{ $errors->first('complaint_photo') }}
                 </div>
                 @endif
+            </div>
+
+            <div class="m-5 text-right">
+                <x-primary-button type="submit">Create Complaint</x-primary-button>
             </div>
         </div>
     </form>

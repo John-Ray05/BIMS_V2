@@ -13,6 +13,6 @@ class ComplaintSeeder extends Seeder
      */
     public function run(): void
     {
-        Complaint::factory()->times(50)->create();
+        Complaint::factory()->times(5)->create();
     }
 }

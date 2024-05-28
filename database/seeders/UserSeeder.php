@@ -24,6 +24,6 @@ class UserSeeder extends Seeder
             'remember_token' => Str::random(10),
             'role' => 'admin',
         ]);
-        User::factory()->times(50)->create();
+        User::factory()->times(0)->create();
     }
 }

@@ -31,8 +31,8 @@ class ResidentFactory extends Factory
             'civil_status' => fake()->randomElement(['married', 'single', 'divorced', 'separated', 'widowed']),
             'contact_num' => fake()->phoneNumber(),
             'educational_attainment' => fake()->randomElement(['no_schooling', 'primary', 'secondary', 'high_school', 'vocational', 'associate', 'bachelor', 'master', 'doctorate' ]),
-            'health_status' => fake()->text(100),
-            'avatar' => fake()->number(10),
+            'health_status' => fake()->text(10),
+            'avatar' => fake()->randomNumber(5, true),
             'is_labor_force' => fake()->boolean(),
             'is_unemployed' => fake()->boolean(),
             'is_out_of_school_youth' => fake()->boolean(),
@@ -42,8 +42,8 @@ class ResidentFactory extends Factory
             'is_solo_parent' => fake()->boolean(),
             'is_indigenous_people' => fake()->boolean(),
             'household_id' => rand(1, 50),
-            'family_member_id' => rand(1, 50),
+            'family_member_id' => rand(1, 50), 
             'sector_id' => rand(1, 7)
-        ];
+        ]; 
     }
 }

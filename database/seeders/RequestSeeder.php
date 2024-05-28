@@ -13,6 +13,6 @@ class RequestSeeder extends Seeder
      */
     public function run(): void
     {
-        Request::factory()->times(500)->create();
+        Request::factory()->times(5)->create();
     }
 }

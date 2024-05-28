@@ -10,7 +10,7 @@
             max-width: 100% !important;
         }
     </style>
-    <div class="flex items-center">
+    {{-- <div class="flex items-center">
         <div class="w-1/2">
             <h1 class="text-xl">Geographics Maps</h1>
         </div>
@@ -18,18 +18,34 @@
             <button class="bg-blue-500 text-white px-4 py-2 rounded" onclick="openModal('myModal')">Search
                 Location</button>
         </div>
-    </div>
-    <br>
+    </div> --}}
+
+
+    <x-slot name="header">
+        <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
+            {{ __('Geomapping') }}
+        </h2>
+        @if(auth()->user()->hasRole('admin'))
+        <div class="text-right">
+            <x-primary-button onclick="openModal('myModal')">Locate</x-primary-button>
+        </div>
+        @endif
+    </x-slot>
+
+        <div class="max-w-10xl mx-auto">
+            <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg">
     <div class="p-6 bg-white border-b border-gray-200">
         <div id="map-container" style="width: 100%; height: 100vh;"></div>
-    </div>
+</div>
+</div>
+</div>
 
     <!-- Modal -->
     <div id="myModal" class="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 hidden">
         <div class="bg-white rounded-lg shadow-lg w-full mx-4 md:mx-6 lg:mx-8 max-w-3xl">
             <div class="p-4 border-b flex justify-between items-center">
                 <h2 class="text-lg font-bold">Search Location</h2>
-                <button class="text-gray-500 hover:text-gray-700" onclick="closeModal('myModal')">&times;</button>
+                <x-primary-button class="text-gray-500 hover:text-gray-700" onclick="closeModal('myModal')">X</x-primary-button>
             </div>
             <div class="p-4" id="tbl-main">
                 <table class="w-full py-3 table-fixed" id="myTable">
@@ -65,8 +81,7 @@
                 </table>
             </div>
             <div class="p-4 border-t flex justify-end">
-                <button class="bg-gray-500 text-white px-4 py-2 rounded mr-2"
-                    onclick="closeModal('myModal')">Close</button>
+                <x-primary-button class="text-gray-500 hover:text-gray-700" onclick="closeModal('myModal')">Close</x-primary-button>
             </div>
         </div>
     </div>

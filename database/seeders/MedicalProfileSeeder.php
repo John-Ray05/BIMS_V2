@@ -13,6 +13,6 @@ class MedicalProfileSeeder extends Seeder
      */
     public function run(): void
     {
-        MedicalProfile::factory()->times(50)->create();
+        MedicalProfile::factory()->times(5)->create();
     }
 }

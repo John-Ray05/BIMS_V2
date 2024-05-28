@@ -13,6 +13,6 @@ class ClearanceSeeder extends Seeder
      */
     public function run(): void
     {
-        Clearance::factory()->times(500)->create();
+        Clearance::factory()->times(5)->create();
     }
 }

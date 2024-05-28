@@ -1,7 +1,7 @@
 <x-app-layout>
     {{-- Header or Page Title --}}
     <x-slot name="header">
-        <h2 class="font-bold text-xl text-gray-800 leading-tight pb-12">
+        <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
             {{ __('Barangay Projects & Reports') }}
         </h2>
         @if(auth()->user()->hasRole('admin'))
@@ -15,8 +15,8 @@
     @include('components.alerts')
 
     {{-- Table & Spacings --}}
-    <div class="py-3">
-        <div class="max-w-7xl mx-auto">
+    <div>
+        <div class="max-w-10xl mx-auto">
             <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg">
                 <div>
                     <h1 class="font-bold p-6">List of Barangay Projects and Reports</h1>

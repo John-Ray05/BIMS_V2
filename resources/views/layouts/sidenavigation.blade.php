@@ -1,5 +1,5 @@
 <nav id="sidebar" class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700 h-screen fixed top-20">
-    <button id="toggleButton" class="focus:outline-none">
+    <button id="toggleButton" class="focus:outline-none"> 
         <svg id="burgerIcon" class="h-8 w-8 m-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
         </svg>
@@ -29,9 +29,10 @@
                     </x-nav-link>
                 </div>
 
+
                 <div>
-                    <x-nav-link class="w-64" :href="route('maps')" :active="request()->routeIs('maps.index') || strpos(url()->current(), 'maps.index') !== false">
-                        {{ __('Geographic Maps') }}
+                    <x-nav-link class="w-64" :href="route('maps.index')" :active="request()->routeIs('maps') || strpos(url()->current(), 'maps') !== false">
+                        {{ __('Geomapping') }}
                     </x-nav-link>
                 </div>
 

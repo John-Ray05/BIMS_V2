@@ -13,6 +13,6 @@ class ProjectSeeder extends Seeder
      */
     public function run(): void
     {
-        Project::factory()->times(50)->create();
+        Project::factory()->times(5)->create();
     }
 }

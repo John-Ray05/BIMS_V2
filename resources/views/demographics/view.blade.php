@@ -1,9 +1,9 @@
 <x-app-layout>
     <div class="text-right">
-        <a href="{{ route('export.demographics') }}" class="inline-flex items-center justify-center my-2 text-center px-4 py-2 w-fit h-10 bg-red-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-700 focus:bg-red-700 active:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150">Export Demographics</a>
+        <a href="{{ route('export.demographics') }}" class="inline-flex items-center justify-center mx-9 text-center px-4 py-2 w-fit h-10 bg-red-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-700 focus:bg-red-700 active:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150">Export Demographics</a>
     </div>
 
-    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 m-9">
+    <div class="max-w-10xl mx-auto sm:px-6 lg:px-8 m-9">
         <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
             <div class="p-6 bg-white border-b border-gray-200">
                 <h1 class="text-xl font-bold">Demographics</h1>
@@ -15,7 +15,7 @@
         </div>
     </div>
 
-    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 m-9">
+    <div class="max-w-10xl mx-auto sm:px-6 lg:px-8 m-9">
         <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
             <div class="p-6 bg-white border-b border-gray-200">
                 <h2 class="text-xl font-bold">Population Counts by Age Bracket</h2>
@@ -78,7 +78,7 @@
     </div>
 
 
-    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 m-9">
+    <div class="max-w-10xl mx-auto sm:px-6 lg:px-8 m-9">
         <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
             <div class="p-6 bg-white border-b border-gray-200">
                 <h2 class="text-xl font-bold">Population Counts by Sector</h2>

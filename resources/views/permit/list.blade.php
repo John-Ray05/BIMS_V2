@@ -1,14 +1,14 @@
 <x-app-layout>
     {{-- Header or Page Title --}}
     <x-slot name="header">
-        <h2 class="font-bold text-xl text-gray-800 leading-tight">
+        <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
             {{ __('Permits') }}
         </h2>
     </x-slot>
     {{-- Table & Spacings --}}
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+    <div>
+        <div class="max-w-10xl mx-auto">
+            <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg">
                 <div>
                     <h1 class="font-bold p-6">List of Permits Issued &amp; Requests</h1>
                 </div>

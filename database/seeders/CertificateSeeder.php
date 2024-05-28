@@ -13,6 +13,6 @@ class CertificateSeeder extends Seeder
      */
     public function run(): void
     {
-        Certificate::factory()->times(500)->create();
+        Certificate::factory()->times(5)->create();
     }
 }
