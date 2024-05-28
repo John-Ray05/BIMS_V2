@@ -13,6 +13,6 @@ class FacilitySeeder extends Seeder
      */
     public function run(): void
     {
-        Facility::factory()->times(50)->create();
+        Facility::factory()->times(5)->create();
     }
 }

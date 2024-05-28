@@ -44,7 +44,7 @@ Route::get('/', function () {
 // })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::middleware('role:new')->get('/newUser', [DashboardController::class, 'newUser'])->name('newUser');
+    Route::middleware('verified','role:new')->get('/newUser', [DashboardController::class, 'newUser'])->name('newUser');
     Route::middleware('role:admin,viewer,bhw')->get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // RESIDENTS
@@ -221,10 +221,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/export-demographics', [ExportDemographicsController::class, 'exportDemographicsToSpreadsheet'])->name('export.demographics');
 
 
-    Route::get('/maps', [MapsController::class, 'index'])->name('maps');
+    // Route::get('/maps', [MapsController::class, 'index'])->name('maps.index');
 
 
-    Route::get('/searchmap/{lat}/{lng}', [MapsController::class, 'searching'])->name('searchmap');
+    // Route::get('/searchmap/{lat}/{lng}', [MapsController::class, 'searching'])->name('searchmap');
+        Route::prefix('maps')->group(function () {
+            Route::get('/maps', [MapsController::class, 'index'])->name('maps.index');
+            Route::get('/searchmap/{lat}/{lng}', [MapsController::class, 'searching'])->name('searchmap');
+        });
+    
 });
 
 

@@ -1,20 +1,21 @@
 <x-app-layout>
     {{-- Header or Page Title --}}
     <x-slot name="header">
-        <h1 class="font-bold text-4xl text-gray-800 leading-tight">
+        <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
             {{ __('List of Occupations') }}
         </h1>
-    </x-slot>
-    @if(auth()->user()->hasRole('admin', 'bhw'))
-        <div class="text-right">
-            <x-primary-button class="mx-14" id="create-occupation-btn">Add Occupation</x-primary-button>
-        </div>
-    @endif
 
-    {{-- Table & Spacings --}}
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+        {{-- Table & Spacings --}}
+    @if(auth()->user()->hasRole('admin', 'bhw'))
+    <div class="text-right">
+        <x-primary-button class="mx-14" id="create-occupation-btn">Add Occupation</x-primary-button>
+    </div>
+@endif
+    </x-slot>
+
+    <div>
+        <div class="max-w-10xl mx-auto">
+            <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg">
                 <div>
                     <h1 class="font-bold p-6">List of Occupations</h1>
                 </div>

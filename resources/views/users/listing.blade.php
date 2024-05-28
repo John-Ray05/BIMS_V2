@@ -1,17 +1,19 @@
 <x-app-layout>
     {{-- Header or Page Title --}}
     <x-slot name="header">
-        <h1 class="font-bold text-4xl text-gray-800 leading-tight">
+        <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
             {{ __('Users') }}
         </h1>
-    </x-slot>
-    {{-- Table & Spacings --}}
+
+        {{-- Table & Spacings --}}
     <div class="text-right mr-10">
         <x-primary-button id="create-user-btn">Create User</x-primary-button>
     </div>
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+    </x-slot>
+    
+    <div>
+        <div class="max-w-10xl mx-auto">
+            <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg">
                 <div>
                     <h1 class="font-bold p-6">List of Users</h1>
                 </div>

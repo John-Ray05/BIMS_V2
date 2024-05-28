@@ -10,19 +10,37 @@
             max-width: 100% !important;
         }
     </style>
-    <div class="flex items-center">
+
+    <x-slot name="header">
+        <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
+            {{ __('Geomapping') }}
+        </h2>
+        @if(auth()->user()->hasRole('admin'))
+        <div class="text-right">
+            <x-primary-button><a href="../../maps">Back</a></x-primary-button>
+        </div>
+        @endif
+    </x-slot>
+    {{-- <div class="flex items-center">
         <div class="w-1/2">
             <h1 class="text-xl">Geographics Maps</h1>
         </div>
         <div class="w-1/2 text-right">
             <a class="bg-blue-500 text-white px-4 py-2 rounded" href="../../maps">Back</a>
         </div>
-    </div>
-    <br>
+    </div> --}}
+    {{-- <br>
     <div class="p-6 bg-white border-b border-gray-200">
         <div id="map-container" style="width: 100%; height: 100vh;"></div>
-    </div>
+    </div> --}}
 
+    <div class="max-w-10xl mx-auto">
+        <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg">
+<div class="p-6 bg-white border-b border-gray-200">
+    <div id="map-container" style="width: 100%; height: 100vh;"></div>
+</div>
+</div>
+</div>
     </div>
     <script src="//cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
     <script>

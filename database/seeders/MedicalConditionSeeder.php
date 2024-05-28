@@ -13,6 +13,6 @@ class MedicalConditionSeeder extends Seeder
      */
     public function run(): void
     {
-        MedicalCondition::factory()->times(50)->create();
+        MedicalCondition::factory()->times(5)->create();
     }
 }

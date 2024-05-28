@@ -13,6 +13,6 @@ class FamilySeeder extends Seeder
      */
     public function run(): void
     {
-        Family::factory()->times(50)->create();
-    }
+        Family::factory()->times(20)->create();
+    } 
 }

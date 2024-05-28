@@ -1,19 +1,20 @@
 <x-app-layout>
     {{-- Header or Page Title --}}
     <x-slot name="header">
-        <h1 class="font-bold text-4xl text-gray-800 dark:text-gray-200 leading-tight">
+        <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
             {{ __('Households') }}
         </h1>
-    </x-slot>
-    {{-- Table & Spacings --}}
+        {{-- Table & Spacings --}}
     @if(auth()->user()->hasRole('admin', 'bhw'))
     <div class="text-right mr-10">
         <x-primary-button id="create-household-btn">Create Household</x-primary-button>
     </div>
+    </x-slot>
+    
     @endif
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+    <div>
+        <div class="max-w-10xl mx-auto">
+            <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="grid grid-cols-2">
                     <div>
                         <h1 class="font-bold p-6">List of Households</h1>
