@@ -57,7 +57,10 @@
                             <th class="columns-auto py-1 text-left">Sector</th>
                             <th class="columns-auto py-1 text-left">Residency Type</th>
                             <th class="columns-auto py-1 text-left">Contact #</th>
-                            <th class="columns-auto py-1 text-left">Address</th>
+                            <th class="columns-auto py-1 text-left">Health Condition</th>
+                            <th class="columns-auto py-1 text-left">Educational Attainment</th>
+                            <th class="columns-auto py-1 text-left">Occupation</th>
+                            <th class="columns-auto py-1 text-left">Address</th>               
                             <th class="columns-auto py-1 text-left">Locate</th>
                         </tr>
                     </thead>
@@ -71,6 +74,10 @@
                                 <td class="columns-auto p-1">{{ $resident->sector ? $resident->sector->number : 'N/A' }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getResidencyType() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getContactNumber() }}</td>
+                                <td class="columns-auto p-1">{{ $resident->getHealthStatus() }}</td>
+                                <td class="columns-auto p-1">{{ $resident->educational_attainment_display }}</td>
+                                {{-- <td class="columns-auto p-1">{{ $resident->occupations ? $resident->occupation : ''}}</td> --}}
+                                <td class="columns-auto p-1">{{ $resident->getHealthStatus() }}</td>
                                 <td class="p-2">{{ $resident->address }}</td>
                                 <td class="p-2">
                                     <a href="{{ route('searchmap', ['lat' => str_replace("#", "", $resident->address), 'lng' => 121.0437003]) }}">View Map</a>
