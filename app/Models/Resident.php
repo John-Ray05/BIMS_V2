@@ -88,9 +88,9 @@ class Resident extends Model
         return $this->belongsTo(Family::class);
     }
 
-    public function occupations()
+    public function occupation()
     {
-        return $this->belongsToMany(Occupation::class);
+        return $this->belongsTo(Occupation::class);
     }
 
     public function sector()
