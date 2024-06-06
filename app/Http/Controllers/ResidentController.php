@@ -64,7 +64,7 @@ class ResidentController extends Controller
     {
         $resident = Resident::findOrFail($id);
         $medical = $resident->medicalProfile;
-        $Residentoccupations = $resident->occupations;
+        $Residentoccupations = $resident->occupation;
 
         $occupations = Occupation::all();
 
