@@ -211,21 +211,13 @@
                 document.getElementById('alertPhoneNumber').innerHTML = "Please enter only numbers for the contact number.";
             } 
 
-            else if (input.value.length < 9 || input.value.length > 10) {
+            else if (input.value.length < 11 || input.value.length > 11) {
                 // Show alert for invalid length
-            document.getElementById('alertPhoneNumber').innerHTML = "Phone number must be between 9 and 10 digits.";
+            document.getElementById('alertPhoneNumber').innerHTML = "Phone number must be 11 digits.";
             }
             else {
                 // Hide alert if input is valid
                 document.getElementById('alertPhoneNumber').innerHTML = "";
-            }
-
-            if (input.value.length < 9 || input.value.length > 10) {
-            // Show alert for invalid length
-            document.getElementById('alertPhoneNumber').innerHTML = "Phone number must be between 9 and 10 digits.";
-            } else {
-            // Hide alert if input is valid
-            document.getElementById('alertPhoneNumber').innerHTML = "";
             }
 
             input.value = input.value.replace(/\D/g, '');
