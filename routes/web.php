@@ -227,7 +227,9 @@ Route::middleware('auth')->group(function () {
     // Route::get('/searchmap/{lat}/{lng}', [MapsController::class, 'searching'])->name('searchmap');
         Route::prefix('maps')->group(function () {
             Route::get('/maps', [MapsController::class, 'index'])->name('maps.index');
-            Route::get('/searchmap/{lat}/{lng}', [MapsController::class, 'searching'])->name('searchmap');
+            // Route::get('/searchmap', [MapsController::class, 'searching'])->name('searchmap');
+            Route::get('/loadMap', [MapsController::class, 'searching'])->name('loadMap');
+            
         });
     
 });
