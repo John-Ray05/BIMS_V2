@@ -45,39 +45,53 @@
     <script src="//cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
     <script>
         function initMap() {
-            getCoordinates('{{ $address }}');
+            // console.log('test');
+            var addressArray = @json($addresses);
+            console.log(addressArray);
+            console.log(typeof addressArray);
+
+            var map = new google.maps.Map(document.getElementById('map-container'), {
+                zoom: 15, 
+                center: {lat: 14.92222, lng: 120.479909}  
+            });
+            
+            var geocoder = new google.maps.Geocoder();
+            
+            addressArray.forEach(function(addr)
+            {
+                getCoordinates(geocoder, map, addr);
+            })
         }
 
-        function getCoordinates(address) {
-            var geocoder = new google.maps.Geocoder();
+
+        function getCoordinates(geocoder, map, address) {
+            
             geocoder.geocode({
                 'address': address
             }, function(results, status) {
                 if (status == 'OK') {
-                    var latitude = results[0].geometry.location.lat();
-                    var longitude = results[0].geometry.location.lng();
+                    // var latitude = results[0].geometry.location.lat();
+                    // var longitude = results[0].geometry.location.lng();
 
-                    const myLatLng = {
-                        lat: latitude,
-                        lng: longitude
-                    };
-                    const zoomLevel = 50;
+                    // const myLatLng = {
+                    //     lat: latitude,
+                    //     lng: longitude
+                    // };
+                    // const zoomLevel = 50;
 
-                    const map = new google.maps.Map(document.getElementById('map-container'), {
-                        zoom: zoomLevel,
-                        center: myLatLng
-                    });
-
-                    const completeAddress = "{{ $address }}";
+                    // const map = new google.maps.Map(document.getElementById('map-container'), {
+                    //     zoom: zoomLevel,
+                    //     center: myLatLng
+                    // });
 
                     const marker = new google.maps.Marker({
-                        position: myLatLng,
+                        position: results[0].geometry.location,
                         map: map,
                         title: 'My Location'
                     });
 
                     const infoWindow = new google.maps.InfoWindow({
-                        content: completeAddress
+                        content: address
                     });
 
                     marker.addListener('click', () => {

@@ -74,13 +74,15 @@
                                 <td class="columns-auto p-1">{{ $resident->sector ? $resident->sector->number : 'N/A' }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getResidencyType() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getContactNumber() }}</td>
-                                <td class="columns-auto p-1">{{ $resident->getHealthStatus() }}</td>
+                                <td class="columns-auto p-1">{{ $resident->getHealthStatus() }}</td> 
                                 <td class="columns-auto p-1">{{ $resident->educational_attainment_display }}</td>
                                 {{-- <td class="columns-auto p-1">{{ $resident->occupations ? $resident->occupation : ''}}</td> --}}
-                                <td class="columns-auto p-1">{{ $resident->getHealthStatus() }}</td>
+                                
+                                <td class="columns-auto p-1">{{ $resident->occupation ? $resident->occupation->name : 'N/A' }}</td>
                                 <td class="p-2">{{ $resident->address }}</td>
                                 <td class="p-2">
-                                    <a href="{{ route('searchmap', ['lat' => str_replace("#", "", $resident->address), 'lng' => 121.0437003]) }}">View Map</a>
+                                    {{-- <a href="{{ route('searchmap',['location' => str_replace("#", "", $resident->address), 'isMultipleLocation'search=> false]) }}">View Map</a> --}}
+                                    <a href="#" onclick="loadLocations(false, '{{str_replace('#', '', $resident->address)}}')">View Map</a>
                                 </td>
                             </tr>
                         @endforeach
@@ -88,6 +90,7 @@
                 </table>
             </div>
             <div class="p-4 border-t flex justify-end">
+                <x-primary-button class="text-gray-500 hover:text-gray-700 mr-5" onclick="loadLocations(true)">View All</x-primary-button>
                 <x-primary-button class="text-gray-500 hover:text-gray-700" onclick="closeModal('myModal')">Close</x-primary-button>
             </div>
         </div>
@@ -151,21 +154,80 @@
             }]
         });
 
-        function getCoordinates(address) {
-            var geocoder = new google.maps.Geocoder();
-            geocoder.geocode({
-                'address': address
-            }, function(results, status) {
-                if (status == 'OK') {
-                    var latitude = results[0].geometry.location.lat();
-                    var longitude = results[0].geometry.location.lng();
-                    document.getElementById('result').innerHTML = 'Latitude: ' + latitude + '<br>Longitude: ' +
-                        longitude + "<br>Complete Address: " + address;
-                } else {
-                    alert('Geocode was not successful for the following reason: ' + status);
-                }
-            });
+        function loadLocations(isMultipleLocation, address = ''){
+            let locationObject = {};
+            if(isMultipleLocation && !address){
+                let tableData = table.rows( {page:'current'} ).data();
+                locationObject = tableData.map(array => array[9]).filter(item => item !== undefined);
+            }
+            else{
+                locationObject = {0 : address};
+            }
+
+            const jsonString = JSON.stringify(locationObject);
+            const encodedString = encodeURIComponent(jsonString);
+            const url = `{{ route('loadMap') }}?p=${encodedString}`;
+
+            window.location.href = url;
+            // const loadMapUrl = "{{ route('loadMap') }}";
+            // const jsonString = JSON.stringify(locationObject);
+            // const encodedString = encodeURIComponent(jsonString);
+            // const url = `${loadMapUrl}?p=${encodedString}`;
+            // return url;
+            // return "{{ route('loadMap', ['p' => json_encode('test')] )}}";
+            // return route('loadMap');
+
+
+            // const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+            // fetch("{{ route('loadMap') }}",
+            // {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrfToken },
+            //     body: JSON.stringify(locationObject)
+            // })
+            // .then(response => response.text()) // Get the response as text
+            // .then(html => {
+            //     // Replace the content of a specific div with the new content
+            //     document.getElementById('map-container').innerHTML = html;
+
+            //     // Dynamically load the Google Maps API script with the callback to initMap
+            //     const script = document.createElement('script');
+            //     script.src = "https://maps.googleapis.com/maps/api/js?key=AIzaSyCGALtYQRHGUahRs6HmVfNTaqTKicXrxzg&callback=initMap";
+            //     script.async = true;
+            //     script.defer = true;
+            //     document.body.appendChild(script);
+            // })
+            // .catch(error => {
+            //     console.error('Error:', error);
+            // });
         }
+
+        
+        // var searchValue = table.search().draw();
+
+        // $('.dataTables_filter input').unbind().keyup(function() {
+        //     var value = $(this).val();
+        //     if (value.length>3) {
+        //         // console.log(table.search(value).draw());
+        //         var tableData = table.rows( {page:'current'} ).data();
+        //     } 
+        // });
+
+        // function getCoordinates(address) {
+        //     var geocoder = new google.maps.Geocoder();
+        //     geocoder.geocode({
+        //         'address': address
+        //     }, function(results, status) {
+        //         if (status == 'OK') {
+        //             var latitude = results[0].geometry.location.lat();
+        //             var longitude = results[0].geometry.location.lng();
+        //             document.getElementById('result').innerHTML = 'Latitude: ' + latitude + '<br>Longitude: ' +
+        //                 longitude + "<br>Complete Address: " + address;
+        //         } else {
+        //             alert('Geocode was not successful for the following reason: ' + status);
+        //         }
+        //     });
+        // }
     </script>
 
     <script async defer
