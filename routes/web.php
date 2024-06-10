@@ -18,6 +18,8 @@ use App\Http\Controllers\PermitController;
 use App\Http\Controllers\PDFController;
 use App\Http\Controllers\ProjectsController;
 use App\Http\Controllers\MapsController;
+use App\Http\Controllers\Auth\TwoFactorController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
 
 /*
@@ -42,8 +44,12 @@ Route::get('/', function () {
 // Route::get('/dashboard', function () {
 //     return view('dashboard');
 // })->middleware(['auth', 'verified'])->name('dashboard');
+    
 
-Route::middleware('auth')->group(function () {
+Route::middleware('auth', 'twofactor')->group(function () {
+    Route::get('verify/resend', [TwoFactorController::class, 'resend'])->name('verify.resend');
+    Route::resource('verify', TwoFactorController::class)->only(['index', 'store']);
+
     Route::middleware('verified','role:new')->get('/newUser', [DashboardController::class, 'newUser'])->name('newUser');
     Route::middleware('role:admin,viewer,bhw')->get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 

@@ -10,6 +10,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
+use App\Notifications\TwoFactorCode;
+use Illuminate\Foundation\Auth\AuthenticatesUsers;
+
 class AuthenticatedSessionController extends Controller
 {
     /**
@@ -29,20 +32,18 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        // Retrieve the authenticated user
         $user = Auth::user();
 
-        // Determine the user's role
-        $role = $user->role;
-
-        // Redirect the user based on their role
-
-        if ($role != 'new') {
-            return redirect(RouteServiceProvider::HOME);
-        } else {
-            return redirect()->route('newUser');
+        // Send the 2FA code
+        if ($user->role != 'new') {
+            $user->generateTwoFactorCode();
+            $user->notify(new TwoFactorCode());
+            return redirect()->route('verify.index');
         }
+
+        return redirect()->route('newUser');
     }
+
 
     /**
      * Destroy an authenticated session.

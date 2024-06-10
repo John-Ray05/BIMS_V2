@@ -9,7 +9,7 @@
 
     @include('components.alerts')
 
-    <form action="{{ route('residents.update', $resident->id) }}" method="POST">
+    <form action="{{ route('residents.update', $resident->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
         <div class="grid grid-flow-row gap-4 bg-white p-5 border rounded-md">
@@ -270,7 +270,7 @@
 
                 <div>
                     <label for="health_status" class="text-sm text-slate-700">Health Status</label>
-                    <input type="text" name="health_status" id="health_status" value="{{ old($resident->health_status) }}" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                    <input type="text" name="health_status" id="health_status" value="{{ $resident->health_status }}" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 
                 <div>
@@ -290,7 +290,12 @@
             <div class="grid grid-cols-3 gap-4">
                 <div>
                     <label for="avatar" class="text-sm text-slate-700">Avatar</label>
-                    <input type="file" name="avatar" id="avatar" value="{{ $resident->avatar }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                    <input  type="file"  name="avatar" id="avatar" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                    @if ($errors->has('avatar'))
+                    <div class="invalid-feedback text-red-500">
+                        {{ $errors->first('avatar') }}
+                    </div>
+                    @endif
                 </div>
                 <div class="col-span-2">
                     <label for="address" class="text-sm text-slate-700">Address</label>

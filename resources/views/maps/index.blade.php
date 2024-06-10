@@ -158,17 +158,27 @@
             let locationObject = {};
             if(isMultipleLocation && !address){
                 let tableData = table.rows( {page:'current'} ).data();
-                locationObject = tableData.map(array => array[9]).filter(item => item !== undefined);
+                let filteredTableData = tableData.map(array => array[9]).filter(item => item !== undefined);
+locationObject = Object.fromEntries(
+                    Object.entries(filteredTableData).filter(([key, value]) => Number.isInteger(Number(key)))
+                );
+console.log(tableData);
             }
             else{
                 locationObject = {0 : address};
             }
 
             const jsonString = JSON.stringify(locationObject);
+console.log(jsonString);
             const encodedString = encodeURIComponent(jsonString);
+console.log(encodedString)
             const url = `{{ route('loadMap') }}?p=${encodedString}`;
-
+console.log($.fn.dataTable.version)
             window.location.href = url;
+        }
+
+
+            // window.location.href = url;
             // const loadMapUrl = "{{ route('loadMap') }}";
             // const jsonString = JSON.stringify(locationObject);
             // const encodedString = encodeURIComponent(jsonString);
@@ -200,7 +210,7 @@
             // .catch(error => {
             //     console.error('Error:', error);
             // });
-        }
+        
 
         
         // var searchValue = table.search().draw();

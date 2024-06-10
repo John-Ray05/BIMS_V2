@@ -36,8 +36,6 @@
         <div class="flex flex-col-reverse items-center justify-center mt-4">
             @if (Route::has('password.request'))
                 
-                {{-- <a href="{{ route('register') }}" class=" m-3 w-full inline-flex items-center justify-center text-center px-4 py-2 w-50 h-10 bg-red-700 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-900 focus:bg-red-900 active:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150">Register</a> --}}
-                
                 <div class="flex items-center justify-center mt-4">
                     <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
                         href="{{ route('register') }}">
@@ -55,4 +53,5 @@
                 {{ __('Log in') }}
             </x-primary-button>
         </div>
+    </form>
 </x-guest-layout>
