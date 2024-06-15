@@ -9,6 +9,7 @@
                 <h1 class="text-xl font-bold">Demographics</h1>
                 <p>Total Population: {{ $population }}</p>
                 <p>Total Voters: {{ $voters }}</p>
+                <p>Total Non-local-voter: {{ $votersWithTwo }}</p>
                 <p>Total Households: {{ $households }}</p>
                 <p>Total Families: {{ $families }}</p>
             </div>

@@ -102,16 +102,23 @@
                 </div>
                 <div>
                     <label for="is_voter" class="text-sm text-slate-700">Voter</label>
-                    <select name="is_voter" id="is_voter" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
-                        @if ($resident->is_voter)
-                        <option value="1" selected>Voter</option>
-                        <option value="0">Not Voter</option>
+                    <select name="is_voter" id="is_voter" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                        @if ($resident->is_voter == 1)
+                            <option value="1" selected>Voter</option>
+                            <option value="0">Not Voter</option>
+                            <option value="2">None-locale-voter</option>
+                        @elseif ($resident->is_voter == 0)
+                            <option value="1">Voter</option>
+                            <option value="0" selected>Not Voter</option>
+                            <option value="2">None-locale-voter</option>
                         @else
-                        <option value="1">Voter</option>
-                        <option value="0" selected>Not Voter</option>
+                            <option value="1">Voter</option>
+                            <option value="0">Not Voter</option>
+                            <option value="2" selected>None-locale-voter</option>
                         @endif
                     </select>
                 </div>
+                
 
                 <div>
                     <label for="religion" class="text-sm text-slate-700">Occupation</label>

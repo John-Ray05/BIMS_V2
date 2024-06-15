@@ -145,6 +145,20 @@ class ResidentController extends Controller
             session()->flash('error', 'Unable to save record');
         }
 
+    //     $resident = Resident::findOrFail($id);
+    // $resident_data = $request->except('avatar'); // exclude avatar from resident data
+    // $previousPhoto = $resident->avatar;
+
+    if ($request->hasFile('avatar') && $request->file('avatar')->isValid()) {
+        $avatar = $request->file('avatar');
+        $imageName = time() . '.' . $avatar->getClientOriginalExtension();
+        $avatar->move(public_path('profile'), $imageName);
+        $resident->avatar = $imageName;
+
+        $resident->save();
+        return redirect()->route('residents.list');
+    }
+
         return redirect()->route('residents.list');
     }
 

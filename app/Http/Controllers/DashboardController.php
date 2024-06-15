@@ -22,7 +22,13 @@ class DashboardController extends Controller
         $barangay_staff = BarangayStaff::count();
         $households = Household::count();
         $projects = Project::count();
+        
+        // Calculate the number of voters with is_voter value 1
         $voters = Resident::where('is_voter', 1)->count();
+        
+        // Calculate the number of voters with is_voter value 2
+        $votersWithTwo = Resident::where('is_voter', 2)->count();
+
         return view('dashboard', compact(
             'barangay_staff',
             'complaints',
@@ -31,6 +37,7 @@ class DashboardController extends Controller
             'households',
             'families',
             'voters',
+            'votersWithTwo',
             'projects'
         ));
     }
