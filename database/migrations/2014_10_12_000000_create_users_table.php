@@ -21,6 +21,8 @@ return new class extends Migration
             $table->enum('role', ['admin', 'viewer', 'bhw', 'new'])->default('new');
             $table->rememberToken();
             $table->timestamps();
+            $table->integer('two_factor_code')->nullable();
+            $table->timestamp('two_factor_expires_at')->nullable();
         });
     }
 
