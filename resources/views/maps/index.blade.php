@@ -44,23 +44,11 @@
     <div id="myModal" class="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 hidden">
         <div class="bg-white rounded-lg shadow-lg w-full mx-4 md:mx-6 lg:mx-8 max-w-3xl">
             <div class="p-4 border-b flex justify-between items-center">
-                <h2 class="text-lg font-bold">Search Location</h2>
-                <x-primary-button class="text-gray-500 hover:text-gray-700" onclick="closeModal('myModal')">X</x-primary-button>
-            </div>
-            <div class="p-4" id="tbl-main">
-                <table class="w-full py-3 table-fixed" id="myTable">
-                    <thead class="bg-slate-100 m-5">
-                        <tr>
-                            <th class="columns-auto py-4 px-4 text-left">Name</th>
-                            <th class="columns-auto py-1 text-left">Gender</th>
-                            <th class="columns-auto py-1 text-left">Age</th>
-                            <th class="columns-auto py-1 text-left">Sector</th>
-                            <th class="columns-auto py-1 text-left">Residency Type</th>
-                            <th class="columns-auto py-1 text-left">Contact #</th>
+		                            <th class="columns-auto py-1 text-left">Contact #</th>
                             <th class="columns-auto py-1 text-left">Health Condition</th>
                             <th class="columns-auto py-1 text-left">Educational Attainment</th>
                             <th class="columns-auto py-1 text-left">Occupation</th>
-                            <th class="columns-auto py-1 text-left">Address</th>               
+                            <th class="columns-auto py-1 text-left">Address</th>
                             <th class="columns-auto py-1 text-left">Locate</th>
                         </tr>
                     </thead>
@@ -74,10 +62,10 @@
                                 <td class="columns-auto p-1">{{ $resident->sector ? $resident->sector->number : 'N/A' }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getResidencyType() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getContactNumber() }}</td>
-                                <td class="columns-auto p-1">{{ $resident->getHealthStatus() }}</td> 
+                                <td class="columns-auto p-1">{{ $resident->getHealthStatus() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->educational_attainment_display }}</td>
                                 {{-- <td class="columns-auto p-1">{{ $resident->occupations ? $resident->occupation : ''}}</td> --}}
-                                
+
                                 <td class="columns-auto p-1">{{ $resident->occupation ? $resident->occupation->name : 'N/A' }}</td>
                                 <td class="p-2">{{ $resident->address }}</td>
                                 <td class="p-2">
@@ -89,20 +77,15 @@
                     </tbody>
                 </table>
             </div>
-            <div class="p-4 border-t flex justify-end">
+<div class="p-4 border-t flex justify-end">
                 <x-primary-button class="text-gray-500 hover:text-gray-700 mr-5" onclick="loadLocations(true)">View All</x-primary-button>
-                <x-primary-button class="text-gray-500 hover:text-gray-700" onclick="closeModal('myModal')">Close</x-primary-button>
+                <x-primary-button class="text-gray-500 hover:text-gray-700 ml-5" onclick="closeModal('myModal')">Close</x-primary-button>
             </div>
         </div>
     </div>
     <script src="//cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
     <script>
         function initMap() {
-            // const myLatLng = {
-            //     lat: 14.5776984,
-            //     lng: 121.0405488
-            // };
-
             const myLatLng = {
                 lat: {{ isset($_GET['lat']) ? $_GET['lat'] : 14.92222 }},
                 lng: {{ isset($_GET['lng']) ? $_GET['lng'] : 120.479909 }}
@@ -131,12 +114,6 @@
             });
         }
 
-        // document.getElementById('address-form').addEventListener('submit', function(event) {
-        //     event.preventDefault();
-        //     var address = document.getElementById('address').value;
-        //     getCoordinates(address);
-        // });
-
         function openModal(id) {
             document.getElementById(id).classList.remove('hidden');
         }
@@ -144,7 +121,6 @@
         function closeModal(id) {
             document.getElementById(id).classList.add('hidden');
         }
-
         let table = $('#myTable').DataTable({
             "lengthMenu": [10, 25, 50, 75, 100],
             "pageLength": 25,
@@ -176,70 +152,9 @@ console.log(encodedString)
 console.log($.fn.dataTable.version)
             window.location.href = url;
         }
-
-
-            // window.location.href = url;
-            // const loadMapUrl = "{{ route('loadMap') }}";
-            // const jsonString = JSON.stringify(locationObject);
-            // const encodedString = encodeURIComponent(jsonString);
-            // const url = `${loadMapUrl}?p=${encodedString}`;
-            // return url;
-            // return "{{ route('loadMap', ['p' => json_encode('test')] )}}";
-            // return route('loadMap');
-
-
-            // const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
-            // fetch("{{ route('loadMap') }}",
-            // {
-            //     method: 'POST',
-            //     headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrfToken },
-            //     body: JSON.stringify(locationObject)
-            // })
-            // .then(response => response.text()) // Get the response as text
-            // .then(html => {
-            //     // Replace the content of a specific div with the new content
-            //     document.getElementById('map-container').innerHTML = html;
-
-            //     // Dynamically load the Google Maps API script with the callback to initMap
-            //     const script = document.createElement('script');
-            //     script.src = "https://maps.googleapis.com/maps/api/js?key=AIzaSyCGALtYQRHGUahRs6HmVfNTaqTKicXrxzg&callback=initMap";
-            //     script.async = true;
-            //     script.defer = true;
-            //     document.body.appendChild(script);
-            // })
-            // .catch(error => {
-            //     console.error('Error:', error);
-            // });
-        
-
-        
-        // var searchValue = table.search().draw();
-
-        // $('.dataTables_filter input').unbind().keyup(function() {
-        //     var value = $(this).val();
-        //     if (value.length>3) {
-        //         // console.log(table.search(value).draw());
-        //         var tableData = table.rows( {page:'current'} ).data();
-        //     } 
-        // });
-
-        // function getCoordinates(address) {
-        //     var geocoder = new google.maps.Geocoder();
-        //     geocoder.geocode({
-        //         'address': address
-        //     }, function(results, status) {
-        //         if (status == 'OK') {
-        //             var latitude = results[0].geometry.location.lat();
-        //             var longitude = results[0].geometry.location.lng();
-        //             document.getElementById('result').innerHTML = 'Latitude: ' + latitude + '<br>Longitude: ' +
-        //                 longitude + "<br>Complete Address: " + address;
-        //         } else {
-        //             alert('Geocode was not successful for the following reason: ' + status);
-        //         }
-        //     });
-        // }
     </script>
 
     <script async defer
         src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCGALtYQRHGUahRs6HmVfNTaqTKicXrxzg&callback=initMap"></script>
 </x-app-layout>
+
