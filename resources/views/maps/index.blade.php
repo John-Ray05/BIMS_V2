@@ -44,23 +44,11 @@
     <div id="myModal" class="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 hidden">
         <div class="bg-white rounded-lg shadow-lg w-full mx-4 md:mx-6 lg:mx-8 max-w-3xl">
             <div class="p-4 border-b flex justify-between items-center">
-                <h2 class="text-lg font-bold">Search Location</h2>
-                <x-primary-button class="text-gray-500 hover:text-gray-700" onclick="closeModal('myModal')">X</x-primary-button>
-            </div>
-            <div class="p-4" id="tbl-main">
-                <table class="w-full py-3 table-fixed" id="myTable">
-                    <thead class="bg-slate-100 m-5">
-                        <tr>
-                            <th class="columns-auto py-4 px-4 text-left">Name</th>
-                            <th class="columns-auto py-1 text-left">Gender</th>
-                            <th class="columns-auto py-1 text-left">Age</th>
-                            <th class="columns-auto py-1 text-left">Sector</th>
-                            <th class="columns-auto py-1 text-left">Residency Type</th>
-                            <th class="columns-auto py-1 text-left">Contact #</th>
+		                            <th class="columns-auto py-1 text-left">Contact #</th>
                             <th class="columns-auto py-1 text-left">Health Condition</th>
                             <th class="columns-auto py-1 text-left">Educational Attainment</th>
                             <th class="columns-auto py-1 text-left">Occupation</th>
-                            <th class="columns-auto py-1 text-left">Address</th>               
+                            <th class="columns-auto py-1 text-left">Address</th>
                             <th class="columns-auto py-1 text-left">Locate</th>
                         </tr>
                     </thead>
@@ -74,10 +62,10 @@
                                 <td class="columns-auto p-1">{{ $resident->sector ? $resident->sector->number : 'N/A' }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getResidencyType() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getContactNumber() }}</td>
-                                <td class="columns-auto p-1">{{ $resident->getHealthStatus() }}</td> 
+                                <td class="columns-auto p-1">{{ $resident->getHealthStatus() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->educational_attainment_display }}</td>
                                 {{-- <td class="columns-auto p-1">{{ $resident->occupations ? $resident->occupation : ''}}</td> --}}
-                                
+
                                 <td class="columns-auto p-1">{{ $resident->occupation ? $resident->occupation->name : 'N/A' }}</td>
                                 <td class="p-2">{{ $resident->address }}</td>
                                 <td class="p-2">
@@ -89,9 +77,9 @@
                     </tbody>
                 </table>
             </div>
-            <div class="p-4 border-t flex justify-end">
+<div class="p-4 border-t flex justify-end">
                 <x-primary-button class="text-gray-500 hover:text-gray-700 mr-5" onclick="loadLocations(true)">View All</x-primary-button>
-                <x-primary-button class="text-gray-500 hover:text-gray-700" onclick="closeModal('myModal')">Close</x-primary-button>
+                <x-primary-button class="text-gray-500 hover:text-gray-700 ml-5" onclick="closeModal('myModal')">Close</x-primary-button>
             </div>
         </div>
     </div>
