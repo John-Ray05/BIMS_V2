@@ -83,6 +83,12 @@
             </div>
         </div>
     </div>
+<div class="p-4 border-t flex justify-end">
+                <x-primary-button class="text-gray-500 hover:text-gray-700 mr-5" onclick="loadLocations(true)">View All</x-primary-button>
+                <x-primary-button class="text-gray-500 hover:text-gray-700 ml-5" onclick="closeModal('myModal')">Close</x-primary-button>
+            </div>
+        </div>
+    </div>
     <script src="//cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
     <script>
         function initMap() {
@@ -157,4 +163,3 @@ console.log($.fn.dataTable.version)
     <script async defer
         src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCGALtYQRHGUahRs6HmVfNTaqTKicXrxzg&callback=initMap"></script>
 </x-app-layout>
-

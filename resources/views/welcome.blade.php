@@ -8,7 +8,7 @@
     <link rel="icon" href='assets/brgy-logo.png'>
     <title>Barangay Information Management Systems</title>
     
-
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -835,6 +835,28 @@
                 padding: 2rem
             }
         }
+
+        @media (max-width: 500px) {
+            .text-8xl-custom {
+                font-size: 1.875rem; /* Tailwind's 3xl font size */
+                line-height: 2.25rem;
+            }
+            @media (max-width: 640px) {
+            .responsive-bg {
+                height: 24rem; /* Adjust height for small screens */
+            }
+        }
+        @media (min-width: 641px) and (max-width: 1024px) {
+            .responsive-bg {
+                height: 40rem; /* Adjust height for medium screens */
+            }
+        }
+        @media (min-width: 1025px) {
+            .responsive-bg {
+                height: 50rem; /* Adjust height for large screens */
+            }
+        }
+}
     </style>
 
     {{-- Scripts --}}
@@ -1117,7 +1139,7 @@
                     </div>
                 </div>
 
-                <div class="my-auto space-x-5 text-right">
+                <div class="my-auto space-x-5 text-right sm-custom:block hidden">
                     <a href="#home" class="font-semibold  text-white hover:text-gray-900 hover:bg-red-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-red-100 active:p-2 active:border-0 active:rounded-sm">HOME</a>
                     <a href="#officials" class="font-semibold  text-white hover:text-gray-900 hover:bg-red-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-red-100 active:p-2 active:border-0 active:rounded-sm">OFFICIALS</a>
                     <a href="#org-chart" class="font-semibold  text-white hover:text-gray-900  hover:bg-red-100 hover:p-2 hover:border-0 hover:rounded-sm active:bg-red-100 active:p-2 active:border-0 active:rounded-sm">ORGANIZATIONAL
@@ -1142,13 +1164,16 @@
 
     {{-- Banner --}}
     <div class="relative h-screen" id="home">
-        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/assets/Bodega_Welcome.jfif')"></div>
+        <div class="relative w-full h-screen responsive-bg bg-cover bg-center" style="background-image: url('/assets/Bodega_Welcome.jfif')">
+        {{-- <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/assets/Bodega_Welcome.jfif')"></div> --}}
         <div class="absolute inset-0 bg-black opacity-70"></div>
         <div class="absolute inset-0 flex items-center justify-center flex-col">
             {{-- <h1 class="text-lg tracking-widest font-semibold text-white">INFORMATION MANAGEMENT SYSTEM OF</h1> --}}
-            <h1 class="text-8xl font-black text-white" style="color: rgb(255, 255, 255); -webkit-text-stroke: 2px rgb(65, 0, 0);">BARANGAY BODEGA</h1>
-            <h1 class="text-4xl font-semibold text-white" style="letter-spacing: 20px">FLORIDABLANCA, PAMPANGA</h1>
+            <h1 class="text-2xl custom:text-8xl font-black text-white" style="color: rgb(255, 255, 255); -webkit-text-stroke: 2px rgb(65, 0, 0);">BARANGAY BODEGA</h1>
 
+            <h1 class="text-l custom:text-l font-semibold text-white custom:tracking-custom tracking-wide">FLORIDABLANCA, PAMPANGA</h1>
+            {{-- <h1 class="text-3xl font-black text-white" style="color: rgb(255, 255, 255); -webkit-text-stroke: 2px rgb(65, 0, 0);">BARANGAY BODEGA</h1>
+            <h1 class="text-l font-semibold text-white" style="letter-spacing: 5px">FLORIDABLANCA, PAMPANGA</h1> --}}
         <div style="padding-top: 50px;">
                     @auth
                     <a href="{{ url('/dashboard') }}" class="bg-red-800 pr-5 pl-5 pt-2 pb-2 active:border-0 active:rounded-sm rounded font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Go back to Dashboard</a>
