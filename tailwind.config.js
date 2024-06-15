@@ -16,6 +16,11 @@ module.exports = {
             fontFamily: {
                 sans: ["Figtree", ...defaultTheme.fontFamily.sans],
             },
+            screens: { 'sm-custom': '900px', 'sm-custom1': '500px', 'custom': '500px',
+            },
+            letterSpacing: {
+            'custom': '5px', // Custom letter-spacing
+            }
         },
     },
 

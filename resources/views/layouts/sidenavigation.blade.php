@@ -1,5 +1,5 @@
 <!-- Sidebar Navigation -->
-<nav id="sidebar" class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700 h-screen fixed top-20 shadow-lg overflow-y-auto">
+<nav id="sidebar" class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700 h-screen fixed top-20 shadow-lg overflow-y-auto sm-custom:block hidden">
     <button id="toggleButton" class="focus:outline-none">
         <svg id="burgerIcon" class="h-8 w-8 m-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -37,41 +37,44 @@
                     <hr />
                 </div>
                 @if(auth()->user()->hasRole('admin', 'viewer'))
-                <div>
-                    <x-nav-link class="w-64 flex items-center" :href="route('requests.list')" :active="request()->routeIs('requests') || strpos(url()->current(), 'requests') !== false">
-                        <i class="fas fa-envelope-open-text mr-2"></i>{{ __('Requests') }}
-                    </x-nav-link>
-                </div>
-                    @if(auth()->user()->hasRole('admin'))
-                        <div>
-                            <x-nav-link class="w-64 flex items-center" :href="route('certificates.list')" :active="request()->routeIs('certificates') || strpos(url()->current(), 'certificates') !== false">
-                                <i class="fas fa-certificate mr-2"></i>{{ __('Certificates') }}
-                            </x-nav-link>
+                    <div>
+                        <x-nav-link class="w-64 flex items-center" :href="route('requests.list')" :active="request()->routeIs('requests') || strpos(url()->current(), 'requests') !== false">
+                            <i class="fas fa-envelope-open-text mr-2"></i>{{ __('Requests') }}
+                        </x-nav-link>
+
+                                {{-- Certificates --}}
                         </div>
+                            @if(auth()->user()->hasRole('admin'))
+                                <div>
+                                    <x-nav-link class="w-64 flex items-center" :href="route('certificates.list')" :active="request()->routeIs('certificates') || strpos(url()->current(), 'certificates') !== false">
+                                        <i class="fas fa-certificate mr-2"></i>{{ __('Certificates') }}
+                                    </x-nav-link>
+                                </div>
+                                <div>
+                                    <x-nav-link class="w-64 flex items-center" :href="route('clearance.list')" :active="request()->routeIs('clearance') || strpos(url()->current(), 'clearance') !== false">
+                                        <i class="fas fa-clipboard-check mr-2"></i>{{ __('Clearances') }}
+                                    </x-nav-link>
+                                </div>
+                                <div>
+                                    <x-nav-link class="w-64 flex items-center" :href="route('permit.list')" :active="request()->routeIs('permit') || strpos(url()->current(), 'permit') !== false">
+                                        <i class="fas fa-id-card-alt mr-2"></i>{{ __('Permits') }}
+                                    </x-nav-link>
+                                </div>
+                            @endif
                         <div>
-                            <x-nav-link class="w-64 flex items-center" :href="route('clearance.list')" :active="request()->routeIs('clearance') || strpos(url()->current(), 'clearance') !== false">
-                                <i class="fas fa-clipboard-check mr-2"></i>{{ __('Clearances') }}
-                            </x-nav-link>
+                        <x-nav-link class="w-64 flex items-center" :href="route('complaints.list')" :active="request()->routeIs('complaints') || strpos(url()->current(), 'complaints') !== false">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>{{ __('Complaints') }}
+                        </x-nav-link>
                         </div>
-                        <div>
-                            <x-nav-link class="w-64 flex items-center" :href="route('permit.list')" :active="request()->routeIs('permit') || strpos(url()->current(), 'permit') !== false">
-                                <i class="fas fa-id-card-alt mr-2"></i>{{ __('Permits') }}
-                            </x-nav-link>
-                        </div>
-                    @endif
-                <div>
-                    <x-nav-link class="w-64 flex items-center" :href="route('complaints.list')" :active="request()->routeIs('complaints') || strpos(url()->current(), 'complaints') !== false">
-                        <i class="fas fa-exclamation-triangle mr-2"></i>{{ __('Complaints') }}
-                    </x-nav-link>
-                </div>
-                <div>
-                    <x-nav-link class="w-64 flex items-center" :href="route('projects.list')" :active="request()->routeIs('projects') || strpos(url()->current(), 'projects') !== false">
-                        <i class="fas fa-project-diagram mr-2"></i>{{ __('Projects') }}
-                    </x-nav-link>
-                </div>
-                <div style="padding: 5px;">
-                    <hr />
-                </div>
+
+                    <div>
+                        <x-nav-link class="w-64 flex items-center" :href="route('projects.list')" :active="request()->routeIs('projects') || strpos(url()->current(), 'projects') !== false">
+                            <i class="fas fa-project-diagram mr-2"></i>{{ __('Projects') }}
+                        </x-nav-link>
+                    </div>
+                    <div style="padding: 5px;">
+                        <hr />
+                    </div>
                 @endif
                 <div>
                     <x-nav-link class="w-64 flex items-center" :href="route('residents.list')" :active="request()->routeIs('residents') || strpos(url()->current(), 'residents') !== false">
