@@ -12,8 +12,9 @@ class DemographicsController extends Controller
 {
     public function index()
     {
+        $votersWithTwo = Resident::where('is_voter', 2)->count();
         // A
-        $voters = Resident::where('is_voter', true)->count();
+        $voters = Resident::where('is_voter', 1)->count();
         // B
         $population = Resident::count();
         // D
@@ -33,6 +34,7 @@ class DemographicsController extends Controller
         $indigenousPeople = $this->getPopulationBySector('is_indigenous_people');
 
         return view('demographics.view', compact(
+            'votersWithTwo',
             'voters',
             'population',
             'households',

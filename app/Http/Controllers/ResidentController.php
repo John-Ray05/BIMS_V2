@@ -14,6 +14,14 @@ use Illuminate\Http\RedirectResponse;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
+
+use App\Models\Project;
+use Carbon\CarbonInterval;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\File;
+
+
 class ResidentController extends Controller
 {
     public function index(Request $request)
@@ -77,18 +85,40 @@ class ResidentController extends Controller
     }
 
     public function update(Request $request, $id): RedirectResponse
-    {
-        $resident = Resident::findOrFail($id);
-        $resident_data = $request->all();
+{
+    $resident = Resident::findOrFail($id);
+    $resident_data = $request->except('avatar'); // exclude avatar from resident data
+    $previousPhoto = $resident->avatar;
 
-        if ($resident->update($resident_data)) {
-            session()->flash('success', 'Successfully updated record');
-        } else {
-            session()->flash('error', 'Unable to update record');
+    if ($request->hasFile('avatar') && $request->file('avatar')->isValid()) {
+        $avatar = $request->file('avatar');
+        $imageName = time() . '.' . $avatar->getClientOriginalExtension();
+        $avatar->move(public_path('profile'), $imageName);
+        $resident->avatar = $imageName;
+
+        // Remove the previous photo if it exists
+        if ($previousPhoto) {
+            $filePath = public_path('profile/' . $previousPhoto);
+            if (File::exists($filePath)) {
+                File::delete($filePath);
+            }
         }
 
-        return redirect()->route('residents.edit', $resident->id);
+        $resident->save();
+        return redirect()->route('residents.list');
     }
+
+    // Update the resident with new data
+    $resident->fill($resident_data);
+
+    if ($resident->save()) {
+        session()->flash('success', 'Successfully updated record');
+    } else {
+        session()->flash('error', 'Unable to update record');
+    }
+
+    return redirect()->route('residents.edit', $resident->id);
+}
 
     public function create()
     {
@@ -114,6 +144,20 @@ class ResidentController extends Controller
         } else {
             session()->flash('error', 'Unable to save record');
         }
+
+    //     $resident = Resident::findOrFail($id);
+    // $resident_data = $request->except('avatar'); // exclude avatar from resident data
+    // $previousPhoto = $resident->avatar;
+
+    if ($request->hasFile('avatar') && $request->file('avatar')->isValid()) {
+        $avatar = $request->file('avatar');
+        $imageName = time() . '.' . $avatar->getClientOriginalExtension();
+        $avatar->move(public_path('profile'), $imageName);
+        $resident->avatar = $imageName;
+
+        $resident->save();
+        return redirect()->route('residents.list');
+    }
 
         return redirect()->route('residents.list');
     }

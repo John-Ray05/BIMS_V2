@@ -7,7 +7,7 @@
     </x-slot>
 
     {{-- Form --}}
-    <form action="{{ route('residents.store') }}" method="POST">
+    <form action="{{ route('residents.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <div class="grid grid-flow-row gap-4 bg-white p-5 border rounded-md">
             <div class="grid grid-cols-3 gap-4">
@@ -35,7 +35,7 @@
             <div class="grid grid-cols-3 gap-4">
                 <div>
                     <label for="sex" class="text-sm text-slate-700">Gender</label>
-                    <select name="sex" id="sex" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                    <select required autocomplete="sex" name="sex" id="sex" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         <option disabled selected>Select gender</option>
                         <option value="Male">Male</option>
                         <option value="Female">Female</option>
@@ -75,6 +75,7 @@
                         <option disabled selected>Select type</option>
                         <option value="1">Voter</option>
                         <option value="0">Not Voter</option>
+                        <option value="2">None-locale-voter</option>
                     </select>
                 </div>
 
@@ -120,7 +121,7 @@
                 </div>
                 <div>
                     <label for="health_status" class="text-sm text-slate-700">Health Condition</label>
-                    <input type="text" name="health_status" id="health_status" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full" value="{{ old('health_status') }}">
+                    <input type="text" name="health_status" id="health_status" required autocomplete="health_status" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full" value="{{ old('health_status') }}">
                 </div>
                 <div>
                     <label for="sector_id" class="text-sm text-slate-700">Sector Number</label>
@@ -136,11 +137,17 @@
             <div class="grid grid-cols-3 gap-4">
                 <div>
                     <label for="avatar" class="text-sm text-slate-700">Avatar</label>
-                    <input type="file" name="avatar" id="avatar" value="{{ old('avatar') }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                    <input  type="file"  name="avatar" id="avatar" required autocomplete="avatar" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                    @if ($errors->has('avatar'))
+                    <div class="invalid-feedback text-red-500">
+                        {{ $errors->first('avatar') }}
+                    </div>
+                    @endif
                 </div>
                 <div class="col-span-2">
                     <label for="address" class="text-sm text-slate-700">Address</label>
-                    <textarea type="text" name="address" id="address" value="{{ old('address') }}" required rows="1" autocomplete="address" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full"></textarea>
+                    {{-- <input type="text" name="health_status" id="health_status" required autocomplete="health_status" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full" value="{{ old('health_status') }}"> --}}
+                    <input type="text" name="address" id="address" rows="1" required autocomplete="address" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full" value="{{ old('address') }}"></input>
                 </div>
             </div>
             <h1 class="pt-3 pb-1 font-bold">Sector</h1>

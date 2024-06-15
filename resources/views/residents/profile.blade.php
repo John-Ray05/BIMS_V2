@@ -10,7 +10,7 @@
         {{-- Resident Profile --}}
         <div class="grid grid-flow-row gap-3">
             <div class="h-fit flex items-center space-x-4">
-                <img src="https://placehold.co/150" alt="Profile Picture" class="rounded-full">
+                <img  src="{{ asset('profile/' . $resident->avatar) ?? "https://placehold.co/150" }}"  type="file" name="avatar" id="avatar" value="{{ old('avatar') }}" alt="Profile Picture" class="rounded-full" style="height: 150px; width: 150px;">
                 <div>
                     <div class="font-bold text-lg">
                         {{ $resident->first_name }}
@@ -41,12 +41,14 @@
             </div>
             <div class="grid grid-cols-3">
                 <x-disabled-input label="Voter Status" container="w-80">
-                    @if ($resident->is_voter)
+                    @if ($resident->is_voter == 1)
                         Voter
-                    @else
+                    @elseif ($resident->is_voter == 0)
                         Not Voter
+                    @else
+                        None-locale-voter
                     @endif
-                </x-disabled-input>
+                </x-disabled-input>                
                 {{-- searches household according to household_id --}}
                 <x-disabled-input label="Household" container="w-80">
                     @if ($resident->household_id)

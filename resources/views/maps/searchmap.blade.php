@@ -17,7 +17,7 @@
         </h2>
         @if(auth()->user()->hasRole('admin'))
         <div class="text-right">
-            <x-primary-button><a href="../../maps">Back</a></x-primary-button>
+            <x-primary-button><a href="../../index" >Back</a></x-primary-button>
         </div>
         @endif
     </x-slot>

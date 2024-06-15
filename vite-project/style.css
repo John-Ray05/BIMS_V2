@@ -107,3 +107,11 @@ button:focus-visible {
 .semi-transparent {
   opacity: 0.5;
 }
+
+.h30{
+  height: 30px;
+}
+
+.w30{
+  width: 30px;
+}
