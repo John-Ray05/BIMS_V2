@@ -856,6 +856,16 @@
                 height: 50rem; /* Adjust height for large screens */
             }
         }
+
+        .h-fit {
+            height: fit-content;
+        }
+        .w-fixed {
+            width: 1000px; /* Adjust this value as needed */
+        }
+        .scroll-container {
+            overflow-x: auto;
+        }
 }
     </style>
 
@@ -1125,9 +1135,9 @@
      </script>
 </head>
 
-<body class="antialiased bg-slate-50">
+<body class="antialiased bg-slate-50 ">
     {{-- Navigation --}}
-    <div>
+    <div class="relative w-auto overflow-x-hidden">
             <div class="w-full top-0 fixed grid grid-flow-col p-4 z-50 drop-shadow " >
                 @if (Route::has('login'))
                 <div class="flex">
@@ -1152,18 +1162,18 @@
                     @auth
                     <a href="{{ url('/dashboard') }}" class="bg-red-800 pr-5 pl-5 pt-2 pb-2 active:border-0 active:rounded-sm rounded font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Dashboard</a>
                     @else
-                    <a href="{{ route('login') }}" class="bg-red-800 pr-5 pl-5 pt-2 pb-2 active:border-0 active:rounded-sm rounded font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500">Log
+                    <a href="{{ route('login') }}" class="bg-red-800 pr-5 pl-5 pt-2 pb-2 active:border-0 active:rounded-sm rounded font-semibold text-white hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500 sm-custom:block hidden">Log
                         in</a>
                     @endauth
                 </div>
                 @endif
             </div>
-        <div class="bg-black w-full top-0 fixed p-9 z-30 drop-shadow" style="opacity: 0.5;" ></div>
-    </div>
+        <div class="bg-black w-full top-0 fixed p-9 z-30 drop-shadow " style="opacity: 0.5;" ></div>
+    
     
 
     {{-- Banner --}}
-    <div class="relative h-screen" id="home">
+    <div class="relative h-screen w-full" id="home">
         <div class="relative w-full h-screen responsive-bg bg-cover bg-center" style="background-image: url('/assets/Bodega_Welcome.jfif')">
         {{-- <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/assets/Bodega_Welcome.jfif')"></div> --}}
         <div class="absolute inset-0 bg-black opacity-70"></div>
@@ -1171,7 +1181,7 @@
             {{-- <h1 class="text-lg tracking-widest font-semibold text-white">INFORMATION MANAGEMENT SYSTEM OF</h1> --}}
             <h1 class="text-2xl custom:text-8xl font-black text-white" style="color: rgb(255, 255, 255); -webkit-text-stroke: 2px rgb(65, 0, 0);">BARANGAY BODEGA</h1>
 
-            <h1 class="text-l custom:text-l font-semibold text-white custom:tracking-custom tracking-wide">FLORIDABLANCA, PAMPANGA</h1>
+            <h1 class="text-l custom:text-2xl font-semibold text-white custom:tracking-custom tracking-wide">FLORIDABLANCA, PAMPANGA</h1>
             {{-- <h1 class="text-3xl font-black text-white" style="color: rgb(255, 255, 255); -webkit-text-stroke: 2px rgb(65, 0, 0);">BARANGAY BODEGA</h1>
             <h1 class="text-l font-semibold text-white" style="letter-spacing: 5px">FLORIDABLANCA, PAMPANGA</h1> --}}
         <div style="padding-top: 50px;">
@@ -1186,8 +1196,8 @@
     </div>
 
     {{-- CTA --}}
-    <div class="h-fit p-10 text-center flex justify-center" id="officials">
-        <div class="w-3/5 flex flex-col">
+    <div class="h-fit text-center flex justify-center" id="officials">
+        <div class="w-full max-w-[100%] overflow-x-auto flex flex-col">
             <div class="font-bold text-2xl my-10">BARANGAY OFFICIALS</div>
             <div class="space-y-7">
                 <div class="grid justify-items-center">
@@ -1197,41 +1207,61 @@
                         <p class="text-sm">HON. ANTONIO BAU</p>
                     </div>
                 </div>
-                <div class="grid grid-cols-3 gap-4">
-                    <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Relly.png') }}" alt="kagawad sector 1" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
-                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON EDUCATION)</h1>
-                        <p class="text-sm">HON. RELLY LAGMAN</p>
+                
+                <div class="grid grid-cols-3 md:grid-cols-3 gap-12 md:gap-24">
+                    <div class="flex flex-col items-center">
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-red-900 border-4" style="box-shadow: 0px 4px 7px 3px #000000;">
+                            <img src="{{ asset('assets/brgy-officials/Relly.png') }}" alt="kagawad sector 1" class="object-cover w-full h-full">
+                        </div>
+                        <h1 class="font-bold mt-3 text-center">BRGY. KAGAWAD <br> (COMMITTEE ON EDUCATION)</h1>
+                        <p class="text-sm text-center">HON. RELLY LAGMAN</p>
                     </div>
-                    <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Nino.png') }}" alt="kagawad sector 2" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
-                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON HEALTH)</h1>
-                        <p class="text-sm">HON. NINO DANAN</p>
+                    <div class="flex flex-col items-center">
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-red-900 border-4" style="box-shadow: 0px 4px 7px 3px #000000;">
+                            <img src="{{ asset('assets/brgy-officials/Nino.png') }}" alt="kagawad sector 2" class="object-cover w-full h-full">
+                        </div>
+                        <h1 class="font-bold mt-3 text-center">BRGY. KAGAWAD <br> (COMMITTEE ON HEALTH)</h1>
+                        <p class="text-sm text-center">HON. NINO DANAN</p>
                     </div>
-                    <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Teddy.png') }}" alt="kagawad sector 3" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
-                        <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON APPROPRIATION)</h1>
-                        <p class="text-sm">HON. TEDDY MACABULOS</p>
+                    <div class="flex flex-col items-center">
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-red-900 border-4" style="box-shadow: 0px 4px 7px 3px #000000;">
+                            <img src="{{ asset('assets/brgy-officials/Teddy.png') }}" alt="kagawad sector 3" class="object-cover w-full h-full">
+                        </div>
+                        <h1 class="font-bold mt-3 text-center">BRGY. KAGAWAD <br> (COMMITTEE ON APPROPRIATION)</h1>
+                        <p class="text-sm text-center">HON. TEDDY MACABULOS</p>
                     </div>
                 </div>
-                <div class="grid grid-cols-4  gap-4">
-                    <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Wilfredo.png') }}" alt="kagawad sector 4" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
+                
+                                
+                <div class="grid grid-cols-4 md:grid-cols-4" style="gap: 130px;">
+                    <div class="flex flex-col items-center">
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-red-900 border-4" style="box-shadow: 0px 4px 7px 3px #000000;">
+                            <img src="{{ asset('assets/brgy-officials/Wilfredo.png') }}" alt="kagawad sector 4" class="object-cover w-full h-full">
+                        </div>
                         <h1 class="font-bold mt-3">BRGY. KAGAWAD <br>  (COMMITTEE ON AGRICULTURE)</h1>
                         <p class="text-sm">HON. WILFREDO ADRIANO</p>
                     </div>
-                    <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Elmer.png') }}" alt="kagawad sector 5" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
+
+                    <div class="flex flex-col items-center">
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-red-900 border-4" style="box-shadow: 0px 4px 7px 3px #000000;">
+                            <img src="{{ asset('assets/brgy-officials/Elmer.png') }}" alt="kagawad sector 5" class="object-cover w-full h-full">
+                        </div>
                         <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON CLEAN AND GREEN AND DENR)</h1>
                         <p class="text-sm">HON. ELMER PARAYO</p>
                     </div>
-                    <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Noel.png') }}" alt="kagawad sector 6" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
+
+                    <div class="flex flex-col items-center">
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-red-900 border-4" style="box-shadow: 0px 4px 7px 3px #000000;">
+                            <img src="{{ asset('assets/brgy-officials/Noel.png') }}" alt="kagawad sector 6" class="object-cover w-full h-full">
+                        </div>
                         <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON PEACE AND ORDER)</h1>
                         <p class="text-sm">HON. NOEL MONTEMAYOR</p>
                     </div>
-                    <div class="text-center justify-self-center flex justify-center items-center flex-col">
-                        <img src="{{ asset('assets/brgy-officials/Edwin.png') }}" alt="kagawad sector 7" style="box-shadow: 0px 4px 7px 3px #000000;" class="rounded-full w-40 h-40 border-red-900 border-4 justify-self-center">
+
+                    <div class="flex flex-col items-center">
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-red-900 border-4" style="box-shadow: 0px 4px 7px 3px #000000;">
+                            <img src="{{ asset('assets/brgy-officials/Edwin.png') }}" alt="kagawad sector 7" class="object-cover w-full h-full">
+                        </div>
                         <h1 class="font-bold mt-3">BRGY. KAGAWAD <br> (COMMITTEE ON PUBLIC WORKS AND HIGHWAY)</h1>
                         <p class="text-sm">HON. EDWIN SABINO</p>
                     </div>
@@ -1240,10 +1270,12 @@
         </div>
     </div>
 
-    <div class="h-fit p-10 text-center flex justify-center" id="org-chart">
+    <div class="h-fit w-fit text-center flex justify-center" id="org-chart">
         <div class="w-3/5 flex flex-col">
             <div class="font-bold text-2xl my-10">BARANGAY ORGANIZATIONAL CHART</div>
-            <div class="h-fit p-10 text-center flex justify-center" id="chart_div"></div>
+            <div class="h-fit text-center flex scroll-container">
+                <div id="chart_div" class="w-fixed"></div>
+            </div>
         </div>
     </div>
 
@@ -1290,7 +1322,7 @@
         </div>
     </div>
 
-
+</div>
 </body>
 
 </html>
