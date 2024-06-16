@@ -1171,7 +1171,7 @@
             {{-- <h1 class="text-lg tracking-widest font-semibold text-white">INFORMATION MANAGEMENT SYSTEM OF</h1> --}}
             <h1 class="text-2xl custom:text-8xl font-black text-white" style="color: rgb(255, 255, 255); -webkit-text-stroke: 2px rgb(65, 0, 0);">BARANGAY BODEGA</h1>
 
-            <h1 class="text-l custom:text-l font-semibold text-white custom:tracking-custom tracking-wide">FLORIDABLANCA, PAMPANGA</h1>
+            <h1 class="text-l custom:text-2xl font-semibold text-white custom:tracking-custom tracking-wide">FLORIDABLANCA, PAMPANGA</h1>
             {{-- <h1 class="text-3xl font-black text-white" style="color: rgb(255, 255, 255); -webkit-text-stroke: 2px rgb(65, 0, 0);">BARANGAY BODEGA</h1>
             <h1 class="text-l font-semibold text-white" style="letter-spacing: 5px">FLORIDABLANCA, PAMPANGA</h1> --}}
         <div style="padding-top: 50px;">
