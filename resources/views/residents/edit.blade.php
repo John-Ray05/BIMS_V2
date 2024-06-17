@@ -12,8 +12,8 @@
     <form action="{{ route('residents.update', $resident->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
-        <div class="grid grid-flow-row gap-4 bg-white p-5 border rounded-md">
-            <div class="grid grid-cols-3 gap-4">
+        <div class="grid gap-4 bg-white p-5 border rounded-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
                     <label for="first_name" class="text-sm text-slate-700">First Name</label>
                     <input type="text" name="first_name" id="first_name" value="{{ $resident->first_name }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
@@ -35,7 +35,7 @@
                     <input type="text" name="nickname" id="nickname" value="{{ $resident->nickname }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
             </div>
-            <div class="grid grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
                     <label for="sex" class="text-sm text-slate-700">Gender</label>
                     <select name="sex" id="sex" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
@@ -177,7 +177,7 @@
                     </select>
                 </div>
             </div>
-            <div class="grid grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
                     <label for="educational_attainment" class="text-sm text-slate-700">Educational Attainment</label>
                     <select name="educational_attainment" id="educational_attainment" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
@@ -294,7 +294,7 @@
                     </select>
                 </div>
             </div>
-            <div class="grid grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
                     <label for="avatar" class="text-sm text-slate-700">Avatar</label>
                     <input  type="file"  name="avatar" id="avatar" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
@@ -312,7 +312,7 @@
             </div>
             <h1 class="pt-3 pb-1 font-bold">Sector</h1>
             <div class="grid">
-                <div class="grid grid-cols-2">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div>
                         <input type="hidden" name="is_labor_force" value="0">
                         <input type="checkbox" name="is_labor_force" id="is_labor_force" value="1" {{ $resident->is_labor_force ? 'checked' : '' }}>

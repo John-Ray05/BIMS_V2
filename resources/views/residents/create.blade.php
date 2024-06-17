@@ -9,8 +9,8 @@
     {{-- Form --}}
     <form action="{{ route('residents.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
-        <div class="grid grid-flow-row gap-4 bg-white p-5 border rounded-md">
-            <div class="grid grid-cols-3 gap-4">
+        <div class="grid gap-4 bg-white p-5 border rounded-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
                     <label for="first_name" class="text-sm text-slate-700">First Name</label>
                     <input type="text" name="first_name" id="first_name" value="{{ old('first_name') }}" required autocomplete="first_name" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
@@ -32,7 +32,7 @@
                     <input type="text" name="nickname" id="nickname" value="{{ old('nickname') }}" autocomplete="nickname" autofocus class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
             </div>
-            <div class="grid grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
                     <label for="sex" class="text-sm text-slate-700">Gender</label>
                     <select required autocomplete="sex" name="sex" id="sex" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
@@ -78,10 +78,7 @@
                         <option value="2">None-locale-voter</option>
                     </select>
                 </div>
-
                 <div>
-                    <!-- <label for="occupation_id" class="text-sm text-slate-700">Occupation</label> -->
-                    <!-- <input type="text" name="occupation_id" id="occupation_id" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full" value="{{ old('name') }}"> -->
                     <label for="occupation_id" class="text-sm text-slate-700">Occupation</label>
                     <select name="occupation_id" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         <option value="">Select Occupation</option>
@@ -90,11 +87,9 @@
                         @endforeach
                     </select>
                 </div>
-
-
                 <div>
                     <label for="residency_type" class="text-sm text-slate-700">Residency Type</label>
-                    <select name="residency_type" id="residency_type" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                    <select name="residency_type" id="residency_type" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         <option disabled selected>Select residency type</option>
                         <option value="permanent">Permanent Resident</option>
                         <option value="temporary">Temporary Resident</option>
@@ -103,7 +98,7 @@
                     </select>
                 </div>
             </div>
-            <div class="grid grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
                     <label for="educational_attainment" class="text-sm text-slate-700">Educational Attainment</label>
                     <select name="educational_attainment" id="educational_attainment" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
@@ -134,7 +129,7 @@
 
                 </div>
             </div>
-            <div class="grid grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
                     <label for="avatar" class="text-sm text-slate-700">Avatar</label>
                     <input  type="file"  name="avatar" id="avatar" required autocomplete="avatar" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
@@ -152,7 +147,7 @@
             </div>
             <h1 class="pt-3 pb-1 font-bold">Sector</h1>
             <div class="grid">
-                <div class="grid grid-cols-2">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div>
                         <input type="hidden" name="is_labor_force" value="0">
                         <input type="checkbox" name="is_labor_force" id="is_labor_force" value="1">
@@ -203,10 +198,9 @@
         <div class="w-full grid justify-items-end">
             <button type="submit" class="items-center my-5 justify-self-end justify-center text-center px-4 py-2 w-40 h-10 bg-red-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-700 focus:bg-red-700 active:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150">Save</button>
         </div>
-
-
     </form>
 
+    {{-- Include your phone number validation script --}}
     <script>
         function validatePhoneNumber(input) {
             // Remove any non-numeric characters

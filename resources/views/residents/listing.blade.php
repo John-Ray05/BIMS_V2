@@ -5,7 +5,7 @@
             {{ __('Resident\'s Profile') }}
         </h2>
         @if(auth()->user()->hasRole('admin', 'bhw'))
-            <div class="text-right">
+            <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
                 <x-primary-button onclick="window.location='{{route('residents.create')}}'">Add a Resident</x-primary-button>
             </div>
         @endif
@@ -13,7 +13,7 @@
 
     {{-- Table & Spacings --}}
     <div>
-        <div class="max-w-10xl mx-auto">
+        <div id="tbl-main" style="overflow-x: auto;">
             <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="grid grid-cols-2">
                     <div>
@@ -24,58 +24,60 @@
                     </div>
                 </div>
                 @auth
-                <table class="w-full py-3 table-fixed" id="myTable">
-                    <div class="pb-6 text-right m-5">
-                        <form action="{{ route('export.sector') }}" method="GET">
-                            @csrf
-                            <select id="sector_number" name="sector_number" class="pr-10 py-1 border rounded-md">
-                                <option value="">All Sectors</option>
-                                @foreach ($sectors as $sector)
-                                <option value="{{ $sector->id }}">{{ $sector->number }}</option>
-                                @endforeach
-                            </select>
-                            <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded mt-4">Export Residents Per Sector</button>
-                        </form>
-                    </div>
-                    <thead class="bg-slate-100 m-5">
-                        <tr>
-                            <th class="columns-auto py-4 px-4 text-left">Name</th>
-                            <th class="columns-auto py-1 text-left">Gender</th>
-                            <th class="columns-auto py-1 text-left">Age</th>
-                            <th class="columns-auto py-1 text-left">Sector</th>
-                            <th class="columns-auto py-1 text-left">Residency Type</th>
-                            <th class="columns-auto py-1 text-left">Contact Information</th>
-                            <th class="columns-auto py-1 text-left">Health Condition</th>
-                            <th class="columns-auto py-1 text-left">Educational Attainment</th>
-                            <!-- <th class="py-2 text-left">Address</th> -->
-                            @if(auth()->user()->hasRole('admin', 'bhw'))
-                                <th></th>
-                            @endif
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($residents as $resident)
-                        <tr class="odd:bg-white even:bg-slate-50 hover:bg-red-100 resident-row" data-resident-id="{{ $resident->id }}">
-                            <td class="columns-auto py-4 px-4">{{ $resident->getFullName() }}</td>
-                            <td class="columns-auto p-1">{{ $resident->getGender() }}</td>
-                            <td class="columns-auto p-1">{{ $resident->getAge() }}</td>
-                            <td class="columns-auto p-1">{{ $resident->sector ? $resident->sector->number : 'N/A' }}</td>
-                            <td class="columns-auto p-1">{{ $resident->getResidencyType() }}</td>
-                            <td class="columns-auto p-1">{{ $resident->getContactNumber() }}</td>
-                            <td class="columns-auto p-1">{{ $resident->getHealthStatus() }}</td>
-                            <td class="columns-auto p-1">{{ $resident->educational_attainment_display }}</td>
-                            <!-- <td class="p-2">{{ $resident->address }}</td> -->
-                            @if(auth()->user()->hasRole('admin', 'bhw'))
-                                <td class="p-2">
-                                    <a href="{{ route('residents.edit', ['id' => $resident->id]) }}" class="btn btn-primary bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full">
-                                        Edit
-                                    </a>
-                                </td>
-                            @endif
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                <div id="tbl-main" style="overflow-x: auto;">
+                    <table class="w-full py-3" id="myTable">
+                        <div class="pb-6 text-right m-5">
+                            <form action="{{ route('export.sector') }}" method="GET">
+                                @csrf
+                                <select id="sector_number" name="sector_number" class="pr-10 py-1 border rounded-md">
+                                    <option value="">All Sectors</option>
+                                    @foreach ($sectors as $sector)
+                                    <option value="{{ $sector->id }}">{{ $sector->number }}</option>
+                                    @endforeach
+                                </select>
+                                <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded mt-4">Export Residents Per Sector</button>
+                            </form>
+                        </div>
+                        <thead class="bg-slate-100 m-5">
+                            <tr>
+                                <th class="columns-auto py-4 px-4 text-left">Name</th>
+                                <th class="columns-auto py-1 text-left">Gender</th>
+                                <th class="columns-auto py-1 text-left">Age</th>
+                                <th class="columns-auto py-1 text-left">Sector</th>
+                                <th class="columns-auto py-1 text-left">Residency Type</th>
+                                <th class="columns-auto py-1 text-left">Contact Information</th>
+                                <th class="columns-auto py-1 text-left">Health Condition</th>
+                                <th class="columns-auto py-1 text-left">Educational Attainment</th>
+                                <!-- <th class="py-2 text-left">Address</th> -->
+                                @if(auth()->user()->hasRole('admin', 'bhw'))
+                                    <th></th>
+                                @endif
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($residents as $resident)
+                            <tr class="odd:bg-white even:bg-slate-50 hover:bg-red-100 resident-row" data-resident-id="{{ $resident->id }}">
+                                <td class="columns-auto py-4 px-4">{{ $resident->getFullName() }}</td>
+                                <td class="columns-auto p-1">{{ $resident->getGender() }}</td>
+                                <td class="columns-auto p-1">{{ $resident->getAge() }}</td>
+                                <td class="columns-auto p-1">{{ $resident->sector ? $resident->sector->number : 'N/A' }}</td>
+                                <td class="columns-auto p-1">{{ $resident->getResidencyType() }}</td>
+                                <td class="columns-auto p-1">{{ $resident->getContactNumber() }}</td>
+                                <td class="columns-auto p-1">{{ $resident->getHealthStatus() }}</td>
+                                <td class="columns-auto p-1">{{ $resident->educational_attainment_display }}</td>
+                                <!-- <td class="p-2">{{ $resident->address }}</td> -->
+                                @if(auth()->user()->hasRole('admin', 'bhw'))
+                                    <td class="p-2">
+                                        <a href="{{ route('residents.edit', ['id' => $resident->id]) }}" class="btn btn-primary bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                            Edit
+                                        </a>
+                                    </td>
+                                @endif
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
                 @endauth
             </div>
         </div>
