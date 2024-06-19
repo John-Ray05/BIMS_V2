@@ -54,7 +54,7 @@
                         <p>No Household Assigned yet</p>
                     @endif
                 </x-disabled-input>
-                <x-disabled-input label="Household" container="w-full">
+                <x-disabled-input label="Family Name" container="w-full">
                     @if ($resident->family)
                         <p>{{ $resident->family->surname }}</p>
                     @else
