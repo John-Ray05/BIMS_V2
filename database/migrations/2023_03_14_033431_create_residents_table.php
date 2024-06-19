@@ -44,6 +44,7 @@ return new class extends Migration
             $table->foreignId('family_id')->nullable()->constrained()->cascadeOnDelete();
             $table->foreignId('occupation_id')->nullable()->constrained()->cascadeOnDelete();
             $table->timestamps();
+            $table->timestamp('archived_at')->nullable();
         });
     }
 

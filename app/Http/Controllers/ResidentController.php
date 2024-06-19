@@ -26,34 +26,36 @@ class ResidentController extends Controller
 {
     public function index(Request $request)
     {
-        $residents = Resident::select('residents.*', DB::raw("
-            CASE 
-                WHEN educational_attainment = 'no_schooling' THEN 'No Schooling'
-                WHEN educational_attainment = 'secondary' THEN 'Secondary Education'
-                WHEN educational_attainment = 'high_school' THEN 'High School Diploma/GED'
-                WHEN educational_attainment = 'vocational' THEN 'Vocational Training'
-                WHEN educational_attainment = 'associate' THEN 'Associate\'s Degree'
-                WHEN educational_attainment = 'bachelor' THEN 'Bachelor\'s degree'
-                WHEN educational_attainment = 'master' THEN 'Master\'s Degree'
-                WHEN educational_attainment = 'doctorate' THEN 'Doctorate/PhD'
-                ELSE educational_attainment
-            END AS educational_attainment_display
-        "))
-        ->where(function ($query) use ($request) {
-            if ($request->has('s')) {
-                $s = $request->input('s');
-                $query->where('first_name', 'LIKE', '%' . $s . '%')
-                    ->orWhere('middle_name', 'LIKE', '%' . $s . '%')
-                    ->orWhere('last_name', 'LIKE', '%' . $s . '%');
-            }
-        })
-        ->orderBy('educational_attainment', 'asc')
-        ->get();
+        $residents = Resident::whereNull('archived_at')
+            ->select('residents.*', DB::raw("
+                CASE 
+                    WHEN educational_attainment = 'no_schooling' THEN 'No Schooling'
+                    WHEN educational_attainment = 'secondary' THEN 'Secondary Education'
+                    WHEN educational_attainment = 'high_school' THEN 'High School Diploma/GED'
+                    WHEN educational_attainment = 'vocational' THEN 'Vocational Training'
+                    WHEN educational_attainment = 'associate' THEN 'Associate\'s Degree'
+                    WHEN educational_attainment = 'bachelor' THEN 'Bachelor\'s degree'
+                    WHEN educational_attainment = 'master' THEN 'Master\'s Degree'
+                    WHEN educational_attainment = 'doctorate' THEN 'Doctorate/PhD'
+                    ELSE educational_attainment
+                END AS educational_attainment_display
+            "))
+            ->where(function ($query) use ($request) {
+                if ($request->has('s')) {
+                    $s = $request->input('s');
+                    $query->where('first_name', 'LIKE', '%' . $s . '%')
+                        ->orWhere('middle_name', 'LIKE', '%' . $s . '%')
+                        ->orWhere('last_name', 'LIKE', '%' . $s . '%');
+                }
+            })
+            ->orderBy('educational_attainment', 'asc')
+            ->get();
 
         $sectors = Sector::all();
 
         return view('residents.listing', compact('residents', 'sectors'));
     }
+
 
     public function show($id)
     {
@@ -90,6 +92,12 @@ class ResidentController extends Controller
     $resident_data = $request->except('avatar'); // exclude avatar from resident data
     $previousPhoto = $resident->avatar;
 
+    // Validate the request, including occupation_id
+    $validatedData = $request->validate([
+        'occupation_id' => 'nullable|exists:occupations,id',
+        // Add other validation rules for other fields as needed
+    ]);
+
     if ($request->hasFile('avatar') && $request->file('avatar')->isValid()) {
         $avatar = $request->file('avatar');
         $imageName = time() . '.' . $avatar->getClientOriginalExtension();
@@ -110,6 +118,9 @@ class ResidentController extends Controller
 
     // Update the resident with new data
     $resident->fill($resident_data);
+
+    // Include the occupation_id in the resident data
+    $resident->occupation_id = $request->occupation_id;
 
     if ($resident->save()) {
         session()->flash('success', 'Successfully updated record');
@@ -145,19 +156,65 @@ class ResidentController extends Controller
             session()->flash('error', 'Unable to save record');
         }
 
-    //     $resident = Resident::findOrFail($id);
-    // $resident_data = $request->except('avatar'); // exclude avatar from resident data
-    // $previousPhoto = $resident->avatar;
+        if ($request->hasFile('avatar') && $request->file('avatar')->isValid()) {
+            $avatar = $request->file('avatar');
+            $imageName = time() . '.' . $avatar->getClientOriginalExtension();
+            $avatar->move(public_path('profile'), $imageName);
+            $resident->avatar = $imageName;
 
-    if ($request->hasFile('avatar') && $request->file('avatar')->isValid()) {
-        $avatar = $request->file('avatar');
-        $imageName = time() . '.' . $avatar->getClientOriginalExtension();
-        $avatar->move(public_path('profile'), $imageName);
-        $resident->avatar = $imageName;
+            $resident->save();
+            return redirect()->route('residents.list');
+        }
 
-        $resident->save();
         return redirect()->route('residents.list');
     }
+
+    //Archiving
+    public function archive($id)
+    {
+        $resident = Resident::findOrFail($id);
+        $resident->archived_at = now();
+        $resident->save();
+
+        return redirect()->route('residents.list')->with('success', 'Resident archived successfully.');
+    }
+
+    public function restore($id)
+    {
+        $resident = Resident::findOrFail($id);
+        $resident->archived_at = null;
+        $resident->save();
+
+        return redirect()->route('residents.list')->with('success', 'Resident restored successfully.');
+    }
+
+    public function showArchived()
+    {
+        // Fetch archived residents using the 'archived_at' field
+        $archivedResidents = Resident::whereNotNull('archived_at')->get();
+    
+        return view('residents.archived', compact('archivedResidents'));
+    }
+
+
+    //DELETE
+    public function destroy($id): RedirectResponse
+    {
+        $resident = Resident::findOrFail($id);
+
+        // Delete the avatar file if it exists
+        if ($resident->avatar) {
+            $filePath = public_path('profile/' . $resident->avatar);
+            if (File::exists($filePath)) {
+                File::delete($filePath);
+            }
+        }
+
+        if ($resident->delete()) {
+            session()->flash('success', 'Resident deleted successfully.');
+        } else {
+            session()->flash('error', 'Failed to delete resident.');
+        }
 
         return redirect()->route('residents.list');
     }

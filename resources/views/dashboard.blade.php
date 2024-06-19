@@ -14,7 +14,7 @@
                     <dt class="text-lg leading-7 text-gray-600 mt-2">Residents</dt>
                 </div>
                 <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition-shadow cursor-pointer"
-                    onclick="redirectTo('/voters')">
+                    onclick="redirectTo('/demographics')">
                     <dd class="order-first text-5xl font-bold tracking-tight text-gray-900">{{ $voters }}</dd>
                     <dt class="text-lg leading-7 text-gray-600 mt-2">Voters</dt>
                 </div>
@@ -41,11 +41,10 @@
                     <dt class="text-lg leading-7 text-gray-600 mt-2">Households</dt>
                 </div>
                 <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition-shadow cursor-pointer"
-                    onclick="redirectTo('/staff/list')">
+                    onclick="redirectTo('/staffs/list')">
                     <dd class="order-first text-5xl font-bold tracking-tight text-gray-900">{{ $barangay_staff }}</dd>
                     <dt class="text-lg leading-7 text-gray-600 mt-2">Barangay Staff</dt>
                 </div>
-                
             </dl>
         </div>
     </div>

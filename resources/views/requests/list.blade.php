@@ -5,7 +5,7 @@
             {{ __('Requests') }}
         </h2>
         @if(auth()->user()->hasRole('admin'))
-        <div <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+        <div <div class="text-right">
             <x-primary-button onclick="window.location='{{ route('requests.create') }}'">Create a Request </x-primary-button>
         </div>
         @endif
@@ -15,7 +15,7 @@
 
     {{-- Table & Spacings --}}
     <div>
-        <div class="bg-white rounded-lg shadow-lg w-full max-w-3xl" >
+        <div class="max-w-7xl mx-auto">
             <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg" style="overflow-x: auto;">
                 <div>
                     <h1 class="font-bold p-6">List of Requests</h1>

@@ -11,17 +11,19 @@
                         <label for="name" class="text-sm text-slate-700">Name</label>
                         <select class="form-control w-full p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500" id="name" name="resident_id">
                             @foreach ($residents as $resident)
-                            <option value="{{ $resident->id }}">{{ $resident->getFullName() }}</option>
+                                @if ($resident->familyMembers->isEmpty())
+                                    <option value="{{ $resident->id }}">{{ $resident->getFullName() }}</option>
+                                @endif
                             @endforeach
                         </select>
                         @if ($errors->has('name'))
-                        <div class="invalid-feedback text-red-500">
-                            {{ $errors->first('name') }}
-                        </div>
+                            <div class="invalid-feedback text-red-500">
+                                {{ $errors->first('name') }}
+                            </div>
                         @endif
                     </div>
                 </div>
-
+            
                 <div class="form-group">
                     <div>
                         <label for="position" class="text-sm text-slate-700">Position</label>
@@ -34,13 +36,14 @@
                             <option value="Child">Child</option>
                         </select>
                         @if ($errors->has('position'))
-                        <div class="invalid-feedback text-red-500">
-                            {{ $errors->first('position') }}
-                        </div>
+                            <div class="invalid-feedback text-red-500">
+                                {{ $errors->first('position') }}
+                            </div>
                         @endif
                     </div>
                 </div>
             </div>
+            
 
             <div class="text-right">
                 <x-primary-button type="submit" class="btn btn-primary">Add Family Member</x-primary-button>

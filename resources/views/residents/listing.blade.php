@@ -15,29 +15,38 @@
     <div>
         <div id="tbl-main" style="overflow-x: auto;">
             <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="grid grid-cols-2">
-                    <div>
-                        <h1 class="font-bold p-6">List of Residents</h1>
+                @if(auth()->user()->hasRole('admin'))
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-6">
+                    <div class="flex items-center">
+                        <h1 class="font-bold text-xl md:text-2xl">List of Residents</h1>
                     </div>
-                    <div class="text-right p-4">
-                        <x-primary-button onclick="window.location='{{route('export.residents')}}'">Export Residents</x-primary-button>
+                    <div class="flex flex-col space-y-4 md:space-y-0 md:flex-row md:justify-end md:items-center">
+                        <div class="mx-2 flex justify-center md:justify-end items-center">
+                            <button class="bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded text-center" onclick="window.location='{{ route('residents.archived') }}'">Show Archived Residents</button>
+                        </div>
+                        <div class="mx-2 flex justify-center md:justify-end items-center">
+                            <button class="bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded text-center" onclick="window.location='{{ route('export.residents') }}'">Export Residents</button>
+                        </div>
                     </div>
+                </div>         
+                <div class="pb-6 text-right m-5">
+                    <form action="{{ route('export.sector') }}" method="GET">
+                        @csrf
+                        <select id="sector_number" name="sector_number" class="pr-10 py-1 border rounded-md">
+                            <option value="">All Sectors</option>
+                            @foreach ($sectors as $sector)
+                            <option value="{{ $sector->id }}">{{ $sector->number }}</option>
+                            @endforeach
+                        </select>
+                        <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded mt-4">Export Residents Per Sector</button>
+                    </form>
                 </div>
+                @endif       
+                
                 @auth
                 <div id="tbl-main" style="overflow-x: auto;">
                     <table class="w-full py-3" id="myTable">
-                        <div class="pb-6 text-right m-5">
-                            <form action="{{ route('export.sector') }}" method="GET">
-                                @csrf
-                                <select id="sector_number" name="sector_number" class="pr-10 py-1 border rounded-md">
-                                    <option value="">All Sectors</option>
-                                    @foreach ($sectors as $sector)
-                                    <option value="{{ $sector->id }}">{{ $sector->number }}</option>
-                                    @endforeach
-                                </select>
-                                <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded mt-4">Export Residents Per Sector</button>
-                            </form>
-                        </div>
+                        
                         <thead class="bg-slate-100 m-5">
                             <tr>
                                 <th class="columns-auto py-4 px-4 text-left">Name</th>
@@ -50,7 +59,9 @@
                                 <th class="columns-auto py-1 text-left">Educational Attainment</th>
                                 <!-- <th class="py-2 text-left">Address</th> -->
                                 @if(auth()->user()->hasRole('admin', 'bhw'))
-                                    <th></th>
+                    
+                                    <th style="px-4 bg-blue-100 text-center">Actions</th>
+
                                 @endif
                             </tr>
                         </thead>
@@ -67,11 +78,16 @@
                                 <td class="columns-auto p-1">{{ $resident->educational_attainment_display }}</td>
                                 <!-- <td class="p-2">{{ $resident->address }}</td> -->
                                 @if(auth()->user()->hasRole('admin', 'bhw'))
-                                    <td class="p-2">
-                                        <a href="{{ route('residents.edit', ['id' => $resident->id]) }}" class="btn btn-primary bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full">
-                                            Edit
-                                        </a>
+                                    <td class="columns-auto p-1 flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-2">
+                                        <a href="{{ route('residents.edit', ['id' => $resident->id]) }}" class="bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full text-center">Edit</a>
+                                        
+                                        <form action="{{ route('residents.archive', $resident->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to archive this resident?');" class="inline-block">
+                                            @csrf
+                                            <button type="submit" class="bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full w-full sm:w-auto">Archive</button>
+                                        </form>
                                     </td>
+                                
+                                
                                 @endif
                             </tr>
                             @endforeach
