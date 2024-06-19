@@ -48,15 +48,20 @@
                     @endif
                 </x-disabled-input>
                 <x-disabled-input label="Household" container="w-full">
-                    @if ($resident->household_id)
-                        @php
-                            $household = App\Models\Household::find($resident->household_id);
-                        @endphp
-                        @if ($household)
-                            {{ $household->household_surname }}
-                        @endif
+                    @if ($resident->household)
+                        <p>{{ $resident->household->household_surname }}</p>
+                    @else
+                        <p>No Household Assigned yet</p>
                     @endif
                 </x-disabled-input>
+                <x-disabled-input label="Household" container="w-full">
+                    @if ($resident->family)
+                        <p>{{ $resident->family->surname }}</p>
+                    @else
+                        <p>No Family Assigned yet</p>
+                    @endif
+                </x-disabled-input>
+                
             </div>
         </div>
         {{-- Sector Section --}}

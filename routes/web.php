@@ -64,6 +64,20 @@ Route::middleware('auth', 'twofactor')->group(function () {
 
         //EXPORTS
         Route::get('/residents/export', [ResidentController::class, 'exportResidentsBySector'])->name('export.sector');
+
+        
+        //DELETE
+        Route::delete('/residents/{id}', [ResidentController::class, 'destroy'])->name('residents.destroy');
+        // ARCHIVE
+        Route::post('/residents/{id}/archive', [ResidentController::class, 'archive'])->name('residents.archive');
+        Route::post('/residents/{id}/restore', [ResidentController::class, 'restore'])->name('residents.restore');
+
+        // Show archived residents
+        Route::get('/archived-residents', [ResidentController::class, 'showArchivedResidents'])->name('residents.archived');
+        Route::get('/residents/archived', [ResidentController::class, 'showArchived'])->name('residents.archived');
+
+
+
         
     });
 

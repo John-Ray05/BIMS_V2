@@ -27,4 +27,8 @@ class Household extends Model
     {
         return self::all();
     }
+    public function residents()
+    {
+        return $this->hasMany(Resident::class);
+    }
 }

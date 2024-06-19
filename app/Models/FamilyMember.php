@@ -4,17 +4,15 @@ namespace App\Models;
 
 use App\Models\Family;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class FamilyMember extends Model
 {
-    use HasFactory;
+    protected $fillable = ['name', 'position', 'family_id', 'resident_id'];
 
-    protected $fillable = [
-        'name',
-        'position',
-        'family_id'
-    ];
+    public function resident()
+    {
+        return $this->belongsTo(Resident::class);
+    }
 
     public function family()
     {

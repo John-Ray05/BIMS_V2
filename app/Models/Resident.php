@@ -45,8 +45,11 @@ class Resident extends Model
         'is_indigenous_people',
         'sector_id',
         'residency_type',
+        'archived_at'
         
     ];
+
+    protected $dates = ['deleted_at', 'archived_at'];
 
     public function getId()
     {
@@ -69,6 +72,11 @@ class Resident extends Model
     }
 
     public function familyMember()
+    {
+        return $this->hasMany(FamilyMember::class);
+    }
+    
+    public function familyMembers()
     {
         return $this->hasMany(FamilyMember::class);
     }
