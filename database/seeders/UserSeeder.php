@@ -17,7 +17,7 @@ class UserSeeder extends Seeder
     {
         User::create([
             'name' => 'Admin',
-            'email' => 'johnraysiglos@gmail.com',
+            'email' => 'cathyquiza0.0@gmail.com',
             'email_verified_at' => now(),
             'is_active' => fake()->boolean(),
             'password' => Hash::make('password'), // password
