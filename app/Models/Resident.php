@@ -45,7 +45,10 @@ class Resident extends Model
         'is_indigenous_people',
         'sector_id',
         'residency_type',
-        'archived_at'
+        'archived_at',
+        'household_id',
+        'occupation_id',
+        'family_id',
         
     ];
 

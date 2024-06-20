@@ -33,10 +33,10 @@
         </div>
         <div class="m-5">
             <label for="household_id">Household:</label>
-            <select id="household_id" name="household_id" class="form-select">
+            <select required id="household_id" name="household_id" class="form-select">
                 <option value="">Select Household</option>
                 @foreach ($households as $household)
-                <option value="{{ $household->id }}" {{ old('household_id') == $household->id ? 'selected' : '' }}>{{ $household->household_surname }}</option>
+                <option  value="{{ $household->id }}" {{ old('household_id') == $household->id ? 'selected' : '' }}>{{ $household->household_surname }}</option>
                 @endforeach
             </select>
             @if ($errors->has('household_id'))

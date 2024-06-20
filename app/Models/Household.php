@@ -17,6 +17,8 @@ class Household extends Model
         'household_address',
     ];
 
+    protected $hidden = [];
+
     public function families()
     {
         return $this->hasMany(Family::class);

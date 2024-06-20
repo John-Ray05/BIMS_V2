@@ -36,14 +36,14 @@
                 <div style="padding: 5px;">
                     <hr />
                 </div>
-                @if(auth()->user()->hasRole('admin', 'viewer'))
+                @if(auth()->user()->hasRole('admin'))
                     <div>
                         <x-nav-link class="w-64 flex items-center" :href="route('requests.list')" :active="request()->routeIs('requests') || strpos(url()->current(), 'requests') !== false">
                             <i class="fas fa-envelope-open-text mr-2"></i>{{ __('Requests') }}
                         </x-nav-link>
 
                                 {{-- Certificates --}}
-                        </div>
+                        <div>
                             @if(auth()->user()->hasRole('admin'))
                                 <div>
                                     <x-nav-link class="w-64 flex items-center" :href="route('certificates.list')" :active="request()->routeIs('certificates') || strpos(url()->current(), 'certificates') !== false">
@@ -61,34 +61,37 @@
                                     </x-nav-link>
                                 </div>
                             @endif
-                        <div>
+                        </div>
                         <x-nav-link class="w-64 flex items-center" :href="route('complaints.list')" :active="request()->routeIs('complaints') || strpos(url()->current(), 'complaints') !== false">
                             <i class="fas fa-exclamation-triangle mr-2"></i>{{ __('Complaints') }}
                         </x-nav-link>
                         </div>
-
+                @endif
+                        @if(auth()->user()->hasRole('admin', 'viewer'))    
+                        <div>
+                            <x-nav-link class="w-64 flex items-center" :href="route('projects.list')" :active="request()->routeIs('projects') || strpos(url()->current(), 'projects') !== false">
+                                <i class="fas fa-project-diagram mr-2"></i>{{ __('Projects') }}
+                            </x-nav-link>
+                        </div>
+                         @endif
+                    <div style="padding: 5px;">
+                        <hr />
+                    </div>
+                @if(auth()->user()->hasRole('admin')) 
                     <div>
-                        <x-nav-link class="w-64 flex items-center" :href="route('projects.list')" :active="request()->routeIs('projects') || strpos(url()->current(), 'projects') !== false">
-                            <i class="fas fa-project-diagram mr-2"></i>{{ __('Projects') }}
+                        <x-nav-link class="w-64 flex items-center" :href="route('residents.list')" :active="request()->routeIs('residents') || strpos(url()->current(), 'residents') !== false">
+                            <i class="fas fa-users mr-2"></i>{{ __('Resident\'s Profile') }}
+                        </x-nav-link>
+                    </div>
+                    <div>
+                        <x-nav-link class="w-64 flex items-center" :href="route('households.list')" :active="request()->routeIs('households') || strpos(url()->current(), 'households') !== false">
+                            <i class="fas fa-home mr-2"></i>{{ __('Households') }}
                         </x-nav-link>
                     </div>
                     <div style="padding: 5px;">
                         <hr />
                     </div>
                 @endif
-                <div>
-                    <x-nav-link class="w-64 flex items-center" :href="route('residents.list')" :active="request()->routeIs('residents') || strpos(url()->current(), 'residents') !== false">
-                        <i class="fas fa-users mr-2"></i>{{ __('Resident\'s Profile') }}
-                    </x-nav-link>
-                </div>
-                <div>
-                    <x-nav-link class="w-64 flex items-center" :href="route('households.list')" :active="request()->routeIs('households') || strpos(url()->current(), 'households') !== false">
-                        <i class="fas fa-home mr-2"></i>{{ __('Households') }}
-                    </x-nav-link>
-                </div>
-                <div style="padding: 5px;">
-                    <hr />
-                </div>
                 @if(auth()->user()->hasRole('admin'))
                     <div>
                         <x-nav-link class="w-64 flex items-center" :href="route('users.list')" :active="request()->routeIs('users') || strpos(url()->current(), 'users') !== false">
@@ -101,7 +104,7 @@
                         <i class="fas fa-user-tie mr-2"></i>{{ __('Barangay Staff') }}
                     </x-nav-link>
                 </div>
-                @if(auth()->user()->hasRole('admin', 'viewer'))
+                @if(auth()->user()->hasRole('admin'))
                 <div>
                     <x-nav-link class="w-64 flex items-center" :href="route('occupations.list')" :active="request()->routeIs('occupations') || strpos(url()->current(), 'occupations') !== false">
                         <i class="fas fa-briefcase mr-2"></i>{{ __('Occupations') }}

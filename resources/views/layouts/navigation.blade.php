@@ -1,7 +1,7 @@
 <nav x-data="{ open: false }" class="bg-white border-b border-gray-100 fixed top-0 w-full z-50">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl">
-        <div class="flex justify-between h-20">
+        <div class="flex justify-between h-20 space-x-96">
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
@@ -13,6 +13,7 @@
             </div>
 
             <!-- Settings Dropdown -->
+            <div class="flex-end hidden sm-custom:flex sm-custom:items-center">
             <div class="hidden sm-custom:flex sm-custom:items-center">
                 <div class="shrink-0 items-center">
                     Today is {{ date('l - F j, Y') }}

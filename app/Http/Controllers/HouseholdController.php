@@ -94,29 +94,34 @@ class HouseholdController extends Controller
     return view('households.create-family-member', compact('residents', 'family'));
 }
 
-        public function storeFamilyMember(Request $request, Family $family)
-    {
-        $request->validate([
-            'resident_id' => 'required|exists:residents,id',
-            'position' => 'required|string',
-        ]);
+public function storeFamilyMember(Request $request, Family $family)
+{
+    $request->validate([
+        'resident_id' => 'required|exists:residents,id',
+        'position' => 'required|string',
+    ]);
 
-        $resident = Resident::findOrFail($request->input('resident_id'));
+    $resident = Resident::findOrFail($request->input('resident_id'));
 
-        // Update resident's family_id
-        $resident->family_id = $family->id;
-        $resident->save();
+    // Update resident's family_id
+    $resident->family_id = $family->id;
 
-        FamilyMember::create([
-            'name' => $resident->getFullName(),
-            'position' => $request->input('position'),
-            'family_id' => $family->id,
-            'resident_id' => $resident->id,
-        ]);
+    // Update resident's household_id
+    $resident->household_id = $family->household_id;
+    
+    $resident->save();
 
-        return redirect()->route('households.view-family-with-members', ['family' => $family->id])
-            ->with('success', 'Family member added successfully.');
-    }
+    FamilyMember::create([
+        'name' => $resident->getFullName(),
+        'position' => $request->input('position'),
+        'family_id' => $family->id,
+        'resident_id' => $resident->id,
+    ]);
+
+    return redirect()->route('households.view-family-with-members', ['family' => $family->id])
+        ->with('success', 'Family member added successfully.');
+}
+
 
 
     public function viewFamilyWithMembers(Family $family)

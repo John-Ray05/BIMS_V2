@@ -38,43 +38,43 @@ class ClearanceBuilder
             $this->pdf->SetTextColor(0, 0, 0);
 
 			$left = 127;
-			$top = 126;
+			$top = 128;
 			$top_name = $clearance->requestor_name;
 			$this->pdf->Text($left, $top, $top_name);
 
 			$left = 127;
-			$top = 132;
+			$top = 134;
 			$birthdate = $resident->getBirthdate();
 			$this->pdf->Text($left, $top, $birthdate);
 
 			$left = 127;
-			$top = 137;
+			$top = 139;
 			$birthdate = Carbon::parse($resident->birthdate);
 			$age = $birthdate->age;
 			$this->pdf->Text($left, $top, $age);
 
 			$left = 127;
-			$top = 142;
+			$top = 144;
 			$status = ucfirst(strtolower($resident->civil_status));
 			$this->pdf->Text($left, $top, $status);
 
 			$left = 127;
-			$top = 148;
+			$top = 150;
 			$gender = $resident->sex;
 			$this->pdf->Text($left, $top, $gender);
 
 			$left = 127;
-			$top = 153;
+			$top = 155;
 			$purpose = ucfirst(strtolower($clearance->purpose));
 			$this->pdf->Text($left, $top, $purpose);
 
 			$left = 145;
-			$top = 214;
+			$top = 216;
 			$day = now()->format('jS');
 			$this->pdf->Text($left, $top, $day);
 
 			$left = 175;
-			$top = 214;
+			$top = 216;
 			$day = now()->format('F Y');
 			$this->pdf->Text($left, $top, $day);
 

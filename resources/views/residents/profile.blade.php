@@ -49,12 +49,16 @@
                 </x-disabled-input>
                 <x-disabled-input label="Household" container="w-full">
                     @if ($resident->household)
-                        <p>{{ $resident->household->household_surname }}</p>
+                        <p>{{ $resident->household->household_surname ?? 'No Surname Found' }}</p>
                     @else
                         <p>No Household Assigned yet</p>
                     @endif
                 </x-disabled-input>
+<<<<<<< Updated upstream
                 <x-disabled-input label="Family Name" container="w-full">
+=======
+                <x-disabled-input label="Family" container="w-full">
+>>>>>>> Stashed changes
                     @if ($resident->family)
                         <p>{{ $resident->family->surname }}</p>
                     @else

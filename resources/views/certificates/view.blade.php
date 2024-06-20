@@ -33,11 +33,11 @@
                         value="{{ old('last_name', $resident->last_name) }}" required></x-input>
                 </div>
 
-                 {{-- <div class="my-3">
+                 <div class="my-3">
                      <label for="type_of_certificate">Type of Certificate:</label>
                      <x-input type="text" id="type_of_certificate" name="type_of_certificate"
                          value="{{ old('type_of_certificate', $certificate->getCertificateType()) }}" required disabled></x-input>
-                 </div> --}}
+                 </div>
 
                  <div class="my-3">
                      <label for="date_requested">Date Requested:</label>

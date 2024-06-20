@@ -31,7 +31,7 @@
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
             <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition-shadow cursor-pointer"
-                    onclick="redirectTo('/families/list')">
+                    onclick="redirectTo('/households/list')">
                     <dd class="order-first text-5xl font-bold tracking-tight text-gray-900">{{ $families }}</dd>
                     <dt class="text-lg leading-7 text-gray-600 mt-2">Families</dt>
                 </div>

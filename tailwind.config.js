@@ -18,6 +18,11 @@ module.exports = {
             },
             screens: { 'sm-custom': '900px', 'sm-custom1': '500px', 'custom': '500px', 'custom-sm': '200px', 'custom-sm1': '500px',
             },
+            spacing: {
+        '72': '18rem',
+        '84': '21rem',
+        '96': '24rem',
+      },
             letterSpacing: {
             'custom': '5px', // Custom letter-spacing
             }

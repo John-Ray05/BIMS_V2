@@ -36,23 +36,23 @@ class CertificateBuilder
             $this->pdf->SetFont('Helvetica', '', 10);
             $this->pdf->SetTextColor(0, 0, 0);
 
-            $left = 147;
-                $top = 100;
+                $left = 100;
+                $top = 89;
                 $name = $certificate->requestor_name;
                 $this->pdf->Text($left, $top, $name);
 
-                $left = 95;
-                $top = 165;
+                $left = 105;
+                $top = 138;
                 $purpose = ucfirst(strtolower($certificate->purpose));
                 $this->pdf->Text($left, $top, $purpose);
 
-                $left = 133;
-                $top = 180;
+                $left = 160;
+                $top = 155;
                 $day = now()->format('jS');
                 $this->pdf->Text($left, $top, $day);
 
-                $left = 170;
-                $top = 180;
+                $left = 100;
+                $top = 161;
                 $day = now()->format('F Y');
                 $this->pdf->Text($left, $top, $day);
 

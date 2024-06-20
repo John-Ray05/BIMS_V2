@@ -1197,7 +1197,7 @@
 
     {{-- CTA --}}
     <div class="h-fit text-center flex justify-center" id="officials">
-        <div class="w-full max-w-[100%] overflow-x-auto flex flex-col">
+        <div class="overflow-x-auto flex flex-col">
             <div class="font-bold text-2xl my-10">BARANGAY OFFICIALS</div>
             <div class="space-y-7">
                 <div class="grid justify-items-center">
@@ -1208,7 +1208,7 @@
                     </div>
                 </div>
                 
-                <div class="grid grid-cols-3 md:grid-cols-3 gap-12 md:gap-24">
+                <div class="grid grid-cols-3 md:grid-cols-3 md:gap-12">
                     <div class="flex flex-col items-center">
                         <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-red-900 border-4" style="box-shadow: 0px 4px 7px 3px #000000;">
                             <img src="{{ asset('assets/brgy-officials/Relly.png') }}" alt="kagawad sector 1" class="object-cover w-full h-full">
@@ -1233,7 +1233,7 @@
                 </div>
                 
                                 
-                <div class="grid grid-cols-4 md:grid-cols-4" style="gap: 130px;">
+                <div class="grid grid-cols-4 md:grid-cols-4">
                     <div class="flex flex-col items-center">
                         <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-red-900 border-4" style="box-shadow: 0px 4px 7px 3px #000000;">
                             <img src="{{ asset('assets/brgy-officials/Wilfredo.png') }}" alt="kagawad sector 4" class="object-cover w-full h-full">
@@ -1270,12 +1270,10 @@
         </div>
     </div>
 
-    <div class="h-fit w-fit text-center flex justify-center" id="org-chart">
+    <div class="h-fit p-10 text-center flex justify-center" id="org-chart">
         <div class="w-3/5 flex flex-col">
             <div class="font-bold text-2xl my-10">BARANGAY ORGANIZATIONAL CHART</div>
-            <div class="h-fit text-center flex scroll-container">
-                <div id="chart_div" class="w-fixed"></div>
-            </div>
+            <div id="chart_div"></div>
         </div>
     </div>
 
