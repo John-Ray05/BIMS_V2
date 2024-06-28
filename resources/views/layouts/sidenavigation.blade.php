@@ -77,7 +77,7 @@
                     <div style="padding: 5px;">
                         <hr />
                     </div>
-                @if(auth()->user()->hasRole('admin')) 
+                @if(auth()->user()->hasRole('admin', 'bhw')) 
                     <div>
                         <x-nav-link class="w-64 flex items-center" :href="route('residents.list')" :active="request()->routeIs('residents') || strpos(url()->current(), 'residents') !== false">
                             <i class="fas fa-users mr-2"></i>{{ __('Resident\'s Profile') }}
