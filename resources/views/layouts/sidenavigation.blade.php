@@ -73,10 +73,11 @@
                                 <i class="fas fa-project-diagram mr-2"></i>{{ __('Projects') }}
                             </x-nav-link>
                         </div>
-                         @endif
-                    <div style="padding: 5px;">
+            <div style="padding: 5px;">
                         <hr />
                     </div>
+                         @endif
+                    
                 @if(auth()->user()->hasRole('admin', 'bhw')) 
                     <div>
                         <x-nav-link class="w-64 flex items-center" :href="route('residents.list')" :active="request()->routeIs('residents') || strpos(url()->current(), 'residents') !== false">
