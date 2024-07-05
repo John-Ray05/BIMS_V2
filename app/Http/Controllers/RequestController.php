@@ -6,6 +6,7 @@ use Exception;
 use App\Models\Clearance;
 use App\Models\Certificate;
 use App\Models\Permit;
+use App\Models\Cedula;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\Request as DocumentRequest;
@@ -51,6 +52,11 @@ class RequestController extends Controller
             $documentRequest_data['is_approved'] = 0;
         }
 
+        // Update the document type if it is provided
+        if (isset($documentRequest_data['document_type'])) {
+            $documentRequest->document_type = $documentRequest_data['document_type'];
+        }
+
         // Update the document request
         $documentRequest->fill($documentRequest_data);
 
@@ -58,36 +64,59 @@ class RequestController extends Controller
         if ($documentRequest->isDirty()) {
             $documentRequest->save();
 
-            if ($documentRequest->isTypeClearance()) {
-                $clearance = Clearance::where('request_id', $id)->first();
-                if ($clearance) {
-                    $clearance->purpose = $documentRequest_data['purpose'] ?? $clearance->purpose;
-                    $clearance->requestor_name = $documentRequest_data['requested_by'] ?? $clearance->requestor_name;
-                    $clearance->is_approved = $documentRequest_data['is_approved'];
-                    $clearance->approved_at = $documentRequest_data['date_approved'];
-                    $clearance->approved_by = $documentRequest_data['approved_by'];
-                    $clearance->save();
-                }
-            } elseif ($documentRequest->isTypeCertificate()) {
-                $certificate = Certificate::where('request_id', $id)->first();
-                if ($certificate) {
-                    $certificate->purpose = $documentRequest_data['purpose'] ?? $certificate->purpose;
-                    $certificate->requestor_name = $documentRequest_data['requested_by'] ?? $certificate->requestor_name;
-                    $certificate->is_approved = $documentRequest_data['is_approved'];
-                    $certificate->approved_at = $documentRequest_data['date_approved'];
-                    $certificate->approved_by = $documentRequest_data['approved_by'];
-                    $certificate->save();
-                }
-            } elseif ($documentRequest->isTypePermit()) {
-                $permit = Permit::where('request_id', $id)->first();
-                if ($permit) {
-                    $permit->purpose = $documentRequest_data['purpose'] ?? $permit->purpose;
-                    $permit->requestor_name = $documentRequest_data['requested_by'] ?? $permit->requestor_name;
-                    $permit->is_approved = $documentRequest_data['is_approved'];
-                    $permit->approved_at = $documentRequest_data['date_approved'];
-                    $permit->approved_by = $documentRequest_data['approved_by'];
-                    $permit->save();
-                }
+            // Update or create the specific document type record
+            switch ($documentRequest->document_type) {
+                case 'clearance':
+                    $clearance = Clearance::updateOrCreate(
+                        ['request_id' => $id],
+                        [
+                            'purpose' => $documentRequest_data['purpose'] ?? $clearance->purpose,
+                            'requestor_name' => $documentRequest_data['requested_by'] ?? $clearance->requestor_name,
+                            'is_approved' => $documentRequest_data['is_approved'],
+                            'approved_at' => $documentRequest_data['date_approved'],
+                            'approved_by' => $documentRequest_data['approved_by']
+                        ]
+                    );
+                    break;
+
+                case 'certificate':
+                    $certificate = Certificate::updateOrCreate(
+                        ['request_id' => $id],
+                        [
+                            'purpose' => $documentRequest_data['purpose'] ?? $certificate->purpose,
+                            'requestor_name' => $documentRequest_data['requested_by'] ?? $certificate->requestor_name,
+                            'is_approved' => $documentRequest_data['is_approved'],
+                            'approved_at' => $documentRequest_data['date_approved'],
+                            'approved_by' => $documentRequest_data['approved_by']
+                        ]
+                    );
+                    break;
+
+                case 'permit':
+                    $permit = Permit::updateOrCreate(
+                        ['request_id' => $id],
+                        [
+                            'purpose' => $documentRequest_data['purpose'] ?? $permit->purpose,
+                            'requestor_name' => $documentRequest_data['requested_by'] ?? $permit->requestor_name,
+                            'is_approved' => $documentRequest_data['is_approved'],
+                            'approved_at' => $documentRequest_data['date_approved'],
+                            'approved_by' => $documentRequest_data['approved_by']
+                        ]
+                    );
+                    break;
+
+                case 'cedula':
+                    $cedula = Cedula::updateOrCreate(
+                        ['request_id' => $id],
+                        [
+                            'purpose' => $documentRequest_data['purpose'] ?? $cedula->purpose,
+                            'requestor_name' => $documentRequest_data['requested_by'] ?? $cedula->requestor_name,
+                            'is_approved' => $documentRequest_data['is_approved'],
+                            'approved_at' => $documentRequest_data['date_approved'],
+                            'approved_by' => $documentRequest_data['approved_by']
+                        ]
+                    );
+                    break;
             }
 
             session()->flash('success', 'Successfully updated request');
@@ -97,6 +126,8 @@ class RequestController extends Controller
             return redirect()->route('requests.edit', $id);
         }
     }
+
+
 
 
 
@@ -180,6 +211,22 @@ class RequestController extends Controller
                 ]);
 
                 $permit->save();
+            } elseif ($request->document_type == "cedula") {
+                $cedula = Cedula::create([
+                    'request_id' => $documentRequestId,
+                    'cedula_type' => Cedula::TYPE_BARANGAY,
+                    'purpose' => $request->input('purpose'),
+                    'requestor_name' => $request->input('requested_by'),
+                    'requested_at' => $documentRequestData->date_requested,
+                    'is_approved' => $documentRequestData->is_approved,
+                    'approved_at' => $documentRequestData->approved_at,
+                    'approved_by' => $documentRequestData->approved_by,
+                    'years_of_residency' => $documentRequestData->years_of_residency,
+                    'requested_by' => $documentRequestId,
+                    'resident_id' => $request->input('requested_by_id'),
+                ]);
+
+                $cedula->save();
             }
 
             return redirect()->route('requests.list')->with('success', 'Successfully added a new request');

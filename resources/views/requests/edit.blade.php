@@ -13,6 +13,8 @@
             <x-primary-button type="button" onclick="location.href='{{ route('permit.view', ['id' => $document_id]) }}'">View Request</x-primary-button>
             @elseif ($request->document_type == 'certificate')
             <x-primary-button type="button" onclick="location.href='{{ route('certificates.view', ['id' => $document_id]) }}'">View Request</x-primary-button>
+            @elseif ($request->document_type == 'cedula')
+            <x-primary-button type="button" onclick="location.href='{{ route('cedula.view', ['id' => $document_id]) }}'">View Request</x-primary-button>
             @endif
             
         </div>
@@ -77,23 +79,14 @@
                 <div class="form-group">
                     <label for="document_type" class="text-sm text-slate-700">Document Type:</label>
                     <select name="document_type" id="document_type"
-                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full"
-                        disabled>
-                        @if ($request->document_type == 'clearance')
-                            <option value="clearance" selected>Clearance</option>
-                            <option value="permit">Permit</option>
-                            <option value="certificate">Certificate</option>
-                        @elseif ($request->document_type == 'permit')
-                            <option value="clearance">Clearance</option>
-                            <option value="permit" selected>Permit</option>
-                            <option value="certificate">Certificate</option>
-                        @elseif ($request->document_type == 'certificate')
-                            <option value="clearance">Clearance</option>
-                            <option value="permit">Permit</option>
-                            <option value="certificate" selected>Certificate</option>
-                        @endif
+                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                        <option value="clearance" {{ $request->document_type == 'clearance' ? 'selected' : '' }}>Clearance</option>
+                        <option value="permit" {{ $request->document_type == 'permit' ? 'selected' : '' }}>Permit</option>
+                        <option value="certificate" {{ $request->document_type == 'certificate' ? 'selected' : '' }}>Certificate</option>
+                        <option value="cedula" {{ $request->document_type == 'cedula' ? 'selected' : '' }}>Cedula</option>
                     </select>
                 </div>
+                
                 <div class="form-group">
                     <label for="date_requested" class="text-sm text-slate-700">Date Requested:</label>
                     <x-input type="date" class="form-control opacity-70" id="date_requested" name="date_requested"
@@ -169,14 +162,22 @@
                             <option value="clearance" selected>Clearance</option>
                             <option value="permit">Permit</option>
                             <option value="certificate">Certificate</option>
+                            <option value="cedula">Cedula</option>
                         @elseif ($request->document_type == 'permit')
                             <option value="clearance">Clearance</option>
                             <option value="permit" selected>Permit</option>
                             <option value="certificate">Certificate</option>
+                            <option value="cedula">Cedula</option>
                         @elseif ($request->document_type == 'certificate')
                             <option value="clearance">Clearance</option>
                             <option value="permit">Permit</option>
                             <option value="certificate" selected>Certificate</option>
+                            <option value="cedula">Cedula</option>
+                        @elseif ($request->document_type == 'cedula')
+                            <option value="clearance">Clearance</option>
+                            <option value="permit">Permit</option>
+                            <option value="certificate">Certificate</option>
+                            <option value="cedula" selected>Cedula</option>
                         @endif
                     </select>
                 </div>

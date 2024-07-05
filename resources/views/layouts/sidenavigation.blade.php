@@ -46,6 +46,11 @@
                         <div>
                             @if(auth()->user()->hasRole('admin'))
                                 <div>
+                                    <x-nav-link class="w-64 flex items-center" :href="route('cedula.list')" :active="request()->routeIs('cedula') || strpos(url()->current(), 'cedula') !== false">
+                                        <i class="fas fa-certificate mr-2"></i>{{ __('Cedula') }}
+                                    </x-nav-link>
+                                </div>
+                                <div>
                                     <x-nav-link class="w-64 flex items-center" :href="route('certificates.list')" :active="request()->routeIs('certificates') || strpos(url()->current(), 'certificates') !== false">
                                         <i class="fas fa-certificate mr-2"></i>{{ __('Certificates') }}
                                     </x-nav-link>
@@ -109,6 +114,11 @@
                 <div>
                     <x-nav-link class="w-64 flex items-center" :href="route('occupations.list')" :active="request()->routeIs('occupations') || strpos(url()->current(), 'occupations') !== false">
                         <i class="fas fa-briefcase mr-2"></i>{{ __('Occupations') }}
+                    </x-nav-link>
+                </div>
+                <div>
+                    <x-nav-link class="w-64 flex items-center" :href="route('logs.list')" :active="request()->routeIs('logs') || strpos(url()->current(), 'logs') !== false">
+                        <i class="fas fa-briefcase mr-2"></i>{{ __('Logs') }}
                     </x-nav-link>
                 </div>
                 @endif

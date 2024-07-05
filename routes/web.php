@@ -7,6 +7,7 @@ use App\Http\Controllers\RequestController;
 use App\Http\Controllers\ResidentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HouseholdController;
+use App\Http\Controllers\CedulaController;
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\BarangayStaffController;
 use App\Http\Controllers\ComplaintController;
@@ -20,6 +21,7 @@ use App\Http\Controllers\ProjectsController;
 use App\Http\Controllers\MapsController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\LogsController;
 
 
 /*
@@ -105,16 +107,7 @@ Route::middleware('auth', 'twofactor')->group(function () {
         Route::get('/export', [ResidentController::class, 'exportResidents'])->name('export.residents');
     });
 
-    // CERTIFICATES
-
-    Route::middleware(['role:admin'])->group(function () {
-        Route::prefix('certificates')->group(function () {
-            Route::get('list', [CertificateController::class, 'list'])->name('certificates.list');
-            Route::get('view/{id}', [CertificateController::class, 'viewCertificate'])->name('certificates.view');
-            Route::put('update{id}', [CertificateController::class, 'update'])->name('certificates.update');
-        });
-    });
-
+    
     // BARANGAY STAFF
     Route::prefix('staffs')->group(function () {
         Route::get('list', [BarangayStaffController::class, 'index'])->name('staffs.list');
@@ -209,6 +202,14 @@ Route::middleware('auth', 'twofactor')->group(function () {
         Route::post('{occupation}/store-resident', [OccupationController::class, 'storeResident'])->name('occupations.store-resident');
     });
 
+
+    //LOGS
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/list', [LogsController::class, 'logsList'])->name('logs.list');
+    });
+
+
+
     
     Route::middleware('role:admin')->group(function () {
         // Clearances
@@ -224,6 +225,21 @@ Route::middleware('auth', 'twofactor')->group(function () {
             Route::get('view/{id}', [PermitController::class, 'view'])->name('permit.view');
             Route::put('update/{id}', [PermitController::class, 'update'])->name('permit.update');
         });
+
+        // CERTIFICATES
+        Route::prefix('certificates')->group(function () {
+            Route::get('list', [CertificateController::class, 'list'])->name('certificates.list');
+            Route::get('view/{id}', [CertificateController::class, 'viewCertificate'])->name('certificates.view');
+            Route::put('update{id}', [CertificateController::class, 'update'])->name('certificates.update');
+        });
+
+        //CEDULA
+        Route::prefix('cedula')->group(function () {
+            Route::get('list', [CedulaController::class, 'list'])->name('cedula.list');
+            Route::get('view/{id}', [CedulaController::class, 'viewCedula'])->name('cedula.view');
+            Route::put('update{id}', [CedulaController::class, 'update'])->name('cedula.update');
+        });
+
     });
 
     // Projects

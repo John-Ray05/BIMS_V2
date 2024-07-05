@@ -20,7 +20,7 @@ return new class extends Migration
             $table->boolean('is_approved');
             $table->date('date_approved');
             $table->string('approved_by');
-            $table->enum('document_type', ['certificate', 'clearance', 'permit']);
+            $table->enum('document_type', ['certificate', 'clearance', 'permit', 'cedula']);
 
             //foreignKeys
             $table->foreignId('document_id')->nullable()->constrained()->cascadeOnDelete();

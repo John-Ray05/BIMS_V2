@@ -46,6 +46,7 @@
                     <option value="clearance">Clearance</option>
                     <option value="permit">Permit</option>
                     <option value="certificate">Certificate</option>
+                    <option value="cedula">Cedula</option>
                 </select>
             </div>
 

@@ -10,40 +10,16 @@
             max-width: 100% !important;
         }
     </style>
-    {{-- <div class="flex items-center">
-        <div class="w-1/2">
-            <h1 class="text-xl">Geographics Maps</h1>
-        </div>
-        <div class="w-1/2 text-right">
-            <button class="bg-blue-500 text-white px-4 py-2 rounded" onclick="openModal('myModal')">Search
-                Location</button>
-        </div>
-    </div> --}}
-
-
     <x-slot name="header">    
-            <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
+        <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
             {{ __('Geomapping') }}
-            </h2>
-            @if(auth()->user()->hasRole('admin'))
-            <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
-                <x-primary-button onclick="openModal('myModal')">Locate</x-primary-button>
-            </div>
-            @endif 
-    </x-slot>
-
-    {{-- <x-slot name="header">
-        <div class="flex flex-col sm:flex-row items-center justify-between">
-            <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12 sm:pb-0">
-                {{ __('Geomapping') }}
-            </h2>
-            @if(auth()->user()->hasRole('admin'))
-            <div class="ml-64 my-12 sm:mt-0">
-                <x-primary-button onclick="openModal('myModal')">Locate</x-primary-button>
-            </div>
-            @endif
+        </h2>
+        @if(auth()->user()->hasRole('admin'))
+        <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+            <x-primary-button onclick="openModal('myModal')">Locate</x-primary-button>
         </div>
-    </x-slot> --}}
+        @endif 
+    </x-slot>
 
     <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg">
         <div class="p-2 bg-white border-b border-gray-200">
@@ -67,7 +43,7 @@
                             <th class="columns-auto py-1 text-left">Age</th>
                             <th class="columns-auto py-1 text-left">Sector</th>
                             <th class="columns-auto py-1 text-left">Residency Type</th>
-		                    <th class="columns-auto py-1 text-left">Contact #</th>
+                            <th class="columns-auto py-1 text-left">Contact #</th>
                             <th class="columns-auto py-1 text-left">Health Condition</th>
                             <th class="columns-auto py-1 text-left">Educational Attainment</th>
                             <th class="columns-auto py-1 text-left">Occupation</th>
@@ -87,12 +63,9 @@
                                 <td class="columns-auto p-1">{{ $resident->getContactNumber() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getHealthStatus() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->educational_attainment_display }}</td>
-                                {{-- <td class="columns-auto p-1">{{ $resident->occupations ? $resident->occupation : ''}}</td> --}}
-
                                 <td class="columns-auto p-1">{{ $resident->occupation ? $resident->occupation->name : 'N/A' }}</td>
                                 <td class="p-2">{{ $resident->address }}</td>
                                 <td class="p-2">
-                                    {{-- <a href="{{ route('searchmap',['location' => str_replace("#", "", $resident->address), 'isMultipleLocation'search=> false]) }}">View Map</a> --}}
                                     <a href="#" onclick="loadLocations(false, '{{str_replace('#', '', $resident->address)}}')">View Map</a>
                                 </td>
                             </tr>
@@ -136,6 +109,36 @@
             marker.addListener('click', () => {
                 infoWindow.open(map, marker);
             });
+
+            // Define the coordinates for the polygon
+            const bodegaCoords = [
+                { lat: 14.929851, lng: 120.473737 },
+                { lat: 14.925739, lng: 120.481605 },
+                { lat: 14.924888, lng: 120.481070 },
+                { lat: 14.924253, lng: 120.481085 },
+                { lat: 14.921804, lng: 120.484241 },
+                { lat: 14.919063, lng: 120.486037 },
+                { lat: 14.916016, lng: 120.485098 },
+                { lat: 14.914082, lng: 120.483974 },
+                { lat: 14.914964, lng: 120.477034 },
+                { lat: 14.915433, lng: 120.475020 },
+                { lat: 14.920003, lng: 120.475220 },
+                { lat: 14.923194, lng: 120.472824 },
+
+
+            ];
+
+            // Create the polygon
+            const bodegaPolygon = new google.maps.Polygon({
+                paths: bodegaCoords,
+                strokeColor: '#FF0000',
+                strokeOpacity: 0.8,
+                strokeWeight: 2,
+                fillColor: '',
+                fillOpacity: 0.05
+            });
+
+            bodegaPolygon.setMap(map);
         }
 
         function openModal(id) {
@@ -145,6 +148,7 @@
         function closeModal(id) {
             document.getElementById(id).classList.add('hidden');
         }
+
         let table = $('#myTable').DataTable({
             "lengthMenu": [10, 25, 50, 75, 100],
             "pageLength": 25,
@@ -159,21 +163,21 @@
             if(isMultipleLocation && !address){
                 let tableData = table.rows( {page:'current'} ).data();
                 let filteredTableData = tableData.map(array => array[9]).filter(item => item !== undefined);
-locationObject = Object.fromEntries(
+                locationObject = Object.fromEntries(
                     Object.entries(filteredTableData).filter(([key, value]) => Number.isInteger(Number(key)))
                 );
-console.log(tableData);
+                console.log(tableData);
             }
             else{
                 locationObject = {0 : address};
             }
 
             const jsonString = JSON.stringify(locationObject);
-console.log(jsonString);
+            console.log(jsonString);
             const encodedString = encodeURIComponent(jsonString);
-console.log(encodedString)
+            console.log(encodedString)
             const url = `{{ route('loadMap') }}?p=${encodedString}`;
-console.log($.fn.dataTable.version)
+            console.log($.fn.dataTable.version)
             window.location.href = url;
         }
     </script>
