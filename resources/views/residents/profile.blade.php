@@ -54,11 +54,7 @@
                         <p>No Household Assigned yet</p>
                     @endif
                 </x-disabled-input>
-<<<<<<< Updated upstream
                 <x-disabled-input label="Family Name" container="w-full">
-=======
-                <x-disabled-input label="Family" container="w-full">
->>>>>>> Stashed changes
                     @if ($resident->family)
                         <p>{{ $resident->family->surname }}</p>
                     @else

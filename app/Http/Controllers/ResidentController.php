@@ -78,6 +78,8 @@ class ResidentController extends Controller
 
         $occupations = Occupation::all();
 
+        
+
         return view('residents.edit', [
             'resident' => $resident,
             'medical' => $medical,
@@ -91,11 +93,13 @@ class ResidentController extends Controller
     $resident = Resident::findOrFail($id);
     $resident_data = $request->except('avatar'); // exclude avatar from resident data
     $previousPhoto = $resident->avatar;
+    $resident->sector_id = $request->sector_id;
 
     // Validate the request, including occupation_id
     $validatedData = $request->validate([
         'occupation_id' => 'nullable|exists:occupations,id',
         // Add other validation rules for other fields as needed
+        'sector_id' => 'required|integer',
     ]);
 
     if ($request->hasFile('avatar') && $request->file('avatar')->isValid()) {

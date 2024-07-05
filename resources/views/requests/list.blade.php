@@ -103,6 +103,10 @@
                                 <span class="py-1 px-2 rounded-xl bg-red-100 text-red-900">
                                     Certificate
                                 </span>
+                                @elseif ($request->document_type == 'cedula')
+                                <span class="py-1 px-2 rounded-xl bg-red-100 text-green-900">
+                                    Cedula
+                                </span>
                                 @endif
                             </td>
                             <td class="py-2">

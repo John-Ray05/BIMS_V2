@@ -6,6 +6,7 @@ use App\Reports\CertificateBuilder;
 use App\Reports\ClearanceBuilder;
 use App\Reports\PermitBuilder;
 use App\Reports\ProjectBuilder;
+use App\Reports\CedulaBuilder;
 
 class DocumentBuilderFactory
 {
@@ -13,6 +14,7 @@ class DocumentBuilderFactory
 	const TYPE_CLEARANCE = 'clearance';
 	const TYPE_PERMIT = 'permit';
 	const TYPE_PROJECT = 'project';
+	const TYPE_CEDULA = 'cedula';
 
 	public static function getInstance($type, $id)
 	{
@@ -24,6 +26,8 @@ class DocumentBuilderFactory
 			return new PermitBuilder($id);
 		} elseif ($type == static::TYPE_PROJECT) {
 			return new ProjectBuilder($id);
+		} elseif ($type == static::TYPE_CEDULA) {
+			return new CedulaBuilder($id);
 		}
 
 		return null;

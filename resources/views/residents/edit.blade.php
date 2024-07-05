@@ -15,7 +15,7 @@
         <div class="grid gap-4 bg-white p-5 border rounded-md">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
-                    <label for="first_name" class="text-sm text-slate-700">First Name</label>
+                    <label for="first_name" class="text-sm text-slate-700">First Name<span class="text-red-500">*</label>
                     <input type="text" name="first_name" id="first_name" value="{{ $resident->first_name }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
@@ -23,7 +23,7 @@
                     <input type="text" name="middle_name" id="middle_name" value="{{ $resident->middle_name }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
-                    <label for="last_name" class="text-sm text-slate-700">Last Name</label>
+                    <label for="last_name" class="text-sm text-slate-700">Last Name<span class="text-red-500">*</label>
                     <input type="text" name="last_name" id="last_name" value="{{ $resident->last_name }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
@@ -37,7 +37,7 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
-                    <label for="sex" class="text-sm text-slate-700">Gender</label>
+                    <label for="sex" class="text-sm text-slate-700">Gender<span class="text-red-500">*</label>
                     <select name="sex" id="sex" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         @if ($resident->sex == 'Male')
                         <option value="Male" selected>Male</option>
@@ -49,19 +49,19 @@
                     </select>
                 </div>
                 <div>
-                    <label for="birthdate" class="text-sm text-slate-700">Birthdate</label>
+                    <label for="birthdate" class="text-sm text-slate-700">Birthdate<span class="text-red-500">*</label>
                     <input type="date" name="birthdate" id="birthdate" value="{{ $resident->birthdate }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
-                    <label for="birthplace" class="text-sm text-slate-700">Birthplace</label>
+                    <label for="birthplace" class="text-sm text-slate-700">Birthplace<span class="text-red-500">*</label>
                     <input type="text" name="birthplace" id="birthplace" value="{{ $resident->birthplace }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
-                    <label for="religion" class="text-sm text-slate-700">Religion</label>
+                    <label for="religion" class="text-sm text-slate-700">Religion<span class="text-red-500">*</label>
                     <input type="text" name="religion" id="religion" value="{{ $resident->religion }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
-                    <label for="civil_status" class="text-sm text-slate-700">Civil Status</label>
+                    <label for="civil_status" class="text-sm text-slate-700">Civil Status<span class="text-red-500">*</label>
                     <select name="civil_status" id="civil_status" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         @if ($resident->civil_status == 'single')
                         <option value="single" selected>Single</option>
@@ -97,7 +97,7 @@
                     </select>
                 </div>
                 <div>
-                    <label for="contact_num" class="text-sm text-slate-700">Contact Number</label>
+                    <label for="contact_num" class="text-sm text-slate-700">Contact Number<span class="text-red-500">*</label>
                     <input type="text" name="contact_num" id="contact_num" value="{{ $resident->contact_num }}" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 <div>
@@ -121,7 +121,7 @@
                 
 
                 <div>
-                    <label for="occupation_id" class="text-sm text-slate-700">Occupation</label>
+                    <label for="occupation_id" class="text-sm text-slate-700">Occupation<span class="text-red-500">*</label>
                     <select name="occupation_id" id="occupation_id" class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         <option value="">Select Occupation</option>
                         @foreach($occupations as $occupation)
@@ -159,7 +159,7 @@
                 </div> --}}
                 
                 <div>
-                    <label for="residency_type" class="text-sm text-slate-700">Residency Type</label>
+                    <label for="residency_type" class="text-sm text-slate-700">Residency Type<span class="text-red-500">*</label>
                     <select name="residency_type" id="residency_type" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         @if ($resident->residency_type == 'permanent')
                         <option value="permanent" selected>Permanent Resident</option>
@@ -187,7 +187,7 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
-                    <label for="educational_attainment" class="text-sm text-slate-700">Educational Attainment</label>
+                    <label for="educational_attainment" class="text-sm text-slate-700">Educational Attainment<span class="text-red-500">*</label>
                     <select name="educational_attainment" id="educational_attainment" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         @if ($resident->educational_attainment == 'no_schooling')
                         <option value="no_schooling" selected>No Schooling</option>
@@ -284,27 +284,27 @@
                 </div>
 
                 <div>
-                    <label for="health_status" class="text-sm text-slate-700">Health Status</label>
+                    <label for="health_status" class="text-sm text-slate-700">Health Status<span class="text-red-500">*</label>
                     <input type="text" name="health_status" id="health_status" value="{{ $resident->health_status }}" rows="4" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                 </div>
                 
                 <div>
-                    <label for="sector-number" class="text-sm text-slate-700">Sector Number</label>
-                    <select name="sector_number" id="sector-number" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                    <label for="sector-number" class="text-sm text-slate-700">Sector Number<span class="text-red-500">*</label>
+                    <select name="sector_id" id="sector_id" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                         <option value="">Select sector number</option>
-                        <option value="1" @if ($resident->sector_number == 1) selected @endif>Sector 1</option>
-                        <option value="2" @if ($resident->sector_number == 2) selected @endif>Sector 2</option>
-                        <option value="3" @if ($resident->sector_number == 3) selected @endif>Sector 3</option>
-                        <option value="4" @if ($resident->sector_number == 4) selected @endif>Sector 4</option>
-                        <option value="5" @if ($resident->sector_number == 5) selected @endif>Sector 5</option>
-                        <option value="6" @if ($resident->sector_number == 6) selected @endif>Sector 6</option>
-                        <option value="7" @if ($resident->sector_number == 7) selected @endif>Sector 7</option>
+                        <option value="1" @if ($resident->sector_id == 1) selected @endif>Sector 1</option>
+                        <option value="2" @if ($resident->sector_id == 2) selected @endif>Sector 2</option>
+                        <option value="3" @if ($resident->sector_id == 3) selected @endif>Sector 3</option>
+                        <option value="4" @if ($resident->sector_id == 4) selected @endif>Sector 4</option>
+                        <option value="5" @if ($resident->sector_id == 5) selected @endif>Sector 5</option>
+                        <option value="6" @if ($resident->sector_id == 6) selected @endif>Sector 6</option>
+                        <option value="7" @if ($resident->sector_id == 7) selected @endif>Sector 7</option>
                     </select>
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
-                    <label for="avatar" class="text-sm text-slate-700">Avatar</label>
+                    <label for="avatar" class="text-sm text-slate-700">Avatar<span class="text-red-500">*</label>
                     <input  type="file"  name="avatar" id="avatar" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
                     @if ($errors->has('avatar'))
                     <div class="invalid-feedback text-red-500">
@@ -313,12 +313,12 @@
                     @endif
                 </div>
                 <div class="col-span-2">
-                    <label for="address" class="text-sm text-slate-700">Address</label>
+                    <label for="address" class="text-sm text-slate-700">Address<span class="text-red-500">*</label>
                     <textarea type="text" name="address" id="address" rows="1" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">{{ $resident->address }}</textarea>
                 </div>
 
             </div>
-            <h1 class="pt-3 pb-1 font-bold">Sector</h1>
+            <h1 class="pt-3 pb-1 font-bold">Sector<span class="text-red-500">*</h1>
             <div class="grid">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div>

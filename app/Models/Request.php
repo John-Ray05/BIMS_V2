@@ -7,6 +7,7 @@ use App\Models\Document;
 use App\Models\Resident;
 use App\Models\Clearance;
 use App\Models\Certificate;
+use App\Models\Cedula;
 use App\Reports\DocumentBuilderFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -63,6 +64,11 @@ class Request extends Model
         return $this->hasMany(Certificate::class);
     }
 
+    public function cedulas()
+    {
+        return $this->hasMany(Cedula::class);
+    }
+
     public function isTypeClearance()
     {
         return (DocumentBuilderFactory::TYPE_CLEARANCE == $this->document_type);
@@ -78,6 +84,11 @@ class Request extends Model
         return (DocumentBuilderFactory::TYPE_PERMIT == $this->document_type);
     }
 
+    public function isTypeCedula()
+    {
+        return (DocumentBuilderFactory::TYPE_CEDULA == $this->document_type);
+    }
+
     public function getDocument()
     {
         $document = null;
@@ -89,6 +100,9 @@ class Request extends Model
         }
         if ($this->isTypePermit()) {
             $document = Permit::where('request_id', $this->getId())->first();
+        }
+        if ($this->isTypeCedula()) {
+            $document = Cedula::where('request_id', $this->getId())->first();
         }
         return $document;
     }

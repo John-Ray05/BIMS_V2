@@ -9,14 +9,16 @@ use App\Models\Household;
 use App\Models\MedicalProfile;
 use App\Models\Occupation;
 use App\Models\Permit;
+use App\Models\Cedula;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\LogsActivity;
 
 class Resident extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsActivity;
 
     protected $fillable = [
         'first_name',
@@ -62,6 +64,11 @@ class Resident extends Model
     public function permits()
     {
         return $this->hasMany(Permit::class);
+    }
+
+    public function cedulas()
+    {
+        return $this->hasMany(Cedulas::class);
     }
 
     public function clearances()
