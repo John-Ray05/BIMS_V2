@@ -61,7 +61,7 @@
                                 @if(auth()->user()->hasRole('admin', 'bhw'))
                     
                                     <th class="columns-auto py-1 text-left">Actions</th>
-                                    <th class="columns-auto py-1 text-left"> </th>
+                                    <th></th>
 
                                 @endif
                             </tr>
@@ -79,10 +79,10 @@
                                 <td class="columns-auto p-1">{{ $resident->educational_attainment_display }}</td>
                                 <!-- <td class="p-2">{{ $resident->address }}</td> -->
                                 @if(auth()->user()->hasRole('admin', 'bhw'))
-                                <td class="columns-auto p-1 flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-2">
+                                <td class="columns-auto p-1">
                                      <a href="{{ route('residents.edit', ['id' => $resident->id]) }}"><x-secondary-button>Edit</x-secondary-button></a>
                                 </td>
-                                <td>
+                                <td class="columns-auto p-1">
                                     <form action="{{ route('residents.archive', $resident->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to archive this resident?');" class="inline-block">
                                         @csrf
                                         <x-red-button type="submit">Archive</x-red-button>
