@@ -4,13 +4,10 @@
         <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
             {{ __('Barangay Staffs') }}
         </h1>
-
+        <div class="text-right p-4">
+            <button class="bg-white hover:bg-gray-200 text-sm font-bold mx-9 py-2 px-4 rounded text-center" id="export-barangay-staff-btn">Export Barangay Staffs</button>
+        </div>
          {{-- Table & Spacings --}}
-    @if(auth()->user()->hasRole('admin'))
-    <div class="text-right">
-        <x-primary-button class="mx-14" id="create-barangay-staff-btn">Add Barangay Staff</x-primary-button>
-    </div>
-@endif
     </x-slot>
    
     <div>
@@ -20,9 +17,11 @@
                     <div>
                         <h1 class="font-bold p-6">List of Barangay Staffs</h1>
                     </div>
-                    <div class="text-right p-4">
-                        <x-primary-button id="export-barangay-staff-btn">Export Barangay Staffs</x-primary-button>
+                    @if(auth()->user()->hasRole('admin'))
+                    <div class="text-right">
+                        <x-blue-button class="m-5" id="create-barangay-staff-btn">Add Barangay Staff</x-blue-button>
                     </div>
+                    @endif
                 </div>
                 @auth
                 <table class="w-full py-3 table-fixed" id="myTable">
@@ -33,21 +32,23 @@
                             <!-- <th class="py-2">Job Description</th> -->
                             <!-- <th class="py-2">Date Hired</th> -->
                             @if(auth()->user()->hasRole('admin'))
-                                <th></th>
+                                <th class="py-2">Action</th>
                             @endif
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($staffs as $staff)
-                        <tr class="staff-row odd:bg-white even:bg-slate-50 hover:bg-red-100 text-center" data-staff-id="{{ $staff->id }}">
+                        <tr class="staff-row odd:bg-white even:bg-slate-50 hover:bg-blue-100 text-center" data-staff-id="{{ $staff->id }}">
                             <td class="px-6">{{ $staff->full_name }}</td>
                             <td class="p-2">{{ $staff->position }}</td>
                             <!-- <td class="p-2">{{ $staff->job_description }}</td> -->
                             <!-- <td class="p-2">{{ $staff->date_hired }}</td> -->
                             @if(auth()->user()->hasRole('admin'))
                                 <td>
-                                    <a href="{{ route('staffs.edit', $staff->id) }}" class="btn btn-primary bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                    <a href="{{ route('staffs.edit', $staff->id) }}">
+                                        <x-secondary-button>
                                         Edit
+                                        </x-secondary-button>
                                     </a>
                                 </td>
                             @endif

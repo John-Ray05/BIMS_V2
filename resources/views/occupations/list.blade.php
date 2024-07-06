@@ -6,11 +6,6 @@
         </h1>
 
         {{-- Table & Spacings --}}
-    @if(auth()->user()->hasRole('admin', 'bhw'))
-    <div class="text-right">
-        <x-primary-button class="mx-14" id="create-occupation-btn">Add Occupation</x-primary-button>
-    </div>
-@endif
     </x-slot>
 
     <div>
@@ -19,23 +14,30 @@
                 <div>
                     <h1 class="font-bold p-6">List of Occupations</h1>
                 </div>
-                <table class="w-full py-3 table-fixed" id="myTable">
+                @if(auth()->user()->hasRole('admin', 'bhw'))
+                <div class="text-right">
+                    <x-blue-button class="mx-5" id="create-occupation-btn">Add Occupation</x-blue-button>
+                </div>
+                @endif
+                <table class="w-full py-1 table-fixed" id="myTable">
                     <thead class="bg-slate-100 text-center">
                         <tr>
                             <th class="py-2 px-6">Occupation</th>
                             @if(auth()->user()->hasRole('admin'))
-                                <th></th>\
+                                <th></th>
                             @endif
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($occupations as $occupation)
-                        <tr class="occupation-row odd:bg-white even:bg-slate-50 hover:bg-red-100 text-center" data-occupation-id="{{ $occupation->id }}">
+                        <tr class="occupation-row odd:bg-white even:bg-slate-50 hover:bg-blue-100 text-center" data-occupation-id="{{ $occupation->id }}">
                             <td class="px-6">{{ $occupation->name }}</td>
                             @if(auth()->user()->hasRole('admin'))
                                 <td>
-                                    <a href="{{ route('occupations.edit', $occupation->id) }}" class="btn btn-primary bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-1 px-3 rounded-full">
+                                    <a href="{{ route('occupations.edit', $occupation->id) }}">
+                                        <x-secondary-button>
                                         Edit
+                                        </x-secondary-button>
                                     </a>
                                 </td>
                             @endif

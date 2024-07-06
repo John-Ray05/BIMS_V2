@@ -1,5 +1,8 @@
 <x-app-layout>
-    <div class="container">
+    <div class="mr-11 text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+        <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
+    </div>
+    <div class="mx-10  bg-white p-5 border rounded-md">
         <div class="row justify-content-center">
             <div class="col-md-8">
                 <div class="card">
@@ -43,9 +46,9 @@
                             </div>
                             <div class="form-group row m-3 text-right">
                                 <div class="col-md-6 offset-md-4">
-                                    <x-primary-button type="submit" class="btn btn-primary">
+                                    <x-blue-button type="submit" class="btn btn-primary">
                                         {{ __('Save') }}
-                                    </x-primary-button>
+                                    </x-blue-button>
                                 </div>
                             </div>
                         </form>

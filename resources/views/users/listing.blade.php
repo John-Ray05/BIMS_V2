@@ -7,7 +7,7 @@
 
         {{-- Table & Spacings --}}
     <div class="text-right mr-10">
-        <x-primary-button id="create-user-btn">Create User</x-primary-button>
+        <x-blue-button id="create-user-btn">Create User</x-blue-button>
     </div>
     </x-slot>
     
@@ -25,12 +25,12 @@
                             <th class="py-2">Email</th>
                             <th class="py-2">Role:</th>
                             <!-- <th class="py-2">Created At</th> -->
-                            <th></th>
+                            <th class="py-2">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($users as $user)
-                        <tr class="user-row odd:bg-white even:bg-slate-50 hover:bg-red-100 text-center" data-user-id="{{ $user->id }}">
+                        <tr class="user-row odd:bg-white even:bg-slate-50 hover:bg-blue-100 text-center" data-user-id="{{ $user->id }}">
                             <td class="px-6">{{ $user->name }}</td>
                             <td class="p-2">{{ $user->email }}</td>
                             <td class="py-2">
@@ -43,8 +43,10 @@
                             </td>
                             <!-- <td class="p-2">{{ $user->created_at }}</td> -->
                             <td>
-                                <a href="{{ route('users.edit', $user->id) }}" class="btn btn-primary bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                <a href="{{ route('users.edit', $user->id) }}">
+                                    <x-secondary-button>
                                     Edit
+                                    </x-secondary-button>
                                 </a>
                             </td>
                         </tr>

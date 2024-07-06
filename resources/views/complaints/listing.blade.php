@@ -4,14 +4,10 @@
         <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
             {{ __('Complaints') }}
         </h2>
-    
-    {{-- Table & Spacings --}}
-    @if(auth()->user()->hasRole('admin'))
-    <div class="text-right">
-        <x-primary-button class="mx-14" id="create-complaint-button">Add New Complaint</x-primary-button>
-    </div>
-    @endif
-</x-slot>
+        <div class="text-right p-4">
+            <button class="bg-white hover:bg-gray-200 text-sm font-bold mx-9 py-2 px-4 rounded text-center">Export Complaints</button>
+        </div>
+        </x-slot>
 
     <div>
         <div class="max-w-10xl mx-auto">
@@ -20,9 +16,11 @@
                     <div>
                         <h1 class="font-bold p-6">List of Complaints</h1>
                     </div>
-                    <div class="text-right p-4">
-                        <x-primary-button class="mx-14" id="export-complaints-btn">Export Complaints</x-primary-button>
+                    @if(auth()->user()->hasRole('admin'))
+                    <div class="text-right">
+                        <x-blue-button class="m-14 my-5" id="create-complaint-button">Add New Complaint</x-blue-button>
                     </div>
+                    @endif
                 </div>
                 @auth
                 <table class="w-full py-3 table-fixed" id="myTable">
@@ -33,22 +31,30 @@
                             <th class="py-2">Assailant</th>
                             <th class="py-2">Location</th>
                             @if(auth()->user()->hasRole('admin'))
-                                <th></th>
+                                <th class="py-2">Action</th>
+                                <th class="py-2"> </th>
                             @endif
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($complaints as $complaint)
-                        <tr class="complaint-row odd:bg-white even:bg-slate-50 hover:bg-red-100 text-center" data-complaint-id="{{ $complaint->id }}">
+                        <tr class="complaint-row odd:bg-white even:bg-slate-50 hover:bg-blue-100 text-center" data-complaint-id="{{ $complaint->id }}">
                             <td class="px-6">{{ $complaint->title }}</td>
                             <td class="p-2">{{ $complaint->complainant }}</td>
                             <td class="p-2">{{ $complaint->assailant }}</td>
                             <td class="p-2">{{ $complaint->incident_location }}</td>
                             @if(auth()->user()->hasRole('admin'))
                                 <td>
-                                    <a href="{{ route('complaints.edit', $complaint->id) }}" class="btn btn-primary bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                    <a href="{{ route('complaints.edit', $complaint->id) }}">
+                                    <x-secondary-button>
                                         Edit
+                                    </x-secondary-button>
                                     </a>
+                                </td>
+                                <td>
+                                    <x-blue-button>
+                                        view
+                                    </x-blue-button>
                                 </td>
                             @endif
                         </tr>

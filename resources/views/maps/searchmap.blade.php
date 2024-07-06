@@ -17,7 +17,7 @@
         </h2>
         @if(auth()->user()->hasRole('admin'))
         <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
-            <x-primary-button><a href="../../index" >Back</a></x-primary-button>
+            <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
         </div>
         @endif
     </x-slot>

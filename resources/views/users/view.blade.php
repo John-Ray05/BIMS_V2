@@ -4,10 +4,13 @@
         <h1 class="font-bold text-4xl text-gray-800 leading-tight pb-6">
             {{ __('User\'s Information') }}
         </h1>
+        <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+            <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
+        </div>
     </x-slot>
 
-    <div class="m-5 text-right">
-        <x-primary-button id="edit-user">Edit User</x-primary-button>
+    <div class="mb-5 text-right">
+        <x-blue-button id="edit-user">Edit User</x-blue-button>
     </div>
 
     <form method="POST" action="{{ route('users.update', $user->id) }}">

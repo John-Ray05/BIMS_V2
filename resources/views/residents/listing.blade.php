@@ -4,9 +4,14 @@
         <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
             {{ __('Resident\'s Profile') }}
         </h2>
-        @if(auth()->user()->hasRole('admin', 'bhw'))
-            <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
-                <x-primary-button onclick="window.location='{{route('residents.create')}}'">Add a Resident</x-primary-button>
+        @if(auth()->user()->hasRole('admin'))
+            <div class="flex flex-col space-y-4 md:space-y-0 md:flex-row md:justify-end md:items-center">
+                <div class="mx-2 flex justify-center md:justify-end items-center">
+                    <button class="bg-white hover:bg-gray-200 text-sm font-bold py-2 px-4 rounded text-center" onclick="window.location='{{ route('export.residents') }}'">Export Residents</button>
+                </div>
+                <div class="mx-2 flex justify-center md:justify-end items-center">
+                    <button class="bg-white hover:bg-gray-200 text-sm font-bold py-2 px-4 rounded text-center" onclick="window.location='{{ route('export.sector') }}'">Export Residents Per Sector</button>
+                </div>
             </div>
         @endif
     </x-slot>
@@ -20,16 +25,11 @@
                     <div class="flex items-center">
                         <h1 class="font-bold text-xl md:text-2xl">List of Residents</h1>
                     </div>
-                    <div class="flex flex-col space-y-4 md:space-y-0 md:flex-row md:justify-end md:items-center">
-                        <div class="mx-2 flex justify-center md:justify-end items-center">
-                            <button class="bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded text-center" onclick="window.location='{{ route('residents.archived') }}'">Show Archived Residents</button>
-                        </div>
-                        <div class="mx-2 flex justify-center md:justify-end items-center">
-                            <button class="bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded text-center" onclick="window.location='{{ route('export.residents') }}'">Export Residents</button>
-                        </div>
+                    <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+                        <x-blue-button onclick="window.location='{{route('residents.create')}}'">Add a Resident</x-blue-button>
                     </div>
                 </div>         
-                <div class="pb-6 text-right m-5">
+                <div class="px-3 flex flex-col space-y-4 md:space-y-0 md:flex-row md:justify-end md:items-center">
                     <form action="{{ route('export.sector') }}" method="GET">
                         @csrf
                         <select id="sector_number" name="sector_number" class="pr-10 py-1 border rounded-md">
@@ -38,8 +38,8 @@
                             <option value="{{ $sector->id }}">{{ $sector->number }}</option>
                             @endforeach
                         </select>
-                        <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded mt-4">Export Residents Per Sector</button>
                     </form>
+                    <button class="ml-5 bg-white hover:bg-gray-200 text-md py-1 px-4 border-black border rounded-md text-center" onclick="window.location='{{ route('residents.archived') }}'">Show Archived Residents</button>
                 </div>
                 @endif       
                 
@@ -78,14 +78,14 @@
                                 <td class="columns-auto p-1">{{ $resident->educational_attainment_display }}</td>
                                 <!-- <td class="p-2">{{ $resident->address }}</td> -->
                                 @if(auth()->user()->hasRole('admin', 'bhw'))
-                                    <td class="columns-auto p-1 flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-2">
-                                        <a href="{{ route('residents.edit', ['id' => $resident->id]) }}" class="bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full text-center">Edit</a>
-                                        
-                                        <form action="{{ route('residents.archive', $resident->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to archive this resident?');" class="inline-block">
-                                            @csrf
-                                            <button type="submit" class="bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full w-full sm:w-auto">Archive</button>
-                                        </form>
-                                    </td>
+                                <td class="columns-auto p-1 flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-2">
+                                     <a href="{{ route('residents.edit', ['id' => $resident->id]) }}"><x-secondary-button>Edit</x-secondary-button></a>
+                                    
+                                    <form action="{{ route('residents.archive', $resident->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to archive this resident?');" class="inline-block">
+                                        @csrf
+                                        <x-red-button type="submit">Archive</x-red-button>
+                                    </form>
+                                </td>
                                 
                                 
                                 @endif
@@ -98,6 +98,7 @@
             </div>
         </div>
     </div>
+
     <script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
     <script src="//cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
     <script>

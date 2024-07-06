@@ -4,17 +4,20 @@
         <h2 class="font-bold text-xl text-gray-800 leading-tight pb-6">
             {{ __('Edit a Request') }}
         </h2>
+        <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+            <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
+        </div>
 
         @if ($request->request_status == 'approved')
         <div class="text-right">
             @if ($request->document_type == 'clearance')
-            <x-primary-button type="button" onclick="location.href='{{ route('clearance.view', ['id' => $document_id]) }}'">View Request</x-primary-button>
+            <x-blue-button type="button" onclick="location.href='{{ route('clearance.view', ['id' => $document_id]) }}'">View Request</x-blue-button>
             @elseif ($request->document_type == 'permit')
-            <x-primary-button type="button" onclick="location.href='{{ route('permit.view', ['id' => $document_id]) }}'">View Request</x-primary-button>
+            <x-blue-button type="button" onclick="location.href='{{ route('permit.view', ['id' => $document_id]) }}'">View Request</x-blue-button>
             @elseif ($request->document_type == 'certificate')
-            <x-primary-button type="button" onclick="location.href='{{ route('certificates.view', ['id' => $document_id]) }}'">View Request</x-primary-button>
+            <x-blue-button type="button" onclick="location.href='{{ route('certificates.view', ['id' => $document_id]) }}'">View Request</x-blue-button>
             @elseif ($request->document_type == 'cedula')
-            <x-primary-button type="button" onclick="location.href='{{ route('cedula.view', ['id' => $document_id]) }}'">View Request</x-primary-button>
+            <x-blue-button type="button" onclick="location.href='{{ route('cedula.view', ['id' => $document_id]) }}'">View Request</x-blue-button>
             @endif
             
         </div>
@@ -41,7 +44,7 @@
                 <div class="form-group">
                     <label for="request_status" class="text-sm text-slate-700">Status:</label>
                     <select name="request_status" id="request_status"
-                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full"
+                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-blue-500 focus:border-blue-500 w-full"
                         disabled>
                         @if ($request->request_status == 'approved')
                             <option value="new">New</option>
@@ -79,7 +82,7 @@
                 <div class="form-group">
                     <label for="document_type" class="text-sm text-slate-700">Document Type:</label>
                     <select name="document_type" id="document_type"
-                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-blue-500 focus:border-blue-500 w-full">
                         <option value="clearance" {{ $request->document_type == 'clearance' ? 'selected' : '' }}>Clearance</option>
                         <option value="permit" {{ $request->document_type == 'permit' ? 'selected' : '' }}>Permit</option>
                         <option value="certificate" {{ $request->document_type == 'certificate' ? 'selected' : '' }}>Certificate</option>
@@ -120,7 +123,7 @@
                 <div class="form-group">
                     <label for="request_status" class="text-sm text-slate-700">Status:</label>
                     <select name="request_status" id="request_status"
-                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-blue-500 focus:border-blue-500 w-full">
                         @if ($request->request_status == 'approved')
                             <option value="new">New</option>
                             <option value="approved" selected>Approved</option>
@@ -157,7 +160,7 @@
                 <div class="form-group">
                     <label for="document_type" class="text-sm text-slate-700">Document Type:</label>
                     <select name="document_type" id="document_type"
-                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                        class="inline-flex items-center p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-blue-500 focus:border-blue-500 w-full">
                         @if ($request->document_type == 'clearance')
                             <option value="clearance" selected>Clearance</option>
                             <option value="permit">Permit</option>
@@ -194,7 +197,7 @@
                 </div>
             </div>
             <div class="text-right">
-                <x-primary-button type="submit">Update Request</x-primary-button>
+                <x-blue-button type="submit">Update Request</x-blue-button>
             </div>
         @endif
     </form>

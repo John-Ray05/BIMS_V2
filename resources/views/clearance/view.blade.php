@@ -1,15 +1,18 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-bold text-xl text-gray-800 leading-tight pb-6">
+        <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-6">
             {{ __('Generate a Clearance') }}
         </h2>
+        <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+            <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
+        </div>
     </x-slot>
 
     @include('components.alerts')
 
     <form class="h-screen" method="POST" action="{{ route('clearance.update', $clearance->id) }}">
-        <div class="m-5 text-right">
-            <x-primary-button type="button" id="generate">Generate PDF</x-primary-button>
+        <div class="mb-5 text-right">
+            <x-blue-button type="button" id="generate">Generate PDF</x-blue-button>
         </div>
 
         @csrf
@@ -46,7 +49,7 @@
 
                 <div class="my-3">
                     <label for="civil_status" class="text-sm text-slate-700">Civil Status</label>
-                    <select name="civil_status" id="civil_status" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                    <select name="civil_status" id="civil_status" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-blue-500 focus:border-blue-500 w-full">
                         @if ($resident->civil_status == 'single')
                         <option value="single" selected>Single</option>
                         <option value="married">Married</option>
@@ -83,7 +86,7 @@
 
                 <div class="my-3">
                     <label for="sex" class="text-sm text-slate-700">Gender</label>
-                    <select name="sex" id="sex" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500 w-full">
+                    <select name="sex" id="sex" class="inline-flex items-center  p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-blue-500 focus:border-blue-500 w-full">
                         @if ($resident->sex == 'Male')
                         <option value="Male" selected>Male</option>
                         <option value="Female">Female</option>
@@ -109,12 +112,12 @@
                 <div class="my-3 flex flex-col">
                     <label for="purpose">Purpose of Request:</label>
                     <textarea id="purpose" name="purpose"
-                        class="w-full h-36 p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-red-500 focus:border-red-500">{{ old('purpose', $clearance->getPurpose()) }}</textarea>
+                        class="w-full h-36 p-3 text-sm leading-5 text-black border-2 rounded-md border-slate-400 bg-white focus:ring-blue-500 focus:border-blue-500">{{ old('purpose', $clearance->getPurpose()) }}</textarea>
                 </div>
 
-                <button type="submit"
-                    class="items-center my-5 justify-self-end justify-center text-center px-4 py-2 w-full h-10 bg-red-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-700 focus:bg-red-700 active:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150">Update
-                    PDF</button>
+                <x-blue-button type="submit"
+                    class="items-center my-5 justify-self-end justify-center text-center px-4 py-2 w-full h-10 bg-blue-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:bg-blue-700 active:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150">Update
+                    PDF</x-blue-button>
             </div>
 
             <div class="m-6 col-span-2 h-full">

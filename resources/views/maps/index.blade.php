@@ -16,7 +16,7 @@
         </h2>
         @if(auth()->user()->hasRole('admin'))
         <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
-            <x-primary-button onclick="openModal('myModal')">Locate</x-primary-button>
+            <x-blue-button onclick="openModal('myModal')">Locate</x-blue-button>
         </div>
         @endif 
     </x-slot>
@@ -66,7 +66,7 @@
                                 <td class="columns-auto p-1">{{ $resident->occupation ? $resident->occupation->name : 'N/A' }}</td>
                                 <td class="p-2">{{ $resident->address }}</td>
                                 <td class="p-2">
-                                    <a href="#" onclick="loadLocations(false, '{{str_replace('#', '', $resident->address)}}')">View Map</a>
+                                <x-blue-button class="py-5"><a href="#" onclick="loadLocations(false, '{{str_replace('#', '', $resident->address)}}')">View Map</a></x-blue-button>
                                 </td>
                             </tr>
                         @endforeach
@@ -74,8 +74,8 @@
                 </table>
             </div>
             <div class="p-4 border-t flex justify-end">
-                <x-primary-button class="text-gray-500 hover:text-gray-700 mr-5" onclick="loadLocations(true)">View All</x-primary-button>
-                <x-primary-button class="text-gray-500 hover:text-gray-700 ml-5" onclick="closeModal('myModal')">Close</x-primary-button>
+                <x-secondary-button class="text-gray-500 hover:text-gray-700 mr-5" onclick="loadLocations(true)">View All</x-secondary-button>
+                <x-red-button class="text-gray-500 hover:text-gray-700 ml-5" onclick="closeModal('myModal')">Close</x-red-button>
             </div>
         </div>
     </div>

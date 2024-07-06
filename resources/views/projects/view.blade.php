@@ -4,13 +4,16 @@
         <h2 class="font-bold text-xl text-gray-800 leading-tight pb-6">
             {{ __('Generate a project') }}
         </h2>
+        <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+            <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
+        </div>
     </x-slot>
 
     @include('components.alerts')
 
     <form class="h-screen" method="POST" action="{{ route('projects.update', $project->id) }}">
-        <div class="m-5 text-right">
-            <x-primary-button type="button" id="generate">Generate PDF</x-primary-button>
+        <div class="mb-5 text-right">
+            <x-blue-button type="button" id="generate">Generate PDF</x-blue-button>
         </div>
         @csrf
         @method('PUT')
@@ -73,9 +76,9 @@
                     @endif
                 </div>
 
-                <button type="submit"
+                <x-blue-button type="submit"
                     class="items-center my-5 justify-self-end justify-center text-center px-4 py-2 w-full h-10 bg-red-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-700 focus:bg-red-700 active:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition ease-in-out duration-150">Update
-                    PDF</button>
+                    PDF</x-blue-button>
             </div>
 
             <div class="m-6 col-span-2 h-full">
