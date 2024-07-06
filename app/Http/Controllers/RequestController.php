@@ -22,20 +22,15 @@ class RequestController extends Controller
     }
 
     // Controller
-    public function editRequest($id)
+//Controller
+public function editRequest($id)
     {
-        try {
+        try {    
             $request = DocumentRequest::findOrFail($id);
             $document = $request->getDocument();
 
             if (is_null($document)) {
                 throw new Exception('Unable to find record');
-            }
-
-            // Check if the resident exists
-            $resident = Resident::find($request->resident_id);
-            if (is_null($resident)) {
-                throw new Exception('Resident not found');
             }
 
             return view('requests.edit', [
@@ -50,100 +45,90 @@ class RequestController extends Controller
 
     public function updateRequest(Request $request, $id)
     {
-        try {
-            $documentRequest = DocumentRequest::findOrFail($id);
-            $documentRequest_data = $request->all();
+        $documentRequest = DocumentRequest::findOrFail($id);
+        $documentRequest_data = $request->all();
 
-            // Check if the resident exists
-            $resident = Resident::find($documentRequest->resident_id);
-            if (is_null($resident)) {
-                throw new Exception('Resident not found');
+        if ($request->request_status == 'approved') {
+            $documentRequest_data['is_approved'] = 1;
+        } else {
+            $documentRequest_data['is_approved'] = 0;
+        }
+
+        // Update the document type if it is provided
+        if (isset($documentRequest_data['document_type'])) {
+            $documentRequest->document_type = $documentRequest_data['document_type'];
+        }
+
+        // Update the document request
+        $documentRequest->fill($documentRequest_data);
+
+        // Check if there are changes in the request
+        if ($documentRequest->isDirty()) {
+            $documentRequest->save();
+
+            // Update or create the specific document type record
+            switch ($documentRequest->document_type) {
+                case 'clearance':
+                    $clearance = Clearance::updateOrCreate(
+                        ['request_id' => $id],
+                        [
+                            'purpose' => $documentRequest_data['purpose'] ?? $clearance->purpose,
+                            'requestor_name' => $documentRequest_data['requested_by'] ?? $clearance->requestor_name,
+                            'is_approved' => $documentRequest_data['is_approved'],
+                            'approved_at' => $documentRequest_data['date_approved'],
+                            'approved_by' => $documentRequest_data['approved_by']
+                        ]
+                    );
+                    break;
+
+                case 'certificate':
+                    $certificate = Certificate::updateOrCreate(
+                        ['request_id' => $id],
+                        [
+                            'purpose' => $documentRequest_data['purpose'] ?? $certificate->purpose,
+                            'requestor_name' => $documentRequest_data['requested_by'] ?? $certificate->requestor_name,
+                            'is_approved' => $documentRequest_data['is_approved'],
+                            'approved_at' => $documentRequest_data['date_approved'],
+                            'approved_by' => $documentRequest_data['approved_by']
+                        ]
+                    );
+                    break;
+
+                case 'permit':
+                    $permit = Permit::updateOrCreate(
+                        ['request_id' => $id],
+                        [
+                            'purpose' => $documentRequest_data['purpose'] ?? $permit->purpose,
+                            'requestor_name' => $documentRequest_data['requested_by'] ?? $permit->requestor_name,
+                            'is_approved' => $documentRequest_data['is_approved'],
+                            'approved_at' => $documentRequest_data['date_approved'],
+                            'approved_by' => $documentRequest_data['approved_by']
+                        ]
+                    );
+                    break;
+
+                case 'cedula':
+                    $cedula = Cedula::updateOrCreate(
+                        ['request_id' => $id],
+                        [
+                            'purpose' => $documentRequest_data['purpose'] ?? $cedula->purpose,
+                            'requestor_name' => $documentRequest_data['requested_by'] ?? $cedula->requestor_name,
+                            'is_approved' => $documentRequest_data['is_approved'],
+                            'approved_at' => $documentRequest_data['date_approved'],
+                            'approved_by' => $documentRequest_data['approved_by']
+                        ]
+                    );
+                    break;
             }
 
-            if ($request->request_status == 'approved') {
-                $documentRequest_data['is_approved'] = 1;
-            } else {
-                $documentRequest_data['is_approved'] = 0;
-            }
-
-            // Update the document type if it is provided
-            if (isset($documentRequest_data['document_type'])) {
-                $documentRequest->document_type = $documentRequest_data['document_type'];
-            }
-
-            // Update the document request
-            $documentRequest->fill($documentRequest_data);
-
-            // Check if there are changes in the request
-            if ($documentRequest->isDirty()) {
-                $documentRequest->save();
-
-                // Update or create the specific document type record
-                switch ($documentRequest->document_type) {
-                    case 'clearance':
-                        $clearance = Clearance::updateOrCreate(
-                            ['request_id' => $id],
-                            [
-                                'purpose' => $documentRequest_data['purpose'] ?? $clearance->purpose,
-                                'requestor_name' => $documentRequest_data['requested_by'] ?? $clearance->requestor_name,
-                                'is_approved' => $documentRequest_data['is_approved'],
-                                'approved_at' => $documentRequest_data['date_approved'],
-                                'approved_by' => $documentRequest_data['approved_by']
-                            ]
-                        );
-                        break;
-
-                    case 'certificate':
-                        $certificate = Certificate::updateOrCreate(
-                            ['request_id' => $id],
-                            [
-                                'purpose' => $documentRequest_data['purpose'] ?? $certificate->purpose,
-                                'requestor_name' => $documentRequest_data['requested_by'] ?? $certificate->requestor_name,
-                                'is_approved' => $documentRequest_data['is_approved'],
-                                'approved_at' => $documentRequest_data['date_approved'],
-                                'approved_by' => $documentRequest_data['approved_by']
-                            ]
-                        );
-                        break;
-
-                    case 'permit':
-                        $permit = Permit::updateOrCreate(
-                            ['request_id' => $id],
-                            [
-                                'purpose' => $documentRequest_data['purpose'] ?? $permit->purpose,
-                                'requestor_name' => $documentRequest_data['requested_by'] ?? $permit->requestor_name,
-                                'is_approved' => $documentRequest_data['is_approved'],
-                                'approved_at' => $documentRequest_data['date_approved'],
-                                'approved_by' => $documentRequest_data['approved_by']
-                            ]
-                        );
-                        break;
-
-                    case 'cedula':
-                        $cedula = Cedula::updateOrCreate(
-                            ['request_id' => $id],
-                            [
-                                'purpose' => $documentRequest_data['purpose'] ?? $cedula->purpose,
-                                'requestor_name' => $documentRequest_data['requested_by'] ?? $cedula->requestor_name,
-                                'is_approved' => $documentRequest_data['is_approved'],
-                                'approved_at' => $documentRequest_data['date_approved'],
-                                'approved_by' => $documentRequest_data['approved_by']
-                            ]
-                        );
-                        break;
-                }
-
-                session()->flash('success', 'Successfully updated request');
-                return redirect()->back();
-            } else {
-                session()->flash('warning', 'No changes were made to the request');
-                return redirect()->route('requests.edit', $id);
-            }
-        } catch (Exception $e) {
-            session()->flash('error', $e->getMessage());
-            return redirect()->route('requests.list');
+            session()->flash('success', 'Successfully updated request');
+            return redirect()->back();
+        } else {
+            session()->flash('warning', 'No changes were made to the request');
+            return redirect()->route('requests.edit', $id);
         }
     }
+
 
 
 

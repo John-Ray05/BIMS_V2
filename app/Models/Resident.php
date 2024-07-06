@@ -56,12 +56,6 @@ class Resident extends Model
 
     protected $dates = ['deleted_at', 'archived_at'];
 
-    public function archive()
-    {
-        $this->archived_at = now();
-        return $this->save();
-    }
-
     public function getId()
     {
         return $this->id;
