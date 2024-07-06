@@ -164,9 +164,9 @@ Route::middleware('auth', 'twofactor')->group(function () {
             Route::get('view-family-members/{family}', [HouseholdController::class, 'viewFamilyWithMembers'])->name('households.view-family-with-members');
 
             // updating user
-            Route::get('{household}/edit', [HouseholdController::class, 'edit'])->name('households.edit');
-            Route::put('{household}', [HouseholdController::class, 'update'])->name('households.update');
+            
         });
+
     });
 
     // COMPLAINTS
