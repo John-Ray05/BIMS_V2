@@ -67,7 +67,7 @@
                         </thead>
                         <tbody>
                             @foreach ($residents as $resident)
-                            <tr class="odd:bg-white even:bg-slate-50 hover:bg-red-100 resident-row" data-resident-id="{{ $resident->id }}">
+                            <tr class="odd:bg-white even:bg-slate-50 hover:bg-red-100 resident-row">
                                 <td class="columns-auto py-4 px-4">{{ $resident->getFullName() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getGender() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getAge() }}</td>
