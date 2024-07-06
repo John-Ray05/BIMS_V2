@@ -5,22 +5,21 @@
             {{ __('Edit a Request') }}
         </h2>
         <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
-            <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
+            <a onclick="history.back()"><x-blue-button class="mb-2">Back</x-blue-button></a>
+            @if ($request->request_status == 'approved')
+            <div>
+            @if ($request->document_type == 'clearance')
+            <x-blue-button class="text-right" type="button" onclick="location.href='{{ route('clearance.view', ['id' => $document_id]) }}'">View Request</x-blue-button>
+            @elseif ($request->document_type == 'permit')
+            <x-blue-button class="text-right" type="button" onclick="location.href='{{ route('permit.view', ['id' => $document_id]) }}'">View Request</x-blue-button>
+            @elseif ($request->document_type == 'certificate')
+            <x-blue-button class="text-right" type="button" onclick="location.href='{{ route('certificates.view', ['id' => $document_id]) }}'">View Request</x-blue-button>
+            @elseif ($request->document_type == 'cedula')
+            <x-blue-button class="text-right" type="button" onclick="location.href='{{ route('cedula.view', ['id' => $document_id]) }}'">View Request</x-blue-button>
+            @endif
+            </div>
         </div>
 
-        @if ($request->request_status == 'approved')
-        <div class="text-right">
-            @if ($request->document_type == 'clearance')
-            <x-blue-button type="button" onclick="location.href='{{ route('clearance.view', ['id' => $document_id]) }}'">View Request</x-blue-button>
-            @elseif ($request->document_type == 'permit')
-            <x-blue-button type="button" onclick="location.href='{{ route('permit.view', ['id' => $document_id]) }}'">View Request</x-blue-button>
-            @elseif ($request->document_type == 'certificate')
-            <x-blue-button type="button" onclick="location.href='{{ route('certificates.view', ['id' => $document_id]) }}'">View Request</x-blue-button>
-            @elseif ($request->document_type == 'cedula')
-            <x-blue-button type="button" onclick="location.href='{{ route('cedula.view', ['id' => $document_id]) }}'">View Request</x-blue-button>
-            @endif
-            
-        </div>
         @endif
     </x-slot>
 
