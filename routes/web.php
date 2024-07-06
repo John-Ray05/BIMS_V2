@@ -99,7 +99,7 @@ Route::middleware('auth', 'twofactor')->group(function () {
         Route::get('users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
         Route::put('users/{user}', [UserController::class, 'update'])->name('users.update');
         Route::post('/update-role/{id}', [UserController::class, 'updateRole'])->name('update.role');
-        Route::get('/profile/show', [ProfileController::class, 'show'])->name('profile.show');
+        Route::get('/profile/show', [ProfileController::class, 'show'])->name('profile.shows');
         Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::patch('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
         Route::delete('/profile/destroy', [ProfileController::class, 'destroy'])->name('profile.destroy');
