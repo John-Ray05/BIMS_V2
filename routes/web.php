@@ -75,7 +75,6 @@ Route::middleware('auth', 'twofactor')->group(function () {
         Route::post('/residents/{id}/restore', [ResidentController::class, 'restore'])->name('residents.restore');
 
         // Show archived residents
-        Route::get('/archived-residents', [ResidentController::class, 'showArchivedResidents'])->name('residents.archived');
         Route::get('/residents/archived', [ResidentController::class, 'showArchived'])->name('residents.archived');
 
 
