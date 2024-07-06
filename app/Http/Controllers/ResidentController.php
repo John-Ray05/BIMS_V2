@@ -176,7 +176,7 @@ class ResidentController extends Controller
     //Archiving
     public function archive($id)
     {
-        \Log::info("Archiving resident with ID: $id");
+        dd("Archiving resident with ID: $id");
         
         $resident = Resident::findOrFail($id);
         $resident->archived_at = now();
