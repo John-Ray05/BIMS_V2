@@ -4,6 +4,9 @@
         <h1 class="font-bold text-4xl text-gray-800 leading-tight pb-6">
             {{ __('Edit a User\'s Profile') }}
         </h1>
+        <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+            <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
+        </div>
     </x-slot>
 
     <form method="POST" action="{{ route('users.update', $user) }}">
@@ -20,7 +23,7 @@
                 <label for="email">Email:</label>
                 <x-input type="email" class="form-control {{ $errors->has('email') ? 'is-invalid' : '' }}" id="email" name="email" value="{{ old('email', $user->email) }}" container="w-80" required></x-input>
                 @if ($errors->has('email'))
-                <div class="invalid-feedback text-red-500">
+                <div class="invalid-feedback text-blue-500">
                     {{ $errors->first('email') }}
                 </div>
                 @endif
@@ -30,7 +33,7 @@
                 <label for="password">New Password:</label>
                 <x-input type="password" class="form-control {{ $errors->has('password') ? 'is-invalid' : '' }}" id="password" name="password" container="w-80"></x-input>
                 @if ($errors->has('password'))
-                <div class="invalid-feedback text-red-500">
+                <div class="invalid-feedback text-blue-500">
                     {{ $errors->first('password') }}
                 </div>
                 @endif
@@ -40,7 +43,7 @@
                 <label for="password_confirmation">Confirm Password:</label>
                 <x-input type="password" class="form-control {{ $errors->has('password_confirmation') ? 'is-invalid' : '' }}" id="password_confirmation" name="password_confirmation" container="w-80"></x-input>
                 @if ($errors->has('password_confirmation'))
-                <div class="invalid-feedback text-red-500">
+                <div class="invalid-feedback text-blue-500">
                     {{ $errors->first('password_confirmation') }}
                 </div>
                 @endif
@@ -60,7 +63,7 @@
         </div>
 
         <div class="m-5 text-right">
-            <x-primary-button type="submit">Update User</x-primary-button>
+            <x-blue-button type="submit">Update User</x-blue-button>
         </div>
 
     </form>

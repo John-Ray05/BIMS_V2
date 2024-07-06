@@ -3,9 +3,12 @@
         <h2 class="font-semibold text-4xl text-gray-800 leading-tight">
             Add Resident to {{ $occupation->name }}
         </h2>
+        <div class="mx-14 text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+            <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
+        </div>
     </x-slot>
 
-    <div class="py-12">
+    <div>
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 bg-white border-b border-gray-200">
@@ -24,9 +27,9 @@
                         </div>
 
                         <div class="flex items-center justify-end">
-                            <x-primary-button class="btn-primary" type="submit">
+                            <x-blue-button class="btn-primary" type="submit">
                                 Add Resident
-                            </x-primary-button>
+                            </x-blue-button>
                         </div>
                     </form>
                 </div>

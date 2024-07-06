@@ -4,13 +4,16 @@
         <h1 class="font-bold text-4xl text-gray-800 dark:text-gray-200 leading-tight pb-6">
             {{ __('Edit Household Profile') }}
         </h1>
+        <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+            <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
+        </div>
     </x-slot>
     @auth
     <form method="POST" action="{{ route('households.update', $household->id) }}">
         @csrf
         @method('PUT')
-        <div class="m-5 text-right">
-            <x-primary-button type="submit">Update Household</x-primary-button>
+        <div class="mb-5 text-right">
+            <x-blue-button type="submit">Update Household</x-blue-button>
         </div>
         <div class="grid grid-cols-2 bg-white p-5 border rounded-md">
             <div class="m-5">

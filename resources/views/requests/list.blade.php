@@ -6,7 +6,7 @@
         </h2>
         @if(auth()->user()->hasRole('admin'))
         <div <div class="text-right">
-            <x-primary-button onclick="window.location='{{ route('requests.create') }}'">Create a Request </x-primary-button>
+            <x-blue-button onclick="window.location='{{ route('requests.create') }}'">Create a Request </x-blue-button>
         </div>
         @endif
     </x-slot> 
@@ -29,7 +29,7 @@
                             <th class="py-2 text-left">Status</th>
                             <th class="py-2 text-left">Date Requested</th>
                             <th class="py-2 text-left">Document Type</th>
-                            <th></th>
+                            <th class="py-2 text-left">Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -111,9 +111,9 @@
                             </td>
                             <td class="py-2">
                                 @if ($request->request_status == 'approved' || $request->request_status == 'rejected')
-                                <a href="{{ route('requests.edit', ['id' => $request->id]) }}">Open</a>
+                                <x-secondary-button><a href="{{ route('requests.edit', ['id' => $request->id]) }}">Open</a></x-secondary-button>
                                 @else
-                                <a href="{{ route('requests.edit', ['id' => $request->id]) }}">Edit</a>
+                                <x-secondary-button><a href="{{ route('requests.edit', ['id' => $request->id]) }}">Edit</a></x-secondary-button>
                                 @endif
                             </td>
                         </tr>

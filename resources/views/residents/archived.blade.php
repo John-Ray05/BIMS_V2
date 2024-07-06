@@ -4,6 +4,9 @@
         <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
             {{ __('Archived Residents') }}
         </h2>
+        <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+            <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
+        </div>
     </x-slot>
 
     <div>
@@ -14,7 +17,7 @@
                 </div>
             </div>
             
-            <table class="w-full py-3" id="archivedTable">
+            <table class="w-full p-3" id="archivedTable">
                 <thead class="bg-slate-100 m-5">
                     <tr>
                         <th class="columns-auto py-4 px-4 text-left">Name</th>
@@ -27,7 +30,8 @@
                         <th class="columns-auto py-1 text-left">Educational Attainment</th>
                         <th class="columns-auto py-1 text-left">Archive Date</th>
                         @if(auth()->user()->hasRole('admin', 'bhw'))
-                                <th class="columns-auto py-4 px-4 text-left">Actions</th>
+                                <th class="columns-auto p-4 text-left">Actions</th>
+                                <th class="columns-auto p-4 text-left"> </th>
                         @endif
                     </tr>
                 </thead>
@@ -44,17 +48,20 @@
                         <td class="columns-auto p-1">{{ $resident->educational_attainment_display }}</td>
                         <td class="columns-auto p-1">{{ $resident->archived_at }}</td>
                         @if(auth()->user()->hasRole('admin', 'bhw'))
-                                    <td class="columns-auto p-1">
+                        <td class="columns-auto p-1">
                                         <form action="{{ route('residents.destroy', $resident->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this resident?');" style="display: inline;">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full w-full sm:w-auto">Delete</button>
+                                            <x-danger-button type="submit">Delete</x-danger-button>
                                         </form>
-                                        <form action="{{ route('residents.restore', $resident->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to restore this resident?');" style="display: inline;">
-                                            @csrf
-                                            <button type="submit" class="bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full w-full sm:w-auto"">Restore</button>
-                                        </form>
+                                        
                                 @endif
+                        </td>
+                        <td><form action="{{ route('residents.restore', $resident->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to restore this resident?');" style="display: inline;">
+                            @csrf
+                            <x-secondary-button type="submit">Restore</x-secondary-button>
+                        </form>
+                        </td>
                     </tr>
                     @endforeach
                 </tbody>

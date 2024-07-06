@@ -39,7 +39,7 @@
                     </p>
 
                     @if (session('status') === 'verification-link-sent')
-                        <p class="mt-2 font-medium text-sm text-red-600 dark:text-red-400">
+                        <p class="mt-2 font-medium text-sm text-blue-600 dark:text-blue-400">
                             {{ __('A new verification link has been sent to your email address.') }}
                         </p>
                     @endif
@@ -48,7 +48,7 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
+            <x-blue-button>{{ __('Save') }}</x-blue-button>
 
             @if (session('status') === 'profile-updated')
                 <div

@@ -4,6 +4,9 @@
         <h2 class="font-bold text-4xl text-gray-800 leading-tight pb-12">
             {{ __('Permits') }}
         </h2>
+        <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+            <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
+        </div>
     </x-slot>
     {{-- Table & Spacings --}}
     <div>
@@ -19,21 +22,24 @@
                             <!-- <th class="py-2 text-left">Purpose</th> -->
                             <th class="py-2 text-left">Date Requested</th>
                             <th class="py-2 text-left">Permit Type</th>
-                            <th></th>
+                            <th class="py-2 text-left">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($permits as $permit)
-                        {{-- <div class="group group-hover:bg-red-50"> --}}
-                        <tr class="odd:bg-white even:bg-slate-50 hover:bg-red-100">
+                        {{-- <div class="group group-hover:bg-blue-50"> --}}
+                        <tr class="odd:bg-white even:bg-slate-50 hover:bg-blue-100">
                             <td class="px-6">{{ $permit->getRequestorName() }}</td>
                             <!-- <td class="p-2">{{ $permit->getPurpose() }}</td> -->
                             <td class="p-2">{{ $permit->getDateRequested() }}</td>
                             <td class="p-2">{{ $permit->getPermitType() }}</td>
                             <td class="p-2">
-                                <a href="{{ route('permit.view', $permit->getId()) }}" class="btn btn-primary bg-red-500 hover:bg-red-700 text-sm text-white font-bold py-2 px-4 rounded-full">
+                                
+                                <a href="{{ route('permit.view', $permit->getId()) }}">
+                                <x-secondary-button>
                                     Open
                                     <i class="fa-solid fa-up-right-from-square"></i>
+                                </x-secondary-button>
                                 </a>
                             </td>
                         </tr>
