@@ -49,6 +49,7 @@
                         
                         <thead class="bg-slate-100 m-5">
                             <tr>
+                                <th class="columns-auto py-4 px-4 text-left">Profile</th>
                                 <th class="columns-auto py-4 px-4 text-left">Name</th>
                                 <th class="columns-auto py-1 text-left">Gender</th>
                                 <th class="columns-auto py-1 text-left">Age</th>
@@ -67,7 +68,8 @@
                         </thead>
                         <tbody>
                             @foreach ($residents as $resident)
-                            <tr class="odd:bg-white even:bg-slate-50 hover:bg-red-100 resident-row" data-resident-id="{{ $resident->id }}">
+                            <tr class="odd:bg-white even:bg-slate-50 hover:bg-blue-50">
+                                <td data-resident-id="{{ $resident->id }}"  class="columns-auto py-4 px-4 resident-row"><img src="{{ asset('profile/' . $resident->avatar) ?? 'https://placehold.co/150' }}" type="file" name="avatar" id="avatar" value="{{ old('avatar') }}" alt="Profile Picture" class="rounded-full" style="height: 50px; width: 50px;"></td>
                                 <td class="columns-auto py-4 px-4">{{ $resident->getFullName() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getGender() }}</td>
                                 <td class="columns-auto p-1">{{ $resident->getAge() }}</td>
@@ -80,11 +82,9 @@
                                 @if(auth()->user()->hasRole('admin', 'bhw'))
                                 <td class="columns-auto p-1 flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-2">
                                      <a href="{{ route('residents.edit', ['id' => $resident->id]) }}"><x-secondary-button>Edit</x-secondary-button></a>
+                                     
+                                     <x-archive-button :resident-id="$resident->id" />
                                     
-                                    <form action="{{ route('residents.archive', $resident->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to archive this resident?');" class="inline-block">
-                                        @csrf
-                                        <x-red-button type="submit">Archive</x-red-button>
-                                    </form>
                                 </td>
                                 
                                 

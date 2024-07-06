@@ -71,11 +71,13 @@ Route::middleware('auth', 'twofactor')->group(function () {
         //DELETE
         Route::delete('/residents/{id}', [ResidentController::class, 'destroy'])->name('residents.destroy');
         // ARCHIVE
-        Route::post('/residents/{id}/archive', [ResidentController::class, 'archive'])->name('residents.archive');
-        Route::post('/residents/{id}/restore', [ResidentController::class, 'restore'])->name('residents.restore');
 
-        // Show archived residents
-        Route::get('/residents/archived', [ResidentController::class, 'showArchived'])->name('residents.archived');
+        Route::prefix('residents')->name('residents.')->group(function () {
+            Route::post('{id}/archive', [ResidentController::class, 'archive'])->name('archive');
+            Route::post('{id}/restore', [ResidentController::class, 'restore'])->name('restore');
+            Route::get('archived', [ResidentController::class, 'showArchived'])->name('archived');
+            // Other resident routes...
+        });
 
 
 

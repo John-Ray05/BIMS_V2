@@ -176,11 +176,15 @@ class ResidentController extends Controller
     //Archiving
     public function archive($id)
     {
-        $resident = Resident::findOrFail($id);
-        $resident->archived_at = now();
-        $resident->save();
+        try {
+            $resident = Resident::findOrFail($id);
+            $resident->archived_at = now();
+            $resident->save();
 
-        return redirect()->route('residents.list')->with('success', 'Resident archived successfully.');
+            return redirect()->route('residents.list')->with('success', 'Resident archived successfully.');
+        } catch (\Exception $e) {
+            return redirect()->route('residents.list')->with('error', 'Failed to archive the resident.');
+        }
     }
 
     public function restore($id)
