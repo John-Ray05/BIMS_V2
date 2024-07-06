@@ -129,12 +129,6 @@ public function editRequest($id)
         }
     }
 
-
-
-
-
-
-
     public function createRequest()
     {
         $residents = Resident::all();

@@ -82,11 +82,12 @@
                                 @if(auth()->user()->hasRole('admin', 'bhw'))
                                 <td class="columns-auto p-1 flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-2">
                                      <a href="{{ route('residents.edit', ['id' => $resident->id]) }}"><x-secondary-button>Edit</x-secondary-button></a>
-                                    
+                                     @if(auth()->user()->hasRole('admin'))
                                     <form action="{{ route('residents.archive', $resident->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to archive this resident?');" class="inline-block">
                                         @csrf
                                         <x-red-button type="submit">Archive</x-red-button>
                                     </form>
+                                    @endif
                                 </td>
                                 
                                 

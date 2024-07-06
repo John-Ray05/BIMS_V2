@@ -31,7 +31,7 @@
                         <th class="columns-auto py-1 text-left">Archive Date</th>
                         @if(auth()->user()->hasRole('admin', 'bhw'))
                                 <th class="columns-auto p-4 text-left">Actions</th>
-                                <th class="columns-auto p-4 text-left"> </th>
+                                {{-- <th class="columns-auto p-4 text-left"> </th> --}}
                         @endif
                     </tr>
                 </thead>
@@ -48,7 +48,7 @@
                         <td class="columns-auto p-1">{{ $resident->educational_attainment_display }}</td>
                         <td class="columns-auto p-1">{{ $resident->archived_at }}</td>
                         @if(auth()->user()->hasRole('admin', 'bhw'))
-                        <td class="columns-auto p-1">
+                        {{-- <td class="columns-auto p-1">
                                         <form action="{{ route('residents.destroy', $resident->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this resident?');" style="display: inline;">
                                             @csrf
                                             @method('DELETE')
@@ -56,11 +56,12 @@
                                         </form>
                                         
                                 @endif
-                        </td>
+                        </td> --}}
                         <td><form action="{{ route('residents.restore', $resident->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to restore this resident?');" style="display: inline;">
                             @csrf
                             <x-secondary-button type="submit">Restore</x-secondary-button>
                         </form>
+                        @endif
                         </td>
                     </tr>
                     @endforeach

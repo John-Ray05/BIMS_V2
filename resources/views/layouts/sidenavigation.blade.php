@@ -78,7 +78,7 @@
                                 <i class="fas fa-project-diagram mr-2"></i>{{ __('Projects') }}
                             </x-nav-link>
                         </div>
-            <div style="padding: 5px;">
+             <div style="padding: 5px;">
                         <hr />
                     </div>
                          @endif
@@ -110,12 +110,14 @@
                         <i class="fas fa-user-tie mr-2"></i>{{ __('Barangay Staff') }}
                     </x-nav-link>
                 </div>
-                @if(auth()->user()->hasRole('admin'))
+                @if(auth()->user()->hasRole('admin', 'bhw'))
                 <div>
                     <x-nav-link class="w-64 flex items-center" :href="route('occupations.list')" :active="request()->routeIs('occupations') || strpos(url()->current(), 'occupations') !== false">
                         <i class="fas fa-briefcase mr-2"></i>{{ __('Occupations') }}
                     </x-nav-link>
                 </div>
+                @endif
+                @if(auth()->user()->hasRole('admin'))
                 <div>
                     <x-nav-link class="w-64 flex items-center" :href="route('logs.list')" :active="request()->routeIs('logs') || strpos(url()->current(), 'logs') !== false">
                         <i class="fas fa-briefcase mr-2"></i>{{ __('Logs') }}
