@@ -30,7 +30,7 @@
             </div>
 
             <div class="form-group m-5">
-                <label for="job_description">Job Description:</label>
+                <label for="job_description">Contact Information:</label>
                 <x-input type="text" class="form-control {{ $errors->has('job_description') ? 'is-invalid' : '' }}" id="job_description" name="job_description" value="{{ old('job_description', $staff->job_description) }}" required></x-input>
                 @if ($errors->has('job_description'))
                 <div class=" invalid-feedback text-red-500">
