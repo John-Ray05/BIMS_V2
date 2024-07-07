@@ -19,32 +19,34 @@
                     <x-blue-button class="mx-5" id="create-occupation-btn">Add Occupation</x-blue-button>
                 </div>
                 @endif
-                <table class="w-full py-1 table-fixed" id="myTable">
-                    <thead class="bg-slate-100 text-center">
-                        <tr>
-                            <th class="py-2 px-6">Occupation</th>
-                            @if(auth()->user()->hasRole('admin'))
-                                <th></th>
-                            @endif
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($occupations as $occupation)
-                        <tr class="occupation-row odd:bg-white even:bg-slate-50 hover:bg-blue-100 text-center" data-occupation-id="{{ $occupation->id }}">
-                            <td class="px-6">{{ $occupation->name }}</td>
-                            @if(auth()->user()->hasRole('admin'))
-                                <td>
-                                    <a href="{{ route('occupations.edit', $occupation->id) }}">
-                                        <x-secondary-button>
-                                        Edit
-                                        </x-secondary-button>
-                                    </a>
-                                </td>
-                            @endif
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                <div id="tbl-main" style="overflow-x: auto;">
+                    <table class="w-full py-1 table-fixed" id="myTable">
+                        <thead class="bg-slate-100 text-center">
+                            <tr>
+                                <th class="py-2 px-6">Occupation</th>
+                                @if(auth()->user()->hasRole('admin'))
+                                    <th></th>
+                                @endif
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($occupations as $occupation)
+                            <tr class="occupation-row odd:bg-white even:bg-slate-50 hover:bg-blue-100 text-center" data-occupation-id="{{ $occupation->id }}">
+                                <td class="px-6">{{ $occupation->name }}</td>
+                                @if(auth()->user()->hasRole('admin'))
+                                    <td>
+                                        <a href="{{ route('occupations.edit', $occupation->id) }}">
+                                            <x-secondary-button>
+                                            Edit
+                                            </x-secondary-button>
+                                        </a>
+                                    </td>
+                                @endif
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
