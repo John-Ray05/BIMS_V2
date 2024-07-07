@@ -4,6 +4,9 @@
         <h2 class="font-bold text-xl sm:text-2xl text-gray-800 leading-tight pb-6">
             {{ __('Resident\'s Profile') }}
         </h2>
+        <div class="text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+            <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
+        </div>
     </x-slot>
     {{-- Content --}}
     <div class="px-4 sm:px-6 lg:px-8">

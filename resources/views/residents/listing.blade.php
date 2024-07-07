@@ -20,7 +20,7 @@
     <div>
         <div id="tbl-main" style="overflow-x: auto;">
             <div class="bg-white border overflow-hidden shadow-sm sm:rounded-lg">
-                @if(auth()->user()->hasRole('admin'))
+                @if(auth()->user()->hasRole('admin', 'bhw'))
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-6">
                     <div class="flex items-center">
                         <h1 class="font-bold text-xl md:text-2xl">List of Residents</h1>
@@ -30,17 +30,18 @@
                     </div>
                 </div>         
                 <div class="px-3 flex flex-col space-y-4 md:space-y-0 md:flex-row md:justify-end md:items-center">
-                    <form action="{{ route('export.sector') }}" method="GET">
+                    <form action="{{ route('export.sector') }}" method="GET" class="w-full md:w-auto">
                         @csrf
-                        <select id="sector_number" name="sector_number" class="pr-10 py-1 border rounded-md">
+                        <select id="sector_number" name="sector_number" class="w-full md:w-auto pr-10 py-1 border rounded-md">
                             <option value="">All Sectors</option>
                             @foreach ($sectors as $sector)
                             <option value="{{ $sector->id }}">{{ $sector->number }}</option>
                             @endforeach
                         </select>
                     </form>
-                    <button class="ml-5 bg-white hover:bg-gray-200 text-md py-1 px-4 border-black border rounded-md text-center" onclick="window.location='{{ route('residents.archived') }}'">Show Archived Residents</button>
+                    <button class="ml-0 md:ml-5 bg-white hover:bg-gray-200 text-md py-1 px-4 border-black border rounded-md text-center w-full md:w-auto" onclick="window.location='{{ route('residents.archived') }}'">Show Archived Residents</button>
                 </div>
+                
                 @endif       
                 
                 @auth

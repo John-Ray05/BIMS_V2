@@ -1,13 +1,12 @@
 <x-app-layout>
-    <div class="mr-11 text-right custom-sm:pt-20 custom-sm:pb-2 custom-sm1:pt-6">
+    <div class="mr-4 sm:mr-6 md:mr-10 text-right pt-6 sm:pt-10 md:pt-20 pb-2">
         <a onclick="history.back()"><x-blue-button>Back</x-blue-button></a>
     </div>
-    <div class="mx-10  bg-white p-5 border rounded-md">
-        <h1 class="font-bold text-4xl text-gray-800 dark:text-gray-200 leading-tight">{{ $family->surname }} Family Members</h1>
+    <div class="mx-4 sm:mx-6 md:mx-10 bg-white dark:bg-gray-800 p-5 border rounded-md">
+        <h1 class="font-bold text-2xl sm:text-3xl md:text-4xl text-gray-800 dark:text-gray-200 leading-tight">{{ $family->surname }} Family Members</h1>
         @if (count($familyMembers) > 0)
-
-        <div class="py-12">
-            <div class="max-w-7xl mx-auto">
+        <div class="py-6 sm:py-8 md:py-12">
+            <div class="max-w-full mx-auto">
                 <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                     <table class="w-full py-3 table-fixed">
                         <thead class="bg-slate-100 text-center">
@@ -29,17 +28,15 @@
             </div>
         </div>
         @else
-        <p class="my-10">No family members found.</p>
+        <p class="my-10 text-gray-600 dark:text-gray-400">No family members found.</p>
         @endif
 
-        <div class="text-right mx-12">
-            
-                <a href="{{ route('households.create-family-member', ['family' => $family->id]) }}">
-                    <x-blue-button>
-                        Add Family Member
-                    </x-blue-button>
-                </a>
-            
+        <div class="text-right mx-4 sm:mx-6 md:mx-10">
+            <a href="{{ route('households.create-family-member', ['family' => $family->id]) }}">
+                <x-blue-button>
+                    Add Family Member
+                </x-blue-button>
+            </a>
         </div>
     </div>
 </x-app-layout>
